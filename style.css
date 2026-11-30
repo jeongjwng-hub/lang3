@@ -188,3 +188,66 @@ mark { background: color-mix(in srgb, var(--en) 22%, transparent); color: inheri
 .line.hl { animation: hl 1.6s; }
 @keyframes hl { from { background: color-mix(in srgb, var(--en) 30%, transparent); } }
 .memo { font-size: 13px; margin-top: 6px; color: var(--ja); }
+
+/* 어휘 */
+.tabs button { min-width: 0; }
+.force rt { visibility: visible !important; }
+.vlangs { display: flex; gap: 8px; margin-bottom: 14px; }
+.vl { flex: 1; border: 1px solid var(--line); background: var(--card); border-radius: 12px; padding: 10px 6px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 14px; }
+.vl small { font-weight: 500; font-size: 11px; color: var(--sub); }
+.vl.on { border-color: var(--ja); color: var(--ja); box-shadow: 0 0 0 1px var(--ja) inset; }
+.vl:disabled { opacity: .5; }
+h3.tier { margin: 20px 0 6px; font-size: 16px; }
+.badge.rec { background: var(--ja); color: var(--bg); font-weight: 700; }
+a.btn { text-decoration: none; text-align: center; }
+.row2 a.btn { flex: 1; }
+.vcard { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; margin-bottom: 12px; }
+.vh { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.vw { font-size: 26px; font-weight: 700; line-height: 1.8; font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif; }
+.vbig { font-size: 34px; font-weight: 700; line-height: 1.9; font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif; margin: 8px 0 4px; }
+.vk { font-weight: 700; }
+.vcard .vk { font-size: 17px; margin: 0 0 6px; }
+.mini.big { font-size: 18px; }
+.vex { display: grid; grid-template-columns: 1fr auto; gap: 0 6px; padding: 8px 0; border-top: 1px dashed var(--line); align-items: start; }
+.vex .vj { font-size: 17px; line-height: 1.9; font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif; }
+.vex .vj.big { font-size: 21px; }
+.vex .ko { grid-column: 1 / -1; font-size: 14px; color: var(--sub); margin: 0; }
+.vj.big { font-size: 21px; line-height: 2; margin: 10px 0; font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif; }
+mark.tg { background: color-mix(in srgb, var(--ja) 18%, transparent); color: inherit; border-radius: 4px; padding: 0 2px; }
+.blank { display: inline-block; min-width: 3em; border-bottom: 2px solid var(--ja); text-align: center; color: var(--ja); }
+.fl { white-space: nowrap; font-size: 11px; border: 1px solid var(--line); border-radius: 999px; padding: 0 6px; margin-left: 4px; color: var(--ja); }
+.forms { margin-top: 10px; }
+.forms summary { cursor: pointer; font-size: 14px; color: var(--ja); font-weight: 600; }
+.ftab { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; }
+.ftab th { text-align: left; font-weight: 600; color: var(--sub); padding: 6px 8px 6px 0; vertical-align: top; white-space: nowrap; font-size: 12px; }
+.ftab td { padding: 4px 0; }
+.fc { display: inline-flex; flex-direction: column; margin: 0 14px 4px 0; vertical-align: top; }
+.fc em { font-style: normal; font-size: 11px; color: var(--sub); }
+.fc b { font-weight: 600; font-size: 16px; font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif; }
+.vflash { text-align: center; min-height: 260px; }
+.vback { text-align: left; margin-top: 8px; }
+.vcard .ko.hid, .vex .ko.hid { filter: blur(6px); user-select: none; }
+.vflash .ko.vk { font-size: 22px; }
+.vchips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.vchips button { border: 1px solid var(--line); background: var(--bg); border-radius: 999px; padding: 6px 12px; font-size: 14px; }
+.vchips button.on { background: var(--ja); border-color: var(--ja); color: #fff; font-weight: 700; }
+.ask { font-size: 17px; text-align: center; margin: 8px 0 12px; }
+.ask small { color: var(--sub); }
+.qopts { margin-top: 8px; }
+.qopts .opt { font-size: 20px; text-align: center; font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif; }
+.qopts .opt.dk { font-size: 14px; color: var(--sub); font-family: inherit; }
+.fb { margin-top: 12px; padding: 10px 12px; border-radius: 12px; }
+.fb.ok { background: color-mix(in srgb, var(--ok) 12%, var(--card)); }
+.fb.bad { background: color-mix(in srgb, var(--bad) 10%, var(--card)); }
+.fb .rule { font-size: 14px; margin: 6px 0; }
+.facc { display: grid; grid-template-columns: 9em 1fr 3em; align-items: center; gap: 8px; margin: 8px 0; font-size: 14px; }
+.facc b { text-align: right; font-size: 13px; }
+.vmiss { display: flex; flex-wrap: wrap; gap: 6px; }
+.vmiss span { border: 1px solid var(--line); border-radius: 10px; padding: 2px 10px; font-size: 16px; }
+.tscroll { overflow-x: auto; margin: 8px -4px 0; }
+.rtab { border-collapse: collapse; font-size: 14px; white-space: nowrap; }
+.rtab th, .rtab td { padding: 6px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+.rtab th small { display: block; font-weight: 400; color: var(--sub); font-size: 11px; }
+.rtab tr:first-child th { font-size: 12px; color: var(--sub); }
+.rtab td { font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif; }
+@media (max-width: 380px) { .tabs button { font-size: 11px; } .tabs button span { font-size: 18px; } }

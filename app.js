@@ -67,11 +67,12 @@
   }
   const clip = new Audio();
   let clipBtn = null;
-  async function playClip(id, slow, btn) {
+  const playClip = (id, slow, btn) => playPath(`audio/items/${id}.m4a`, slow, btn);
+  async function playPath(path, slow, btn) {
     if (player.audio && !player.audio.paused) player.audio.pause();
     clipBtn && clipBtn.classList.remove("busy");
     clipBtn = btn; btn && btn.classList.add("busy");
-    clip.src = await audioURL(`audio/items/${id}.m4a`);
+    clip.src = await audioURL(path);
     clip.playbackRate = slow ? 0.75 : 1;
     clip.onended = () => btn && btn.classList.remove("busy");
     clip.play().catch(() => btn && btn.classList.remove("busy"));
@@ -600,13 +601,14 @@
   // ---------- 라우팅 ----------
   function render() {
     const h = location.hash || "#today";
-    const tab = h.startsWith("#lesson") ? "more" : h.startsWith("#tablo") ? "tablo" : h.slice(1);
+    const tab = h.startsWith("#lesson") ? "more" : h.startsWith("#tablo") ? "tablo" : h.startsWith("#vocab") ? "vocab" : h.slice(1);
     document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab || (h === "#today" && b.dataset.tab === "today")));
     if (h.startsWith("#lesson/")) {
       const L = byId(h.split("/")[1]);
       if (L) return renderLesson(L, { footer: `<a class="btn ghost" href="#today">← 오늘 화면으로</a>` });
     }
     if (h.startsWith("#tablo")) return renderTablo(h.split("/")[1]);
+    if (h.startsWith("#vocab")) return window.L3vocab ? window.L3vocab.render(h) : (view.innerHTML = `<p class="muted">불러오는 중…</p>`);
     if (h === "#review") return renderReview();
     if (h === "#drive") return renderDrive();
     if (h === "#more") return renderMore();
@@ -618,6 +620,8 @@
   view.addEventListener("click", e => {
     const b = e.target.closest("[data-clip]");
     if (b) playClip(b.dataset.clip, !!b.dataset.slow, b);
+    const ab = e.target.closest("[data-aud]");
+    if (ab) playPath(`audio/${ab.dataset.aud}.m4a`, !!ab.dataset.slow, ab);
     const sb = e.target.closest("[data-say]"); if (sb) speak(sb.dataset.say, sb);
     const tm = location.hash.match(/^#tablo\/(.+)/), tvid = tm && tm[1];
     if (tvid && DET[tvid]) {
@@ -663,6 +667,9 @@
   const applyFuri = () => { document.body.classList.toggle("nofuri", !S.furi); furi.setAttribute("aria-pressed", S.furi); };
   furi.onclick = () => { S.furi = !S.furi; save(); applyFuri(); };
   applyFuri();
+
+  // 어휘 화면(vocab.js)이 가져다 쓰는 도구들
+  window.L3 = { S, save, view, esc, ruby, shuffle, today, daysBetween, INTERVALS, playPath, audioURL, AUDIO_CACHE, render: () => render() };
 
   Promise.all([
     fetch("data/lessons.json", { cache: "no-cache" }).then(r => r.json()),
