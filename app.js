@@ -231,7 +231,7 @@
   }
 
   // ---------- 화면: 드라이브 모드 ----------
-  const player = { audio: null, list: [], i: 0, mode: null };
+  const player = { audio: null, list: [], i: 0, mode: null, round: 1, fails: 0 };
   const MODES = {
     am: { label: "출근", min: 30, desc: "운전 20분 + 도보 10분" },
     pm: { label: "퇴근", min: 40, desc: "도보 10분 + 운전 30분" },
@@ -259,23 +259,35 @@
     return list;
   }
   const fmt = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
+  // 정지(■)를 누르기 전에는 끝나도 멈추지 않고 처음부터 계속 반복 재생해요.
   async function loadTrack(i, autoplay) {
+    const n = player.list.length; if (!n) return;
+    if (i >= n) player.round++;
+    if (i < 0) i = n - 1;
+    i = i % n;
     player.i = i;
     const tr = player.list[i];
-    if (!tr) { stopDrive(); return; }
     if (!player.audio) {
       player.audio = new Audio();
-      player.audio.addEventListener("ended", () => loadTrack(player.i + 1, true));
+      player.audio.addEventListener("ended", () => { player.fails = 0; loadTrack(player.i + 1, true); });
+      // 파일이 깨졌거나 불러오지 못하면 멈추지 않고 다음 트랙으로 (전부 실패하면 그때만 멈춤)
+      player.audio.addEventListener("error", () => {
+        if (!player.mode) return;
+        if (++player.fails >= player.list.length) { stopDrive(); return; }
+        setTimeout(() => player.mode && loadTrack(player.i + 1, true), 500);
+      });
       player.audio.addEventListener("timeupdate", updatePlayerUI);
       player.audio.addEventListener("play", updatePlayerUI);
       player.audio.addEventListener("pause", updatePlayerUI);
     }
-    player.audio.src = await audioURL(`audio/${tr.id}.m4a`);
+    const url = await audioURL(`audio/${tr.id}.m4a`);
+    if (player.list[i] !== tr || player.i !== i) return; // 그 사이 정지했거나 다른 트랙을 눌렀으면 무시
+    player.audio.src = url;
     if ("mediaSession" in navigator) {
       navigator.mediaSession.metadata = new MediaMetadata({ title: `${tr.title} · ${tr.kind}`, artist: "하루 세 언어", album: `${MODES[player.mode].label} 플레이리스트`, artwork: [{ src: "icons/icon-512.png", sizes: "512x512", type: "image/png" }] });
     }
     if (autoplay) player.audio.play().catch(() => {});
-    const nx = player.list[i + 1]; if (nx) audioURL(`audio/${nx.id}.m4a`).then(u => u.startsWith("blob:") && URL.revokeObjectURL(u));
+    const nx = player.list[(i + 1) % n]; if (nx) audioURL(`audio/${nx.id}.m4a`).then(u => u.startsWith("blob:") && URL.revokeObjectURL(u));
     updatePlayerUI();
   }
   // 10초 앞/뒤: 트랙 끝을 넘으면 다음 트랙으로
@@ -286,13 +298,19 @@
     a.currentTime = Math.max(0, t);
     updatePlayerUI();
   }
-  function stopDrive() { if (player.audio) player.audio.pause(); player.mode = null; player.list = []; if (location.hash === "#drive") renderDrive(); }
+  function stopDrive() {
+    if (player.audio) { player.audio.pause(); player.audio.removeAttribute("src"); player.audio.load(); }
+    player.mode = null; player.list = []; player.i = 0; player.round = 1; player.fails = 0;
+    if ("mediaSession" in navigator) navigator.mediaSession.metadata = null;
+    if (location.hash === "#drive") renderDrive();
+  }
   if ("mediaSession" in navigator) {
     const ms = navigator.mediaSession;
     ms.setActionHandler("play", () => player.audio && player.audio.play());
     ms.setActionHandler("pause", () => player.audio && player.audio.pause());
-    ms.setActionHandler("nexttrack", () => player.list.length && loadTrack(Math.min(player.i + 1, player.list.length - 1), true));
-    ms.setActionHandler("previoustrack", () => player.list.length && loadTrack(Math.max(player.i - 1, 0), true));
+    ms.setActionHandler("nexttrack", () => player.list.length && loadTrack(player.i + 1, true));
+    ms.setActionHandler("previoustrack", () => player.list.length && loadTrack(player.i - 1, true));
+    try { ms.setActionHandler("stop", () => stopDrive()); } catch (e) {}
     try {
       ms.setActionHandler("seekbackward", d => seek(-((d && d.seekOffset) || 10)));
       ms.setActionHandler("seekforward", d => seek((d && d.seekOffset) || 10));
@@ -306,7 +324,7 @@
     $("#kind").textContent = `${tr.kind} · ${player.i + 1}/${player.list.length}`;
     $("#pp").textContent = a && !a.paused ? "⏸" : "▶";
     const left = player.list.slice(player.i).reduce((n, x) => n + x.dur, 0) - (a ? a.currentTime : 0);
-    $("#left").textContent = `남은 시간 약 ${Math.max(1, Math.round(left / 60))}분`;
+    $("#left").textContent = `${player.round}바퀴째 · 이번 바퀴 남은 시간 약 ${Math.max(1, Math.round(left / 60))}분 · 끝나면 처음부터 계속`;
     $("#prog").style.width = a && a.duration ? `${(a.currentTime / a.duration) * 100}%` : "0";
     view.querySelectorAll(".tracks div").forEach((d, j) => d.classList.toggle("cur", j === player.i));
   }
@@ -314,24 +332,26 @@
     const cur = focusLesson();
     view.innerHTML = `
       <div class="card"><h3>🚗 듣기</h3>
-        <p class="muted">화면을 꺼도 계속 재생돼요. 한국어 뜻 → 외국어 2번 → <b>따라 말하기</b> → 한 번 더 순서예요. 퀴즈는 한국어를 듣고 먼저 말한 뒤 정답을 들어요.</p></div>
+        <p class="muted">화면을 꺼도, <b>⏹ 정지</b>를 누르기 전까지는 끝없이 반복 재생돼요. 한국어 뜻 → 외국어 2번 → <b>따라 말하기</b> → 한 번 더 순서예요. 퀴즈는 한국어를 듣고 먼저 말한 뒤 정답을 들어요.</p></div>
       <div class="modes">${Object.entries(MODES).map(([k, m]) => `<button data-mode="${k}" class="${player.mode === k ? "on" : ""}"><b>${m.label}${m.min ? ` ${m.min}분` : ""}</b><small>${m.desc}</small></button>`).join("")}</div>
       ${player.mode ? `<div class="card player">
           <div class="muted" id="kind"></div><div class="now" id="now"></div>
           <div class="bar"><i id="prog"></i></div>
           <div class="ctrl"><button id="prev" aria-label="이전 트랙">⏮</button><button id="back10" class="sk" aria-label="10초 뒤로">−10<small>초</small></button><button id="pp" class="main" aria-label="재생/일시정지">▶</button><button id="fwd10" class="sk" aria-label="10초 앞으로">+10<small>초</small></button><button id="next" aria-label="다음 트랙">⏭</button></div>
-          <p class="muted" id="left" style="text-align:center;margin:0"></p></div>
+          <p class="muted" id="left" style="text-align:center;margin:0"></p>
+          <button class="btn ghost" id="stop" style="margin-top:12px">⏹ 정지 (누르기 전까지 계속 재생)</button></div>
         <div class="tracks">${player.list.map(t => `<div><span>${esc(t.title)} · ${t.kind}</span><span>${fmt(t.dur)}</span></div>`).join("")}</div>`
         : `<p class="muted">지금 기준 주제: ${cur.emoji} ${cur.day}일차 ${esc(cur.topic)}. 배운 주제가 늘어날수록 플레이리스트에 복습이 더 많이 섞여요.</p>`}
       <button class="btn ghost" id="offline">📥 오디오 전부 미리 저장 (터널·지하 대비)</button>`;
     view.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => {
-      player.mode = b.dataset.mode; player.list = buildPlaylist(player.mode);
+      player.mode = b.dataset.mode; player.list = buildPlaylist(player.mode); player.round = 1; player.fails = 0;
       renderDrive(); loadTrack(0, true);
     });
     if (player.mode) {
       $("#pp").onclick = () => player.audio.paused ? player.audio.play() : player.audio.pause();
-      $("#prev").onclick = () => loadTrack(Math.max(player.i - 1, 0), true);
+      $("#prev").onclick = () => loadTrack(player.i - 1, true);
       $("#next").onclick = () => loadTrack(player.i + 1, true);
+      $("#stop").onclick = stopDrive;
       $("#back10").onclick = () => seek(-10);
       $("#fwd10").onclick = () => seek(10);
       updatePlayerUI();
