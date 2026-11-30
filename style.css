@@ -251,6 +251,15 @@ mark.tg { background: color-mix(in srgb, var(--ja) 18%, transparent); color: inh
 .rtab th small { display: block; font-weight: 400; color: var(--sub); font-size: 11px; }
 .rtab tr:first-child th { font-size: 12px; color: var(--sub); }
 .rtab td { font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif; }
+/* 기기 간 기록 옮기기 (전체 탭) */
+.xfer > summary { cursor: pointer; list-style: none; }
+.xfer > summary::-webkit-details-marker { display: none; }
+.xfer > summary::after { content: "▾"; float: right; color: var(--sub); }
+.xfer[open] > summary::after { content: "▴"; }
+.xsteps { padding-left: 20px; margin: 8px 0; }
+.xout, .xcode { font-family: ui-monospace, Menlo, monospace; font-size: 12px; word-break: break-all; margin-bottom: 4px; }
+.xcode { margin-top: 6px; }
+.xmsg { white-space: pre-line; }
 @media (max-width: 380px) { .tabs button { font-size: 11px; } .tabs button span { font-size: 18px; } }
 
 /* 태블릿: 글자·버튼을 키우고, 가로로 눕히면 목록을 2열로 */
