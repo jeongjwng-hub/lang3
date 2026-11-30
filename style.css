@@ -252,3 +252,16 @@ mark.tg { background: color-mix(in srgb, var(--ja) 18%, transparent); color: inh
 .rtab tr:first-child th { font-size: 12px; color: var(--sub); }
 .rtab td { font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif; }
 @media (max-width: 380px) { .tabs button { font-size: 11px; } .tabs button span { font-size: 18px; } }
+
+/* 태블릿: 글자·버튼을 키우고, 가로로 눕히면 목록을 2열로 */
+@media (min-width: 700px) {
+  body { zoom: 1.2; }
+  main { max-width: 700px; }
+}
+@media (min-width: 1000px) {
+  body { zoom: 1.25; }
+  main:has(.vgrid, .list) { max-width: 1000px; }
+  .list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; align-items: start; }
+  .vgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; align-items: start; }
+  .vgrid .vcard { margin-bottom: 14px; }
+}

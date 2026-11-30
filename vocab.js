@@ -167,7 +167,7 @@
         <p class="muted" style="margin:8px 0 0;font-size:13px">흐릿한 한글은 눌러서 확인하고, 한 번 더 누르면 다시 가려져요.</p></div>
       <button class="btn" id="pcards" ${due.length || nw.length ? "" : "disabled"}>🃏 이 팩 카드 · 복습 ${due.length} + 새 단어 ${Math.min(nw.length, 10)}</button>
       ${hasF ? `<div class="row2"><a class="btn ghost" href="#vocab/${d.lang}/drill/${p.id}">🔁 활용 연습</a><a class="btn ghost" href="#vocab/${d.lang}/cloze/${p.id}">✍️ 예문 빈칸</a></div>` : ""}
-      ${p.words.map(w => wordCard(d, w, hideKo)).join("")}`;
+      <div class="vgrid">${p.words.map(w => wordCard(d, w, hideKo)).join("")}</div>`;
     $("#hideko").onclick = () => { hideKo = !hideKo; const y = scrollY; packPage(d, pid); scrollTo(0, y); };
     $("#pcards").onclick = () => { if (startCards(d, p.words, 10)) nav(`#vocab/${d.lang}/card`); };
   }
