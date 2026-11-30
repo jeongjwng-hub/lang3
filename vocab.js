@@ -18,7 +18,7 @@
   // ---------- 작은 도구 ----------
   const gk = pos => (pos.startsWith("v") ? "v" : pos);              // 활용표 종류: v / i / na
   const rb = s => L3.ruby(s).replace(/\*\*(.+?)\*\*/g, '<mark class="tg">$1</mark>');
-  const rbf = s => `<span class="force">${rb(s)}</span>`;            // 후리가나를 꺼 놔도 읽기가 보이게
+  const rbf = s => `<span class="force">${rb(s)}</span>`;            // 글자만으로는 보기를 구별할 수 없을 때(来る 등)에만 사용
   const pl = s => s.replace(/\{([^|}]+)\|[^}]+\}/g, "$1").replace(/\*\*/g, "");
   const kn = s => s.replace(/\{[^|}]+\|([^}]+)\}/g, "$1").replace(/\*\*/g, "");
   const short = ko => ko.split(/,\s*/).slice(0, 2).join(", ");
@@ -178,7 +178,7 @@
     if (!c) return cardDone(d);
     const w = c.w;
     const front = c.mode === "rec"
-      ? `<div class="vbig" lang="ja">${rbf(w.w)}</div><div class="play" style="justify-content:center"><button data-aud="vocab/ja/${w.id}">🔊 듣기</button></div><p class="muted">뜻을 떠올려 보세요 ${c.isNew ? "· 새 단어" : ""}</p>`
+      ? `<div class="vbig" lang="ja">${rb(w.w)}</div><div class="play" style="justify-content:center"><button data-aud="vocab/ja/${w.id}">🔊 듣기</button></div><p class="muted">뜻을 떠올려 보세요 ${c.isNew ? "· 새 단어" : ""}</p>`
       : `<div class="ko vk">${esc(w.ko)}</div><p class="muted">${esc(posName(d, w))} · 일본어로 말해 보세요</p><button class="mini" id="hint">💡 첫 글자 힌트</button><span id="hintv" class="muted" lang="ja"></span>`;
     const back = `<div class="vbig" lang="ja">${rb(w.w)}</div><div class="ko vk">${esc(w.ko)}</div>
         <div class="play" style="justify-content:center"><button data-aud="vocab/ja/${w.id}">🔊 단어</button><button data-aud="vocab/ja/${w.id}-1">🔊 예문</button></div>
@@ -307,9 +307,9 @@
       const parts = q.e.ja.split(/\*\*.+?\*\*/);
       body = `<div class="ko vk">${esc(q.e.ko)}</div>
         <div class="vj big" lang="ja" id="sent">${rb(parts[0])}<span class="blank">＿＿＿</span>${rb(parts[1] || "")}</div>
-        <p class="muted"><b lang="ja">${rbf(w.w)}</b> (${esc(w.ko.split(",")[0])}) → <b>${esc(lab[0])}</b> <small>${esc(lab[1])}</small></p>`;
+        <p class="muted"><b lang="ja">${rb(w.w)}</b> (${esc(w.ko.split(",")[0])}) → <b>${esc(lab[0])}</b> <small>${esc(lab[1])}</small></p>`;
     } else {
-      body = `<div class="vbig" lang="ja">${rbf(w.w)}</div><div class="ko vk">${esc(w.ko)}</div>
+      body = `<div class="vbig" lang="ja">${rb(w.w)}</div><div class="ko vk">${esc(w.ko)}</div>
         <p class="ask">👉 <b>${esc(lab[0])}</b> <small>${esc(lab[1])}</small></p>`;
     }
     view.innerHTML = `<p class="muted">${s.i + 1} / ${s.n} · ${cloze ? "예문 빈칸" : "활용 연습"}</p>
@@ -387,11 +387,12 @@
           q.opts = shuffle([{ t: esc(short(w.ko)), ok: true }, ...ds.map(x => ({ t: esc(short(x.ko)), ok: false }))]);
         } else if (type === "prod") {
           const ds = near(w, x => sameKind(w, x) && pl(x.w) !== pl(w.w)).slice(0, 3);
-          q.opts = shuffle([{ t: rbf(w.w), ok: true }, ...ds.map(x => ({ t: rbf(x.w), ok: false }))]);
+          { const ws = [w, ...ds].map(x => x.w), f = new Set(ws.map(pl)).size < ws.length; // 글자가 같은 보기가 있을 때만 후리가나 고정
+            q.opts = shuffle([{ t: f ? rbf(w.w) : rb(w.w), ok: true }, ...ds.map(x => ({ t: f ? rbf(x.w) : rb(x.w), ok: false }))]); }
         } else if (type === "conj") {
           q.f = shuffle(w.drill)[0];
-          q.opts = options(w, q.f).map(o => ({ t: rb(o.t), ok: o.ok, plain: pl(o.t) }));
-          if (new Set(q.opts.map(o => o.plain)).size < q.opts.length) q.opts = q.opts.map(o => ({ ...o, t: rbf(o.t) })); // 읽기만 다른 보기는 후리가나 고정
+          const os = options(w, q.f), f = new Set(os.map(o => pl(o.t))).size < os.length; // 읽기만 다른 보기(来る)는 후리가나 고정
+          q.opts = os.map(o => ({ t: f ? rbf(o.t) : rb(o.t), ok: o.ok }));
         } else {
           const ms = mutations(kn(w.w)).slice(0, 3);
           q.opts = shuffle([{ t: esc(kn(w.w)), ok: true }, ...ms.map(m => ({ t: esc(m), ok: false }))]);
@@ -410,9 +411,9 @@
     const s = sess, q = s.qs[s.i];
     if (!q) return finishTest(d);
     const w = q.w; let body;
-    if (q.type === "mean") body = `<div class="vbig" lang="ja">${rbf(w.w)}</div><p class="ask">뜻은?</p>`;
+    if (q.type === "mean") body = `<div class="vbig" lang="ja">${rb(w.w)}</div><p class="ask">뜻은?</p>`;
     else if (q.type === "prod") body = `<div class="ko vk">${esc(short(w.ko))}</div><p class="ask">일본어로 알맞은 것은? <small>(${esc(posName(d, w))})</small></p>`;
-    else if (q.type === "conj") { const lab = d.labels[gk(w.pos)][q.f]; body = `<div class="vbig" lang="ja">${rbf(w.w)}</div><div class="ko vk">${esc(w.ko)}</div><p class="ask">👉 <b>${esc(lab[0])}</b> <small>${esc(lab[1])}</small></p>`; }
+    else if (q.type === "conj") { const lab = d.labels[gk(w.pos)][q.f]; body = `<div class="vbig" lang="ja">${rb(w.w)}</div><div class="ko vk">${esc(w.ko)}</div><p class="ask">👉 <b>${esc(lab[0])}</b> <small>${esc(lab[1])}</small></p>`; }
     else body = `<div class="vbig" lang="ja">${esc(pl(w.w))}</div><p class="ask">읽는 법은?</p>`;
     view.innerHTML = `<p class="muted">${s.i + 1} / ${s.qs.length} · ${SEC[q.type]}</p>
       <div class="bar" style="margin-bottom:14px"><i style="width:${(s.i / s.qs.length) * 100}%"></i></div>
