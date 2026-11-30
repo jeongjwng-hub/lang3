@@ -83,8 +83,8 @@
         <span class="tag ja">${esc(posName(d, w))}</span>${e ? `<span class="badge ${e.s >= 2 ? "ok" : ""}">${e.s >= 2 ? "아는 단어" : "공부 중"}</span>` : ""}</div>
       <div class="ko vk ${hide ? "hid" : ""}">${esc(w.ko)}</div>
       ${exHTML(d, w, hide)}
-      <div class="note">${esc(w.note)}</div>
-      ${w.forms ? formsTable(Object.assign(d), w) : ""}
+      <div class="note mk ${hide ? "hid" : ""}">${esc(w.note)}</div>
+      ${w.forms ? formsTable(d, w) : ""}
     </div>`;
   }
 
@@ -147,14 +147,15 @@
   }
 
   // ---------- 화면: 단어 팩 ----------
-  let hideKo = false;
+  let hideKo = true; // 한글 뜻·해설은 처음엔 모자이크 → 누르면 보이고, 다시 누르면 가려져요
   function packPage(d, pid) {
     const p = d.packById[pid]; if (!p) return nav(`#vocab/${d.lang}`);
     const V = vs(d.lang), due = dueWords(d, p.words), nw = newWords(d, p.words), hasF = p.words.some(w => w.forms);
     view.innerHTML = `<a class="muted" href="#vocab/${d.lang}">← 어휘 홈</a>
       <div class="hero" style="margin-top:8px"><div class="day">${p.tier}단계 · ${esc(d.tiers[p.tier][0])} · ${p.themes.map(t => THEME[t]).join(" · ")}</div>
         <h2>${p.emoji} ${esc(p.title)}</h2><p>${esc(p.desc)}</p>
-        <div class="play" style="margin-top:12px"><button id="hideko">${hideKo ? "🙈 뜻 보이기" : "🙈 뜻 가리기"}</button></div></div>
+        <div class="play" style="margin-top:12px"><button id="hideko">${hideKo ? "👀 한글 모두 보이기" : "🙈 한글 모두 가리기"}</button></div>
+        <p class="muted" style="margin:8px 0 0;font-size:13px">흐릿한 한글은 눌러서 확인하고, 한 번 더 누르면 다시 가려져요.</p></div>
       <button class="btn" id="pcards" ${due.length || nw.length ? "" : "disabled"}>🃏 이 팩 카드 · 복습 ${due.length} + 새 단어 ${Math.min(nw.length, 10)}</button>
       ${hasF ? `<div class="row2"><a class="btn ghost" href="#vocab/${d.lang}/drill/${p.id}">🔁 활용 연습</a><a class="btn ghost" href="#vocab/${d.lang}/cloze/${p.id}">✍️ 예문 빈칸</a></div>` : ""}
       ${p.words.map(w => wordCard(d, w, hideKo)).join("")}`;
@@ -182,8 +183,8 @@
       : `<div class="ko vk">${esc(w.ko)}</div><p class="muted">${esc(posName(d, w))} · 일본어로 말해 보세요</p><button class="mini" id="hint">💡 첫 글자 힌트</button><span id="hintv" class="muted" lang="ja"></span>`;
     const back = `<div class="vbig" lang="ja">${rb(w.w)}</div><div class="ko vk">${esc(w.ko)}</div>
         <div class="play" style="justify-content:center"><button data-aud="vocab/ja/${w.id}">🔊 단어</button><button data-aud="vocab/ja/${w.id}-1">🔊 예문</button></div>
-        <div class="vback">${exHTML(d, w, false)}
-        <div class="note">${esc(w.note)}</div>${w.forms ? formsTable(d, w) : ""}</div>`;
+        <div class="vback">${exHTML(d, w, true)}
+        <div class="note mk hid">${esc(w.note)}</div>${w.forms ? formsTable(d, w) : ""}</div>`;
     view.innerHTML = `<p class="muted">${s.i + 1} / ${s.cards.length}</p>
       <div class="bar" style="margin-bottom:14px"><i style="width:${(s.i / s.cards.length) * 100}%"></i></div>
       <div class="card flash vflash"><div><span class="tag ja">${c.mode === "rec" ? "뜻 맞히기" : "일본어로 말하기"}</span></div>${s.shown ? back : front}</div>
@@ -543,6 +544,7 @@
 
   view.addEventListener("click", e => {
     if (!location.hash.startsWith("#vocab")) return;
+    const mk = e.target.closest(".mk"); if (mk) return mk.classList.toggle("hid");
     const lb = e.target.closest("[data-vlang]"); if (lb) return nav(`#vocab/${lb.dataset.vlang}`);
     const dr = e.target.closest("[data-vdrill]"); if (dr) return nav(`#vocab/ja/drill/${dr.dataset.vdrill}`);
   });

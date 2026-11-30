@@ -226,7 +226,8 @@ mark.tg { background: color-mix(in srgb, var(--ja) 18%, transparent); color: inh
 .fc b { font-weight: 600; font-size: 16px; font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif; }
 .vflash { text-align: center; min-height: 260px; }
 .vback { text-align: left; margin-top: 8px; }
-.vcard .ko.hid, .vex .ko.hid { filter: blur(6px); user-select: none; }
+.vcard .ko.hid, .vex .ko.hid, .mk.hid { filter: blur(6px); user-select: none; }
+.vcard .ko.hid, .vex .ko.hid, .mk { cursor: pointer; }
 .vflash .ko.vk { font-size: 22px; }
 .vchips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .vchips button { border: 1px solid var(--line); background: var(--bg); border-radius: 999px; padding: 6px 12px; font-size: 14px; }
