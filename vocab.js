@@ -46,7 +46,8 @@
   const dueWords = (d, pool) => pool.filter(w => isDue(vs(d.lang).w[w.id]));
   function newWords(d, pool) {
     const V = vs(d.lang), ids = new Set(pool.map(w => w.id));
-    const order = [...V.rec, ...d.packs.map(p => p.id).filter(id => !V.rec.includes(id))];
+    const cust = d.packs.filter(p => p.custom).map(p => p.id);
+    const order = [...new Set([...V.rec, ...cust, ...d.packs.map(p => p.id)])];
     const list = [...V.prio, ...order.flatMap(pid => d.packById[pid].words.map(w => w.id))];
     const seen = new Set();
     return list.filter(id => ids.has(id) && !V.w[id] && !seen.has(id) && seen.add(id)).map(id => d.byId[id]);
@@ -121,8 +122,9 @@
       <div class="row2"><a class="btn ghost" href="#vocab/${d.lang}/drill/all">🔁 활용 연습</a><a class="btn ghost" href="#vocab/${d.lang}/cloze/all">✍️ 예문 빈칸</a></div>
       <a class="btn ghost" href="#vocab/${d.lang}/rules">📐 활용 규칙 한눈에 보기</a>
       ${formAcc(d)}
+      ${customPacks(d)}
       ${[1, 2, 3].map(t => `<h3 class="tier">${t}단계 · ${esc(d.tiers[t][0])}</h3><p class="muted" style="margin:-4px 0 8px">${esc(d.tiers[t][1])}</p>
-        <div class="list">${d.packs.filter(p => p.tier === t).map(p => packRow(d, p)).join("")}</div>`).join("")}
+        <div class="list">${d.packs.filter(p => p.tier === t && !p.custom).map(p => packRow(d, p)).join("")}</div>`).join("")}
       <button class="btn ghost" id="vOffline">📥 어휘 음성 미리 저장 (인터넷 없이 듣기)</button>`;
     $("#starttest") && ($("#starttest").onclick = () => startTest(d));
     $("#retest") && ($("#retest").onclick = () => { if (confirm("레벨테스트를 다시 볼까요? (이전 기록은 남아요)")) startTest(d); });
@@ -136,6 +138,13 @@
         b.textContent = "✅ 어휘 음성 저장 완료";
       } catch (err) { b.disabled = false; b.textContent = "저장 실패 — 인터넷 연결을 확인하고 다시 눌러 주세요"; }
     };
+  }
+  function customPacks(d) {
+    const cs = d.packs.filter(p => p.custom);
+    if (!cs.length) return "";
+    return `<h3 class="tier">🎯 내 테스트 결과 맞춤 팩</h3>
+      <p class="muted" style="margin:-4px 0 8px">'일상 확장' 단계에서 약했던 2그룹(る) 동사·친구 대화 표현을 보강해요. 카드의 새 단어도 이 팩이 먼저 나와요.</p>
+      <div class="list">${cs.map(p => packRow(d, p)).join("")}</div>`;
   }
   function formAcc(d) {
     const fs = vs(d.lang).fs, keys = Object.keys(fs).filter(k => fs[k][1] >= 3);

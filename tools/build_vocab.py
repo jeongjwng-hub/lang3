@@ -11,9 +11,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools", "vocab_src"))
 import conj
 from conj import SEG, plain, kana
-import t1, t2, t3a, t3b
+import t1, t2, t3a, t3b, t4
 
-PACKS = t1.PACKS + t2.PACKS + t3a.PACKS + t3b.PACKS
+PACKS = t1.PACKS + t2.PACKS + t3a.PACKS + t3b.PACKS + t4.PACKS
 CJK = re.compile(r"[一-鿿々]")
 HIRA = re.compile(r"^[ぁ-ゖー]+$")
 MARK = re.compile(r"\*\*(.+?)\*\*")
@@ -129,7 +129,10 @@ def main():
             err(f"팩 id 중복 {p['id']}")
         seen.add(p["id"])
         words = [build_word(p["id"], n, sp, p["tier"]) for n, sp in enumerate(p["words"], 1)]
-        packs.append({"id": p["id"], "tier": p["tier"], "emoji": p["emoji"], "title": p["title"], "desc": p["desc"], "themes": p["themes"], "words": words})
+        pk = {"id": p["id"], "tier": p["tier"], "emoji": p["emoji"], "title": p["title"], "desc": p["desc"], "themes": p["themes"], "words": words}
+        if p.get("custom"):
+            pk["custom"] = True
+        packs.append(pk)
     demo = []
     for pos, w, ko in DEMO:
         yoi = plain(w) == "いい"

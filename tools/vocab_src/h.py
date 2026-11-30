@@ -7,6 +7,6 @@ def W(w, pos, ko, note, ex, lim=False, yoi=False):
     return dict(w=w, pos=pos, ko=ko, note=note, ex=ex, lim=lim, yoi=yoi)
 
 
-def P(pid, tier, emoji, title, desc, themes, words):
-    """tier: 1(기초 다지기) 2(일상 확장) 3(한 단계 위) / themes: travel daily friend work"""
-    return dict(id=pid, tier=tier, emoji=emoji, title=title, desc=desc, themes=themes, words=words)
+def P(pid, tier, emoji, title, desc, themes, words, custom=False):
+    """tier: 1(기초 다지기) 2(일상 확장) 3(한 단계 위) / themes: travel daily friend work / custom: 레벨테스트 결과에 맞춰 따로 만든 팩이면 True"""
+    return dict(id=pid, tier=tier, emoji=emoji, title=title, desc=desc, themes=themes, words=words, custom=custom)
