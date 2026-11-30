@@ -33,6 +33,7 @@
     keys(a.w, b.w).forEach(id => {
       const x = (a.w || {})[id], y = (b.w || {})[id], r = { ...newer(x, y, "s") };
       const n = [x && x.n, y && y.n].filter(Boolean).sort()[0]; if (n) r.n = n; // 처음 만난 날은 더 이른 쪽
+      if ((x && x.p) || (y && y.p)) r.p = { ...newer(x && x.p, y && y.p, "s") }; // 말하기 연습 기록(p)은 따로 합쳐요
       w[id] = r;
     });
     const fs = {};

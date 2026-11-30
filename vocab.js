@@ -114,11 +114,15 @@
           <p class="muted">객관식 40문제 (약 5분). 뜻 · 말하기용 단어 · 활용 · 한자 읽기를 모두 확인하고, 내 수준에 맞는 단어 팩을 추천해 드려요. 모르면 '모르겠어요'를 눌러도 괜찮아요.</p>
           <button class="btn" id="starttest">테스트 시작하기</button></div>`;
     const prioN = V.prio.filter(id => !V.w[id]).length;
+    const speakN = speakPool(d, all).length, seenN = all.filter(w => V.w[w.id]).length;
     view.innerHTML = `${langChips(d)}
       ${levelCard}
       <div class="card"><h3>🃏 오늘의 단어 카드</h3>
         <p class="muted">복습 ${due.length}개 · 새 단어 ${Math.min(nw.length, 5)}개 (${knownCount(d, all)}/${all.length} 외움)${prioN ? ` · 테스트에서 틀린 단어 ${prioN}개를 먼저 보여 줘요` : ""}</p>
         <button class="btn" id="cards" ${due.length || nw.length ? "" : "disabled"}>${due.length || nw.length ? "카드 시작" : "오늘 할 카드가 없어요 👍"}</button></div>
+      <div class="card"><h3>🗣️ 말하기 카드</h3>
+        <p class="muted">한국어 문장을 보고 일본어로 소리 내어 말해 보는 연습이에요. 뜻은 아는데 입에서 안 나오는 단어를 끌어내요.<br>오늘 ${speakN}개 · 입으로 나오는 단어 ${speakKnown(d, all)}/${seenN}개</p>
+        <button class="btn" id="speak" ${speakN ? "" : "disabled"}>${speakN ? "말하기 시작" : seenN ? "오늘 할 말하기가 없어요 👍" : "먼저 단어 카드로 단어를 만나 보세요"}</button></div>
       <div class="row2"><a class="btn ghost" href="#vocab/${d.lang}/drill/all">🔁 활용 연습</a><a class="btn ghost" href="#vocab/${d.lang}/cloze/all">✍️ 예문 빈칸</a></div>
       <a class="btn ghost" href="#vocab/${d.lang}/rules">📐 활용 규칙 한눈에 보기</a>
       ${formAcc(d)}
@@ -129,6 +133,7 @@
     $("#starttest") && ($("#starttest").onclick = () => startTest(d));
     $("#retest") && ($("#retest").onclick = () => { if (confirm("레벨테스트를 다시 볼까요? (이전 기록은 남아요)")) startTest(d); });
     $("#cards").onclick = () => { if (startCards(d, all, 5)) nav(`#vocab/${d.lang}/card`); };
+    $("#speak").onclick = () => { if (startSpeak(d, all, 10)) nav(`#vocab/${d.lang}/speak`); };
     $("#vOffline").onclick = async e => {
       const b = e.target; b.disabled = true;
       try {
@@ -166,10 +171,12 @@
         <div class="play" style="margin-top:12px"><button id="hideko">${hideKo ? "👀 한글 모두 보이기" : "🙈 한글 모두 가리기"}</button></div>
         <p class="muted" style="margin:8px 0 0;font-size:13px">흐릿한 한글은 눌러서 확인하고, 한 번 더 누르면 다시 가려져요.</p></div>
       <button class="btn" id="pcards" ${due.length || nw.length ? "" : "disabled"}>🃏 이 팩 카드 · 복습 ${due.length} + 새 단어 ${Math.min(nw.length, 10)}</button>
+      ${speakPool(d, p.words).length ? `<button class="btn ghost" id="pspeak">🗣️ 이 팩 말하기 카드 · ${Math.min(speakPool(d, p.words).length, 10)}개</button>` : ""}
       ${hasF ? `<div class="row2"><a class="btn ghost" href="#vocab/${d.lang}/drill/${p.id}">🔁 활용 연습</a><a class="btn ghost" href="#vocab/${d.lang}/cloze/${p.id}">✍️ 예문 빈칸</a></div>` : ""}
       <div class="vgrid">${p.words.map(w => wordCard(d, w, hideKo)).join("")}</div>`;
     $("#hideko").onclick = () => { hideKo = !hideKo; const y = scrollY; packPage(d, pid); scrollTo(0, y); };
     $("#pcards").onclick = () => { if (startCards(d, p.words, 10)) nav(`#vocab/${d.lang}/card`); };
+    $("#pspeak") && ($("#pspeak").onclick = () => { if (startSpeak(d, p.words, 10)) nav(`#vocab/${d.lang}/speak`); });
   }
 
   // ---------- 단어 카드 (간격 복습) ----------
@@ -202,7 +209,7 @@
     const grade = ok => {
       const V = vs(d.lang), e = V.w[w.id];
       if (!c.again) {
-        V.w[w.id] = { s: ok ? Math.min((e ? e.s : 0) + 1, INTERVALS.length) : 0, l: today(), n: e ? e.n : today() };
+        V.w[w.id] = { ...e, s: ok ? Math.min((e ? e.s : 0) + 1, INTERVALS.length) : 0, l: today(), n: e ? e.n : today() }; // ...e: 말하기 기록(p)을 지우지 않게
         save();
         if (ok) s.ok++; else { s.wrong.add(w.id); s.cards.push({ ...c, again: true, mode: "rec", isNew: false }); }
       }
@@ -223,9 +230,77 @@
     view.innerHTML = `<div class="done-banner"><div class="big">🎉</div><h2 style="margin:6px 0">카드 끝!</h2>
       <p class="muted">${s.total}장 중 ${s.ok}장을 바로 맞혔어요.${s.wrong.size ? ` 헷갈린 ${s.wrong.size}개는 내일 다시 나와요.` : ""}</p></div>
       ${more ? `<button class="btn" id="more">새 단어 5개 더 하기</button>` : ""}
+      ${speakPool(d, d.words).length ? `<button class="btn ghost" id="gospeak">🗣️ 말하기 카드로 (입으로 말해 보기)</button>` : ""}
       <a class="btn ghost" href="#vocab/${d.lang}/drill/all">🔁 활용 연습으로</a>
       <a class="btn ghost" href="#vocab/${d.lang}">어휘 홈으로</a>`;
     $("#more") && ($("#more").onclick = () => { if (startCards(d, d.words, 5)) nav(`#vocab/${d.lang}/card`); });
+    $("#gospeak") && ($("#gospeak").onclick = () => { if (startSpeak(d, d.words, 10)) nav(`#vocab/${d.lang}/speak`); });
+  }
+
+  // ---------- 말하기 카드: 한국어 문장을 보고 일본어로 소리 내어 말하기 ----------
+  // '뜻을 아는 것'과 '입으로 나오는 것'은 달라서, 단어마다 말하기 단계(p)를 따로 기록하고 복습 일정도 따로 가요.
+  const pDue = e => !!e && (!e.p || (e.p.s < INTERVALS.length && daysBetween(e.p.l, today()) >= INTERVALS[e.p.s]));
+  const speakPool = (d, pool) => pool.filter(w => w.ex.length && pDue(vs(d.lang).w[w.id])); // 이미 만난 단어만
+  const speakKnown = (d, pool) => pool.filter(w => ((vs(d.lang).w[w.id] || {}).p || {}).s >= 2).length;
+  function startSpeak(d, pool, max) {
+    const V = vs(d.lang), due = speakPool(d, pool);
+    const rev = shuffle(due.filter(w => V.w[w.id].p)), fresh = due.filter(w => !V.w[w.id].p);
+    // 새로 시작할 땐 '뜻은 아는' 단어부터: 알지만 말이 안 나오는 단어를 입으로 끌어내는 게 목적이에요
+    const order = [...rev, ...shuffle(fresh.filter(w => V.w[w.id].s >= 2)), ...shuffle(fresh.filter(w => V.w[w.id].s < 2))].slice(0, max);
+    if (!order.length) return false;
+    const cards = order.map(w => ({ w, i: ((V.w[w.id].p || {}).n || 0) % w.ex.length })); // 예문은 번갈아 가며
+    sess = { kind: "speak", lang: d.lang, cards: shuffle(cards), i: 0, shown: false, hint: 0, wrong: new Set(), ok: 0, total: cards.length };
+    return true;
+  }
+  function speakView(d) {
+    const s = sess, c = s.cards[s.i];
+    if (!c) return speakDone(d);
+    const w = c.w, ex = w.ex[c.i], g = gk(w.pos), form = ex.form && d.labels[g] ? d.labels[g][ex.form][0] : "";
+    const front = `<div class="ko vk">${esc(ex.ko)}</div>
+      <p class="muted">소리 내어 일본어로 말해 본 뒤 '정답 보기'를 눌러요.<br>머릿속으로만 하면 효과가 반으로 줄어요.</p>
+      <div><button class="mini" id="hint">💡 힌트</button></div><div class="vhint muted" id="hintv" lang="ja"></div>`;
+    const back = `<div class="vj big" lang="ja">${rb(ex.ja)}</div>
+      <div class="play" style="justify-content:center"><button data-aud="vocab/ja/${w.id}-${c.i + 1}">🔊 문장</button><button data-aud="vocab/ja/${w.id}-${c.i + 1}" data-slow="1">🐢 천천히</button><button data-aud="vocab/ja/${w.id}">🔊 단어</button></div>
+      <div class="ko vk vsub">${esc(ex.ko)}</div>
+      <div class="vback"><div class="muted"><span lang="ja">${rb(w.w)}</span> · ${esc(w.ko)}${form ? ` · ${esc(form)}` : ""}</div>
+        <div class="note mk hid">${esc(w.note)}</div>
+        <p class="muted" style="margin:10px 0 0">🔁 방금 들은 소리를 한 번 더 따라 말해 보세요.</p></div>`;
+    view.innerHTML = `<p class="muted">${s.i + 1} / ${s.cards.length}</p>
+      <div class="bar" style="margin-bottom:14px"><i style="width:${(s.i / s.cards.length) * 100}%"></i></div>
+      <div class="card flash vflash"><div><span class="tag ja">🗣️ 일본어로 말하기</span></div>${s.shown ? back : front}</div>
+      ${s.shown ? `<div class="row2"><button class="btn ghost" id="bad">😅 막혔어요</button><button class="btn" id="good">😊 말했어요</button></div>` : `<button class="btn" id="show">정답 보기</button>`}
+      <button class="btn ghost" id="quit">그만하기</button>`;
+    const grade = ok => {
+      const e = vs(d.lang).w[w.id];
+      if (!c.again) {
+        const p = e.p || { s: 0, n: 0 };
+        e.p = { s: ok ? Math.min(p.s + 1, INTERVALS.length) : 0, l: today(), n: (p.n || 0) + 1 };
+        save();
+        if (ok) s.ok++; else { s.wrong.add(w.id); s.cards.push({ w, i: (c.i + 1) % w.ex.length, again: true }); }
+      }
+      s.i++; s.shown = false; s.hint = 0; speakView(d);
+    };
+    if (s.shown) {
+      playPath(`audio/vocab/ja/${w.id}-${c.i + 1}.m4a`);
+      $("#good").onclick = () => grade(true); $("#bad").onclick = () => grade(false);
+    } else {
+      $("#show").onclick = () => { s.shown = true; speakView(d); };
+      $("#hint").onclick = () => {
+        s.hint++;
+        $("#hintv").innerHTML = s.hint === 1 ? `핵심 단어: ${esc(kn(w.w)[0])}… (${kn(w.w).length}글자)` : `핵심 단어: ${rb(w.w)}${form ? ` · ${esc(form)}` : ""}`;
+      };
+    }
+    $("#quit").onclick = () => { sess = null; nav(`#vocab/${d.lang}`); };
+  }
+  function speakDone(d) {
+    const s = sess; sess = null;
+    const left = speakPool(d, d.words).length;
+    view.innerHTML = `<div class="done-banner"><div class="big">🗣️</div><h2 style="margin:6px 0">말하기 끝!</h2>
+      <p class="muted">${s.total}장 중 ${s.ok}장을 바로 말했어요.${s.wrong.size ? ` 막힌 ${s.wrong.size}개는 내일 다시 나와요.` : ""}</p>
+      <p class="muted">지금까지 입으로 나오는 단어 ${speakKnown(d, d.words)}개</p></div>
+      ${left ? `<button class="btn" id="more">10개 더 말하기 (남은 ${left}개)</button>` : ""}
+      <a class="btn ghost" href="#vocab/${d.lang}">어휘 홈으로</a>`;
+    $("#more") && ($("#more").onclick = () => { if (startSpeak(d, d.words, 10)) nav(`#vocab/${d.lang}/speak`); });
   }
 
   // ---------- 활용 연습 · 예문 빈칸 공통 ----------
@@ -545,6 +620,7 @@
       case "drill": return drillSetup(d, arg || "all", "drill");
       case "cloze": return drillSetup(d, arg || "all", "cloze");
       case "card": return sess && sess.kind === "card" ? cardView(d) : nav(`#vocab/${lang}`);
+      case "speak": return sess && sess.kind === "speak" ? speakView(d) : nav(`#vocab/${lang}`);
       case "run": return sess && (sess.kind === "drill" || sess.kind === "cloze") ? qView(d) : nav(`#vocab/${lang}`);
       case "test": return sess && sess.kind === "test" ? testView(d) : nav(`#vocab/${lang}`);
       default: return home(d);
