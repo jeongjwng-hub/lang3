@@ -3,6 +3,22 @@
  "channel": "@heytablo",
  "videos": [
   {
+   "id": "YTdiA1CSTXQ",
+   "title": "How is anybody supposed to get an A at this school?! #heytablo #podcast #헤이타블로",
+   "date": "2026-11-30",
+   "url": "https://www.youtube.com/watch?v=YTdiA1CSTXQ",
+   "summary": "타블로가 캐나다와 서울의 학교 성적 기준(A를 받기 위한 점수)의 차이에 당황했던 경험을 유쾌하게 회상합니다.",
+   "expressions": [],
+   "detail": {
+    "status": "done",
+    "done_sec": 300,
+    "duration": 300,
+    "lines": 9,
+    "notes": 5
+   },
+   "analyzed": "2026-12-01"
+  },
+  {
    "id": "x0T96jO_UWI",
    "title": "Kicked Out Of School. Failed At My Job. Best Thing Ever | Hey Tablo Ep.48",
    "date": "2026-11-24",

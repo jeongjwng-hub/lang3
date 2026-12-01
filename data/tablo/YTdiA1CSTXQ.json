@@ -1,0 +1,131 @@
+{
+ "id": "YTdiA1CSTXQ",
+ "lines": [
+  {
+   "sec": 0,
+   "time": "0:00",
+   "speaker": "Tablo",
+   "text": "When I first saw the grading scale,",
+   "lang": "en",
+   "tr": "처음 성적 기준표를 봤을 때",
+   "notes": [
+    {
+     "phrase": "grading scale",
+     "meaning": "성적 부여 기준표나 등급 산정 방식을 뜻합니다."
+    }
+   ]
+  },
+  {
+   "sec": 2,
+   "time": "0:02",
+   "speaker": "Tablo",
+   "text": "I'm coming from 86 and above is an A to 94 and above is an A, right?",
+   "lang": "en",
+   "tr": "난 86점 이상이 A인 곳에서 왔는데, 94점 이상이 A라니 맞지?",
+   "notes": [
+    {
+     "phrase": "86 and above",
+     "meaning": "86점 이상이라는 표현으로, 기준 점수 초과 및 동등한 점수를 포함할 때 씁니다."
+    }
+   ]
+  },
+  {
+   "sec": 8,
+   "time": "0:08",
+   "speaker": "Tablo",
+   "text": "And I'm like, what is this bullshit?",
+   "lang": "en",
+   "tr": "그래서 '이게 무슨 개소리야?' 싶었죠.",
+   "notes": [
+    {
+     "phrase": "what is this bullshit?",
+     "meaning": "말도 안 되는 상황이나 터무니없는 것에 강한 불만을 표현할 때 쓰는 비속어입니다."
+    }
+   ]
+  },
+  {
+   "sec": 11,
+   "time": "0:11",
+   "speaker": "Tablo",
+   "text": "I was like, how is anybody supposed to get an A at this damn school, right?",
+   "lang": "en",
+   "tr": "이 따위 학교에서 도대체 어떻게 A를 받을 수 있다는 거야? 싶었어요.",
+   "notes": [
+    {
+     "phrase": "supposed to",
+     "meaning": "~해야 한다, ~하기로 되어 있다 라는 뜻으로 의무나 당위성을 나타냅니다."
+    }
+   ]
+  },
+  {
+   "sec": 18,
+   "time": "0:18",
+   "speaker": "Tablo",
+   "text": "But everyone else was like getting A's, right?",
+   "lang": "en",
+   "tr": "근데 다른 애들은 다 A를 받고 있는 거예요.",
+   "notes": []
+  },
+  {
+   "sec": 21,
+   "time": "0:21",
+   "speaker": "Tablo",
+   "text": "So I was like, who are these kids?",
+   "lang": "en",
+   "tr": "그래서 난 '얘네 뭐야?' 싶었죠.",
+   "notes": []
+  },
+  {
+   "sec": 23,
+   "time": "0:23",
+   "speaker": "Tablo",
+   "text": "Where did you find these specimens of, like, are they, like, androids?",
+   "lang": "en",
+   "tr": "이런 표본들은 대체 어디서 데려온 거야, 안드로이드인가?",
+   "notes": [
+    {
+     "phrase": "specimen",
+     "meaning": "본래 '표본'이나 '시료'를 뜻하지만, 여기서는 특이한 인간 유형을 비유적으로 표현했습니다."
+    }
+   ]
+  },
+  {
+   "sec": 29,
+   "time": "0:29",
+   "speaker": "Tablo",
+   "text": "Like, where did you get these Asians?",
+   "lang": "en",
+   "tr": "이 아시안들은 어디서 구해온 거냐고.",
+   "notes": []
+  },
+  {
+   "sec": 33,
+   "time": "0:33",
+   "speaker": "Tablo",
+   "text": "They're all geniuses.",
+   "lang": "en",
+   "tr": "다들 천재들이란 말이에요.",
+   "notes": []
+  }
+ ],
+ "sections": [
+  {
+   "start": 0,
+   "end": 300,
+   "summary": "타블로가 캐나다와 서울의 학교 성적 기준(A를 받기 위한 점수)의 차이에 당황했던 경험을 유쾌하게 회상합니다.",
+   "model": "gemini-3.5-flash-lite"
+  }
+ ],
+ "done_sec": 300,
+ "duration": 300,
+ "chapters": [],
+ "title": "How is anybody supposed to get an A at this school?! #heytablo #podcast #헤이타블로",
+ "url": "https://www.youtube.com/watch?v=YTdiA1CSTXQ",
+ "ai_chapters": [
+  {
+   "sec": 0,
+   "title": "미국의 생소한 학점 기준에 당황한 사연"
+  }
+ ],
+ "ai_ch_upto": 300
+}
