@@ -71,7 +71,12 @@ main { max-width: 640px; margin: 0 auto; padding: 16px; outline: none; }
 .item .tx { font-size: 20px; line-height: 1.9; font-weight: 600; word-break: keep-all; }
 .ja .item .tx, .ja .ans, .opt[lang="ja"] { font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif; word-break: normal; line-break: strict; }
 rt { font-size: 10px; color: var(--sub); font-weight: 400; }
-body.nofuri rt { visibility: hidden; }
+/* 읽는 법(후리가나)은 처음엔 숨김 → 한자를 누르면 나타나고, 다시 누르면 사라져요 */
+rt { visibility: hidden; }
+ruby { cursor: pointer; -webkit-tap-highlight-color: transparent; text-decoration: underline dotted 1px; text-decoration-color: color-mix(in srgb, var(--sub) 50%, transparent); text-underline-offset: 5px; }
+ruby.on > rt { visibility: visible; }
+button ruby, a ruby, summary ruby, .force ruby { cursor: inherit; text-decoration: none; }
+.opt.right rt, .opt.wrong rt { visibility: visible; } /* 보기는 답을 고른 뒤에 읽는 법이 보여요 */
 .item .ko { color: var(--sub); margin: 2px 0 6px; }
 .item .ko.hid { filter: blur(6px); user-select: none; }
 .simple { font-size: 13px; color: var(--sub); margin: 6px 0; }

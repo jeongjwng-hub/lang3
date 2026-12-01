@@ -169,7 +169,7 @@
       <div class="hero" style="margin-top:8px"><div class="day">${p.tier}단계 · ${esc(d.tiers[p.tier][0])} · ${p.themes.map(t => THEME[t]).join(" · ")}</div>
         <h2>${p.emoji} ${esc(p.title)}</h2><p>${esc(p.desc)}</p>
         <div class="play" style="margin-top:12px"><button id="hideko">${hideKo ? "👀 한글 모두 보이기" : "🙈 한글 모두 가리기"}</button></div>
-        <p class="muted" style="margin:8px 0 0;font-size:13px">흐릿한 한글은 눌러서 확인하고, 한 번 더 누르면 다시 가려져요.</p></div>
+        <p class="muted" style="margin:8px 0 0;font-size:13px">흐릿한 한글을 누르면 뜻이, 일본어 한자를 누르면 읽는 법이 나와요. 한 번 더 누르면 다시 가려져요.</p></div>
       <button class="btn" id="pcards" ${due.length || nw.length ? "" : "disabled"}>🃏 이 팩 카드 · 복습 ${due.length} + 새 단어 ${Math.min(nw.length, 10)}</button>
       ${speakPool(d, p.words).length ? `<button class="btn ghost" id="pspeak">🗣️ 이 팩 말하기 카드 · ${Math.min(speakPool(d, p.words).length, 10)}개</button>` : ""}
       ${hasF ? `<div class="row2"><a class="btn ghost" href="#vocab/${d.lang}/drill/${p.id}">🔁 활용 연습</a><a class="btn ghost" href="#vocab/${d.lang}/cloze/${p.id}">✍️ 예문 빈칸</a></div>` : ""}

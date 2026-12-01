@@ -14,7 +14,7 @@
 
   // ---------- 저장 ----------
   const KEY = "lang3-state";
-  let S = { done: {}, rev: {}, notes: {}, furi: true };
+  let S = { done: {}, rev: {}, notes: {} };
   try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
@@ -116,7 +116,7 @@
       return { lang: key, ans, opts: shuffle([ans, ...others]) };
     });
   }
-  let hideKo = false;
+  let hideKo = true; // 처음엔 일본어(외국어)만 보이게: 한글 뜻은 모자이크, 한자 읽기도 숨김
   function renderLesson(L, opts = {}) {
     const isDone = !!S.done[L.id];
     const quiz = makeQuiz(L);
@@ -126,7 +126,8 @@
         <div class="day">${L.day}일차 · 오늘의 주제</div>
         <h2>${L.emoji} ${esc(L.topic)}</h2>
         <p>${esc(L.intro)}</p>
-        <div class="play" style="margin-top:12px"><button id="hideko">${hideKo ? "🙈 뜻 보이기" : "🙈 뜻 가리기"}</button></div>
+        <div class="play" style="margin-top:12px"><button id="hideko">${hideKo ? "👀 뜻 모두 보이기" : "🙈 뜻 모두 가리기"}</button></div>
+        <p class="muted" style="margin:8px 0 0;font-size:13px">흐릿한 한글을 누르면 뜻이, 일본어 한자를 누르면 읽는 법이 나와요. 한 번 더 누르면 다시 가려져요.</p>
       </div>
       ${LANGS.map(({ key }) => langHTML(L, key, hideKo)).join("")}
       <h3>🎯 확인 퀴즈</h3>
@@ -620,6 +621,9 @@
   document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => { location.hash = "#" + b.dataset.tab; });
 
   view.addEventListener("click", e => {
+    // 한자를 누르면 읽는 법이 나오고, 한 번 더 누르면 사라져요 (버튼·링크 안의 한자는 제외)
+    const rb = e.target.closest("ruby");
+    if (rb && !rb.closest("button, a, summary, label, .force")) rb.classList.toggle("on");
     const b = e.target.closest("[data-clip]");
     if (b) playClip(b.dataset.clip, !!b.dataset.slow, b);
     const ab = e.target.closest("[data-aud]");
@@ -665,11 +669,6 @@
     const t = e.target.closest("[data-note]"); if (!t) return;
     S.notes[t.dataset.note] = t.value; save();
   });
-  const furi = $("#furi");
-  const applyFuri = () => { document.body.classList.toggle("nofuri", !S.furi); furi.setAttribute("aria-pressed", S.furi); };
-  furi.onclick = () => { S.furi = !S.furi; save(); applyFuri(); };
-  applyFuri();
-
   // 어휘 화면(vocab.js)이 가져다 쓰는 도구들
   window.L3 = { S, save, view, esc, ruby, shuffle, today, daysBetween, INTERVALS, playPath, audioURL, AUDIO_CACHE, render: () => render() };
 
