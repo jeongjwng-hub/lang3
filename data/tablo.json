@@ -10,11 +10,11 @@
    "summary": "타블로가 팟캐스트에서 '전생'에 대한 레딧 글들을 읽고 시청자들의 사연을 나누며 전생의 기억과 인연에 대한 이야기를 나눕니다.",
    "expressions": [],
    "detail": {
-    "status": "running",
-    "done_sec": 1200,
-    "duration": 0,
-    "lines": 128,
-    "notes": 92
+    "status": "done",
+    "done_sec": 2100,
+    "duration": 2100,
+    "lines": 225,
+    "notes": 156
    },
    "analyzed": "2026-12-01"
   },
@@ -663,7 +663,5 @@
    "analyzed": "2026-11-26"
   }
  ],
- "queue": [
-  "zL4qET4i4QI"
- ]
+ "queue": []
 }
