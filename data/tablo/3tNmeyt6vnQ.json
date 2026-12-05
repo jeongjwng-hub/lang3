@@ -1,0 +1,76 @@
+{
+ "id": "3tNmeyt6vnQ",
+ "lines": [
+  {
+   "sec": 0,
+   "time": "0:00",
+   "speaker": "Tablo",
+   "text": "Hot take: every K-drama ever is actually just a past life story.",
+   "lang": "en",
+   "tr": "파격 발언: 모든 K-드라마는 사실 그냥 전생 이야기다.",
+   "notes": [
+    {
+     "phrase": "Hot take",
+     "meaning": "논란이 될 수 있거나 사람들의 이목을 끄는 파격적인 개인적 의견이나 주장을 뜻합니다."
+    }
+   ]
+  },
+  {
+   "sec": 6,
+   "time": "0:06",
+   "speaker": "Tablo",
+   "text": "Name one drama that is not. Try. Just name any drama and I will tell you why it's a past life story.",
+   "lang": "en",
+   "tr": "아닌 드라마 하나만 대보세요. 해보세요. 아무 드라마나 대보면 왜 전생 이야기인지 다 말해드릴게요.",
+   "notes": [
+    {
+     "phrase": "Name one",
+     "meaning": "반박하기 어려운 예시를 하나 대보라며 상대방에게 도전할 때 쓰는 표현입니다."
+    }
+   ]
+  },
+  {
+   "sec": 13,
+   "time": "0:13",
+   "speaker": "Crew",
+   "text": "Mr. Sunshine",
+   "lang": "en",
+   "tr": "미스터 선샤인",
+   "notes": []
+  },
+  {
+   "sec": 14,
+   "time": "0:14",
+   "speaker": "Tablo",
+   "text": "Mr. Sunshine. It's about the past, is it not? Is it not about lives that were lived in the past? Yes, right?",
+   "lang": "en",
+   "tr": "미스터 선샤인. 과거 얘기잖아요, 아니에요? 과거에 살았던 삶들이 아니에요? 네, 맞죠?",
+   "notes": [
+    {
+     "phrase": "is it not?",
+     "meaning": "자신의 주장에 동의를 구하거나 당연하다는 것을 강조할 때 쓰는 부가 의문문입니다."
+    }
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "start": 0,
+   "end": 28,
+   "summary": "타블로는 모든 K-드라마가 본질적으로 전생의 이야기라며, 어떤 드라마를 대도 그게 과거의 삶을 다룬 이야기임을 증명할 수 있다고 주장합니다.",
+   "model": "gemini-3.5-flash-lite"
+  }
+ ],
+ "done_sec": 28,
+ "duration": 28,
+ "chapters": [],
+ "title": "Comment which K-dramas are not related to past lives AT ALL #heytablo #podcast #헤이타블로",
+ "url": "https://www.youtube.com/watch?v=3tNmeyt6vnQ",
+ "ai_chapters": [
+  {
+   "sec": 0,
+   "title": "모든 K드라마는 전생 이야기"
+  }
+ ],
+ "ai_ch_upto": 28
+}
