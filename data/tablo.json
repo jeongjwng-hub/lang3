@@ -3,6 +3,22 @@
  "channel": "@heytablo",
  "videos": [
   {
+   "id": "SAc1YGIG5nY",
+   "title": "Let's be HONEST, Toy Story 5 was better than Odyssey #YearEndList | Hey Tablo Ep.50",
+   "date": "2026-12-08",
+   "url": "https://www.youtube.com/watch?v=SAc1YGIG5nY",
+   "summary": "타블로가 연말을 맞아 자신의 주관적인 베스트 작품 리스트를 소개하며, 첫 번째 베스트 영화로 '프로젝트 헤일메리'를 꼽고 영화에 대한 솔직한 감상과 개인적인 에피소드를 공유합니다.",
+   "expressions": [],
+   "detail": {
+    "status": "running",
+    "done_sec": 1200,
+    "duration": 0,
+    "lines": 125,
+    "notes": 78
+   },
+   "analyzed": "2026-12-08"
+  },
+  {
    "id": "3tNmeyt6vnQ",
    "title": "Comment which K-dramas are not related to past lives AT ALL #heytablo #podcast #헤이타블로",
    "date": "2026-12-05",
@@ -679,5 +695,7 @@
    "analyzed": "2026-11-26"
   }
  ],
- "queue": []
+ "queue": [
+  "SAc1YGIG5nY"
+ ]
 }
