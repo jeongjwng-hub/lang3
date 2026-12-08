@@ -10,11 +10,11 @@
    "summary": "타블로가 연말을 맞아 자신의 주관적인 베스트 작품 리스트를 소개하며, 첫 번째 베스트 영화로 '프로젝트 헤일메리'를 꼽고 영화에 대한 솔직한 감상과 개인적인 에피소드를 공유합니다.",
    "expressions": [],
    "detail": {
-    "status": "running",
-    "done_sec": 2400,
-    "duration": 0,
-    "lines": 281,
-    "notes": 187
+    "status": "done",
+    "done_sec": 2700,
+    "duration": 2700,
+    "lines": 306,
+    "notes": 208
    },
    "analyzed": "2026-12-08"
   },
@@ -695,7 +695,5 @@
    "analyzed": "2026-11-26"
   }
  ],
- "queue": [
-  "SAc1YGIG5nY"
- ]
+ "queue": []
 }
