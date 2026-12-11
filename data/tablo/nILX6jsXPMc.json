@@ -1,0 +1,153 @@
+{
+ "id": "nILX6jsXPMc",
+ "lines": [
+  {
+   "sec": 0,
+   "time": "0:00",
+   "speaker": "Tablo",
+   "text": "Kill me if you want to, okay?!",
+   "lang": "en",
+   "tr": "원한다면 날 죽여라, 알겠지?!",
+   "notes": [
+    {
+     "phrase": "Kill me if you want to",
+     "meaning": "내 의견이 터무니없거나 마음에 안 들면 마음대로 해라라는 뜻의 과장된 표현입니다."
+    }
+   ]
+  },
+  {
+   "sec": 2,
+   "time": "0:02",
+   "speaker": "Tablo",
+   "text": "I personally think The Odyssey is overrated.",
+   "lang": "en",
+   "tr": "저는 개인적으로 <오디세이>가 과대평가되었다고 생각해요.",
+   "notes": [
+    {
+     "phrase": "overrated",
+     "meaning": "실제 가치나 명성에 비해 지나치게 높이 평가받았다(거품이 끼었다)는 의미입니다."
+    }
+   ]
+  },
+  {
+   "sec": 7,
+   "time": "0:07",
+   "speaker": "Tablo",
+   "text": "I feel like a lot of people are gonna put that at the top of their year-end list for best movies because they feel like they have to.",
+   "lang": "en",
+   "tr": "사람들이 다들 이 영화를 올해의 연말 리스트에서 최고의 영화로 꼽을텐데, 분위기상 그러는 것 같아요.",
+   "notes": [
+    {
+     "phrase": "year-end list",
+     "meaning": "연말에 매체나 평론가들이 발표하는 올해의 베스트 영화 목록 등을 뜻합니다."
+    }
+   ]
+  },
+  {
+   "sec": 17,
+   "time": "0:17",
+   "speaker": "Tablo",
+   "text": "And you might be thinking to yourself, 'Oh Tablo just loves blockbusters. Look at him, he's stupid. That's why he's putting Spider-Man, Project Hail Mary, and Toy Story 5 above The Odyssey.'",
+   "lang": "en",
+   "tr": "그리고 여러분은 '에이 타블로는 그냥 블록버스터 좋아하네~ 멍청하게 스파이더맨을 리스트에 넣고 앉아있네'라고 생각하실 수도 있어요.",
+   "notes": [
+    {
+     "phrase": "thinking to yourself",
+     "meaning": "혼자 속으로 생각하다라는 뜻입니다."
+    },
+    {
+     "phrase": "above",
+     "meaning": "여기서는 순위나 가치가 더 높다(앞선다)는 뜻으로 쓰였습니다."
+    }
+   ]
+  },
+  {
+   "sec": 28,
+   "time": "0:28",
+   "speaker": "Tablo",
+   "text": "FINE!",
+   "lang": "en",
+   "tr": "그래요!",
+   "notes": []
+  },
+  {
+   "sec": 29,
+   "time": "0:29",
+   "speaker": "Tablo",
+   "text": "I like blockbusters, okay? I like a fun movie.",
+   "lang": "en",
+   "tr": "저 블록버스터 좋아해요. 재밌는 영화 좋아한다고유!",
+   "notes": [
+    {
+     "phrase": "okay?",
+     "meaning": "내 주장을 강하게 뒷받침하며 상대방의 동의를 구하거나 반발을 차단할 때 쓰는 표현입니다."
+    }
+   ]
+  },
+  {
+   "sec": 36,
+   "time": "0:36",
+   "speaker": "Tablo",
+   "text": "I'm putting Toy Story 5 above The Odyssey, okay?",
+   "lang": "en",
+   "tr": "제 리스트에선 토이스토리 5가 오디세이보다 위에요.",
+   "notes": []
+  },
+  {
+   "sec": 39,
+   "time": "0:39",
+   "speaker": "Tablo",
+   "text": "So if you want those lists with like The Odyssey and some indie movie, then go to those lists!",
+   "lang": "en",
+   "tr": "그러니까 무슨 연말 추천 리스트로 오디세이나 인디 영화들을 추천하는 걸 원하시면 그 리스트들 보러 가세요!",
+   "notes": []
+  },
+  {
+   "sec": 47,
+   "time": "0:47",
+   "speaker": "Tablo",
+   "text": "Don't come to me for my list!",
+   "lang": "en",
+   "tr": "제 리스트 보지 마시구요!",
+   "notes": []
+  },
+  {
+   "sec": 49,
+   "time": "0:49",
+   "speaker": "Tablo",
+   "text": "I'm sorry. I'm like... I'm getting very defensive for no reason.",
+   "lang": "en",
+   "tr": "죄송해요. 제가... 갑자기 방어적이 되가지고... 이유 없이...",
+   "notes": [
+    {
+     "phrase": "defensive",
+     "meaning": "비판이나 공격을 받을까 봐 스스로를 방어하려는 태도를 뜻합니다."
+    }
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "start": 0,
+   "end": 300,
+   "summary": "타블로가 <오디세이>보다 <토이 스토리 5>를 더 높게 평가하는 이유를 설명하며 자신만의 영화 취향을 유쾌하게 밝힙니다.",
+   "model": "gemini-3.5-flash-lite"
+  }
+ ],
+ "done_sec": 300,
+ "duration": 300,
+ "chapters": [],
+ "title": "Hot Take: Toy Story 5 was better than The Odyssey?!? #heytablo #podcast #헤이타블로",
+ "url": "https://www.youtube.com/watch?v=nILX6jsXPMc",
+ "ai_chapters": [
+  {
+   "sec": 0,
+   "title": "오디세이 평가에 대한 솔직한 심정"
+  },
+  {
+   "sec": 17,
+   "title": "블록버스터 영화를 좋아하는 이유"
+  }
+ ],
+ "ai_ch_upto": 300
+}
