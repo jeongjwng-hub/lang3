@@ -6877,6 +6877,1605 @@
    "lang": "en",
    "tr": "그래서 저는...",
    "notes": []
+  },
+  {
+   "sec": 3600,
+   "time": "1:00:00",
+   "speaker": "Tablo",
+   "text": "You're really calm when I give a lecture in front of 20,000 people.",
+   "lang": "en",
+   "tr": "당신은 2만 명 앞에서 강연할 때 정말 차분하네요.",
+   "notes": []
+  },
+  {
+   "sec": 3604,
+   "time": "1:00:04",
+   "speaker": "Tablo",
+   "text": "But inside, I'm telling you the truth, which is I am scared shit.",
+   "lang": "en",
+   "tr": "하지만 속으로는요, 진실을 말씀드리자면, 엄청 겁먹고 있어요.",
+   "notes": [
+    {
+     "phrase": "scared shit",
+     "meaning": "매우 두려운, 몹시 겁을 먹은 상태를 비속하게 표현한 말."
+    }
+   ]
+  },
+  {
+   "sec": 3608,
+   "time": "1:00:08",
+   "speaker": "Tablo",
+   "text": "I'm really, really thinking about the audience and trying everything I can to stay out of my head.",
+   "lang": "en",
+   "tr": "정말 관객에 대해 생각하고, 제 머릿속 잡념에 사로잡히지 않으려고 온갖 노력을 다해요.",
+   "notes": [
+    {
+     "phrase": "stay out of one's head",
+     "meaning": "지나치게 생각하거나 걱정하는 상태에서 벗어나다."
+    }
+   ]
+  },
+  {
+   "sec": 3615,
+   "time": "1:00:15",
+   "speaker": "Tablo",
+   "text": "Because it is your head that makes you afraid, yes? Yes.",
+   "lang": "en",
+   "tr": "왜냐하면 당신을 두렵게 만드는 건 바로 당신의 머릿속이니까요, 그렇죠? 네.",
+   "notes": []
+  },
+  {
+   "sec": 3618,
+   "time": "1:00:18",
+   "speaker": "Tablo",
+   "text": "And I think, okay, you know what? I've done all this preparation to give this lecture, and therefore, I'm going to focus on the fact is how can I serve my audience?",
+   "lang": "en",
+   "tr": "그리고 생각하죠. '그래, 알았어, 이 강연을 위해 모든 준비를 다 마쳤으니, 이제 내가 어떻게 관객에게 도움이 될 수 있을지에 집중하자'라고요.",
+   "notes": [
+    {
+     "phrase": "serve my audience",
+     "meaning": "청중이나 관객에게 가치 있는 것을 전달하고 도움이 되다."
+    }
+   ]
+  },
+  {
+   "sec": 3627,
+   "time": "1:00:27",
+   "speaker": "Tablo",
+   "text": "Like, if I focus on, and this is what am I doing? I'm telling you what I learned.",
+   "lang": "en",
+   "tr": "제가 만약... 그리고 이건 제가 뭘 하고 있는 거죠? 제가 배운 것을 말씀드리는 거잖아요.",
+   "notes": []
+  },
+  {
+   "sec": 3631,
+   "time": "1:00:31",
+   "speaker": "Tablo",
+   "text": "If I forget me and I focus on the audience and of being of service, there's very little I can't do.",
+   "lang": "en",
+   "tr": "만약 제가 저 자신을 잊고 관객과 봉사하는 마음에 집중한다면, 제가 못 할 일은 거의 없어요.",
+   "notes": [
+    {
+     "phrase": "be of service",
+     "meaning": "남에게 도움이 되다, 기여하다."
+    }
+   ]
+  },
+  {
+   "sec": 3639,
+   "time": "1:00:39",
+   "speaker": "John Park",
+   "text": "Well, I'm not going to force you to take the MBTI test.",
+   "lang": "en",
+   "tr": "글쎄요, 저는 당신에게 MBTI 검사를 강요하진 않을 거예요.",
+   "notes": [
+    {
+     "phrase": "force someone to",
+     "meaning": "억지로 ~하게 만들다"
+    }
+   ]
+  },
+  {
+   "sec": 3641,
+   "time": "1:00:41",
+   "speaker": "Tablo",
+   "text": "No, I might take it. If you want me to take it, I'll take it.",
+   "lang": "en",
+   "tr": "아니요, 저 해볼 수도 있어요. 원하시면 해볼게요.",
+   "notes": []
+  },
+  {
+   "sec": 3643,
+   "time": "1:00:43",
+   "speaker": "John Park",
+   "text": "I am going to send you a link, and I'm guessing it's you have an I and a T in there.",
+   "lang": "en",
+   "tr": "링크를 하나 보내드릴 건데요, 제 생각엔 그 안에 I와 T가 들어가실 것 같아요.",
+   "notes": []
+  },
+  {
+   "sec": 3650,
+   "time": "1:00:50",
+   "speaker": "Tablo",
+   "text": "Somewhere.",
+   "lang": "en",
+   "tr": "어딘가에 말이죠.",
+   "notes": []
+  },
+  {
+   "sec": 3651,
+   "time": "1:00:51",
+   "speaker": "John Park",
+   "text": "But maybe not T. I think you're I think you're F, you could be F.",
+   "lang": "en",
+   "tr": "하지만 T는 아닐 수도 있겠네요. F이실 것 같아요, F일 수도 있어요.",
+   "notes": []
+  },
+  {
+   "sec": 3655,
+   "time": "1:00:55",
+   "speaker": "John Park",
+   "text": "But you're definitely an I.",
+   "lang": "en",
+   "tr": "하지만 확실히 I이십니다.",
+   "notes": []
+  },
+  {
+   "sec": 3657,
+   "time": "1:00:57",
+   "speaker": "Tablo",
+   "text": "I want to, you know, I want to be a T and I want to be an F.",
+   "lang": "en",
+   "tr": "저는 말이죠, T도 되고 싶고 F도 되고 싶어요.",
+   "notes": []
+  },
+  {
+   "sec": 3661,
+   "time": "1:01:01",
+   "speaker": "Tablo",
+   "text": "And actually think that when you're an artist, you're both.",
+   "lang": "en",
+   "tr": "그리고 실제로 예술가일 때는 둘 다 해당된다고 생각해요.",
+   "notes": []
+  },
+  {
+   "sec": 3663,
+   "time": "1:01:03",
+   "speaker": "John Park",
+   "text": "Take it twice like I did.",
+   "lang": "en",
+   "tr": "저처럼 두 번 해보세요.",
+   "notes": []
+  },
+  {
+   "sec": 3666,
+   "time": "1:01:06",
+   "speaker": "John Park",
+   "text": "And then and then choose the one that's cooler.",
+   "lang": "en",
+   "tr": "그리고 나서 더 멋져 보이는 걸 고르세요.",
+   "notes": []
+  },
+  {
+   "sec": 3671,
+   "time": "1:01:11",
+   "speaker": "John Park",
+   "text": "You can search who else has that MBTI.",
+   "lang": "en",
+   "tr": "누가 또 그 MBTI를 가지고 있는지 찾아볼 수도 있죠.",
+   "notes": []
+  },
+  {
+   "sec": 3676,
+   "time": "1:01:16",
+   "speaker": "John Park",
+   "text": "And then, you know, it pops up like Jungkook from BTS has the same.",
+   "lang": "en",
+   "tr": "그럼 이렇게 뜨죠. BTS의 정국이 똑같다고요.",
+   "notes": []
+  },
+  {
+   "sec": 3680,
+   "time": "1:01:20",
+   "speaker": "John Park",
+   "text": "And then you just pick and choose the one that you want.",
+   "lang": "en",
+   "tr": "그러고 나서 원하는 걸 골라잡는 거예요.",
+   "notes": [
+    {
+     "phrase": "pick and choose",
+     "meaning": "입맛대로 고르다, 신중하게 선택하다."
+    }
+   ]
+  },
+  {
+   "sec": 3686,
+   "time": "1:01:26",
+   "speaker": "John Park",
+   "text": "Do you have a favorite K-pop artist or?",
+   "lang": "en",
+   "tr": "좋아하는 K팝 아티스트가 있으신가요?",
+   "notes": []
+  },
+  {
+   "sec": 3691,
+   "time": "1:01:31",
+   "speaker": "Tablo",
+   "text": "I've actually been to concerts of K-pop artists and I have not yet been to an Epik High concert.",
+   "lang": "en",
+   "tr": "사실 K팝 아티스트 콘서트는 가봤는데 아직 에픽하이 콘서트는 안 가봤어요.",
+   "notes": []
+  },
+  {
+   "sec": 3696,
+   "time": "1:01:36",
+   "speaker": "Tablo",
+   "text": "Please let me know the next time you're in the US.",
+   "lang": "en",
+   "tr": "다음에 미국에 오실 때 꼭 알려주세요.",
+   "notes": []
+  },
+  {
+   "sec": 3700,
+   "time": "1:01:40",
+   "speaker": "John Park",
+   "text": "In the US, we'll we'll fly to wherever you are.",
+   "lang": "en",
+   "tr": "미국에서요, 계신 곳이 어디든 찾아갈게요.",
+   "notes": []
+  },
+  {
+   "sec": 3704,
+   "time": "1:01:44",
+   "speaker": "Tablo",
+   "text": "I'm going.",
+   "lang": "en",
+   "tr": "저 갈 거예요.",
+   "notes": []
+  },
+  {
+   "sec": 3705,
+   "time": "1:01:45",
+   "speaker": "John Park",
+   "text": "No, we're going to do a show for you like in your living room.",
+   "lang": "en",
+   "tr": "아니요, 고객님 거실 같은 곳에서 공연을 해드릴게요.",
+   "notes": []
+  },
+  {
+   "sec": 3709,
+   "time": "1:01:49",
+   "speaker": "Tablo",
+   "text": "Don, I'll make dinner. No, I'm serious, I would. I don't I don't bullshit.",
+   "lang": "en",
+   "tr": "던, 제가 저녁 만들게요. 아니 진심이에요, 그럴 거예요. 거짓말 안 해요.",
+   "notes": [
+    {
+     "phrase": "bullshit",
+     "meaning": "거짓말하다, 터무니없는 소리를 하다."
+    }
+   ]
+  },
+  {
+   "sec": 3714,
+   "time": "1:01:54",
+   "speaker": "Tablo",
+   "text": "So I've been to an Epik High concert. Oh, in the states?",
+   "lang": "en",
+   "tr": "그래서 에픽하이 콘서트에 가봤어요. 아, 미국에서요?",
+   "notes": []
+  },
+  {
+   "sec": 3717,
+   "time": "1:01:57",
+   "speaker": "Tablo",
+   "text": "Yes. Okay, he's good friends with me.",
+   "lang": "en",
+   "tr": "네. 맞아요, 저랑 친한 친구예요.",
+   "notes": []
+  },
+  {
+   "sec": 3719,
+   "time": "1:01:59",
+   "speaker": "Tablo",
+   "text": "Yeah, he's amazing.",
+   "lang": "en",
+   "tr": "네, 그분 정말 대단해요.",
+   "notes": []
+  },
+  {
+   "sec": 3721,
+   "time": "1:02:01",
+   "speaker": "Tablo",
+   "text": "And then I've been to one BTS concert in New York.",
+   "lang": "en",
+   "tr": "그리고 뉴욕에서 BTS 콘서트도 한 번 가봤어요.",
+   "notes": []
+  },
+  {
+   "sec": 3724,
+   "time": "1:02:04",
+   "speaker": "John Park",
+   "text": "The Arirang concert, the recent one?",
+   "lang": "en",
+   "tr": "아리랑 콘서트요, 최근에 한 거요?",
+   "notes": []
+  },
+  {
+   "sec": 3726,
+   "time": "1:02:06",
+   "speaker": "Tablo",
+   "text": "Great. Okay, then it's BTS it is.",
+   "lang": "en",
+   "tr": "좋아요. 그럼 BTS인 거네요.",
+   "notes": []
+  },
+  {
+   "sec": 3732,
+   "time": "1:02:12",
+   "speaker": "John Park",
+   "text": "These are some rapid-fire questions, obviously, but um did you enjoy K-Pop Demon Hunters?",
+   "lang": "en",
+   "tr": "이건 일종의 속사포 질문들이에요, 물론요. 그런데 K팝 데몬 헌터스 재밌게 보셨나요?",
+   "notes": [
+    {
+     "phrase": "rapid-fire questions",
+     "meaning": "쉴 새 없이 이어지는 빠른 질문들."
+    }
+   ]
+  },
+  {
+   "sec": 3738,
+   "time": "1:02:18",
+   "speaker": "Tablo",
+   "text": "I like the music a lot, and I'm a huge fan of Arden. Arden Cho. Yes.",
+   "lang": "en",
+   "tr": "음악을 정말 좋아하고요, 아든의 엄청난 팬이에요. 아든 조요. 네.",
+   "notes": []
+  },
+  {
+   "sec": 3745,
+   "time": "1:02:25",
+   "speaker": "Tablo",
+   "text": "And I was happy that it became successful.",
+   "lang": "en",
+   "tr": "그리고 그것이 성공하게 되어 기뻤어요.",
+   "notes": []
+  },
+  {
+   "sec": 3747,
+   "time": "1:02:27",
+   "speaker": "John Park",
+   "text": "It became huge. Yeah.",
+   "lang": "en",
+   "tr": "엄청나게 대단해졌죠. 네.",
+   "notes": []
+  },
+  {
+   "sec": 3749,
+   "time": "1:02:29",
+   "speaker": "John Park",
+   "text": "I'm just asking because um But you know, I'm 58. It was I'm not the target audience.",
+   "lang": "en",
+   "tr": "그냥 물어보는 건데요... 하지만 저는 58세잖아요. 타깃층이 아니에요.",
+   "notes": []
+  },
+  {
+   "sec": 3754,
+   "time": "1:02:34",
+   "speaker": "John Park",
+   "text": "Obviously, obviously. When it first came out, like uh",
+   "lang": "en",
+   "tr": "당연히 그렇겠죠. 처음 나왔을 때 말이죠...",
+   "notes": []
+  },
+  {
+   "sec": 3758,
+   "time": "1:02:38",
+   "speaker": "Tablo",
+   "text": "I think the music is better than the narrative in some ways.",
+   "lang": "en",
+   "tr": "어떤 면에서는 음악이 서사보다 더 낫다고 생각해요.",
+   "notes": []
+  },
+  {
+   "sec": 3761,
+   "time": "1:02:41",
+   "speaker": "John Park",
+   "text": "Yes, I agree. Like I do think that it's a good story. Yeah.",
+   "lang": "en",
+   "tr": "네, 동의해요. 좋은 이야기이긴 하다고 생각해요. 네.",
+   "notes": []
+  },
+  {
+   "sec": 3765,
+   "time": "1:02:45",
+   "speaker": "John Park",
+   "text": "At first when it popped up on Netflix, my daughters um she's 16 now, but my daughter uh brought",
+   "lang": "en",
+   "tr": "처음 넷플릭스에 떴을 때, 우리 딸이... 지금 16살이지만, 우리 딸이...",
+   "notes": []
+  },
+  {
+   "sec": 3771,
+   "time": "1:02:51",
+   "speaker": "John Park",
+   "text": "Oh, she's a 16-year-old? Yeah, I do. Goodness. Yeah, she's 16 this year and um it's difficult.",
+   "lang": "en",
+   "tr": "오, 16살짜리요? 네, 그렇습니다. 세상에. 네, 올해 16살이고요... 참 힘들죠.",
+   "notes": []
+  },
+  {
+   "sec": 3777,
+   "time": "1:02:57",
+   "speaker": "John Park",
+   "text": "So anyways, she brings uh You're like a really serious up and now. A teenager. Total dad.",
+   "lang": "en",
+   "tr": "아무튼 그래서 아이가 들고 와서... 갑자기 엄청 진지해지시네요. 십대 자녀를 둔 전형적인 아빠네요.",
+   "notes": []
+  },
+  {
+   "sec": 3784,
+   "time": "1:03:04",
+   "speaker": "John Park",
+   "text": "But she brings her iPad and she's like, Dad, look at this.",
+   "lang": "en",
+   "tr": "그런데 아이가 아이패드를 가져와서 이러는 거예요. '아빠, 이거 좀 봐봐.'라고요.",
+   "notes": []
+  },
+  {
+   "sec": 3787,
+   "time": "1:03:07",
+   "speaker": "John Park",
+   "text": "There is a there is a There is an animation literally called K-Pop Demon Hunters that just came out on Netflix, right?",
+   "lang": "en",
+   "tr": "넷플릭스에 방금 나온 'K팝 데몬 헌터스'라는 말 그대로 애니메이션이 있어요, 그렇죠?",
+   "notes": []
+  },
+  {
+   "sec": 3795,
+   "time": "1:03:15",
+   "speaker": "John Park",
+   "text": "She's like, we got to watch this to make fun of it, right?",
+   "lang": "en",
+   "tr": "아이가 이러는 거죠. '이거 놀리려고 봐야 돼'라구요.",
+   "notes": []
+  },
+  {
+   "sec": 3799,
+   "time": "1:03:19",
+   "speaker": "John Park",
+   "text": "Because she's like, this this title is ridiculous.",
+   "lang": "en",
+   "tr": "왜냐하면 이 제목이 너무 터무니없다고 생각했거든요.",
+   "notes": []
+  },
+  {
+   "sec": 3802,
+   "time": "1:03:22",
+   "speaker": "John Park",
+   "text": "K-Pop Demon Hunters, right?",
+   "lang": "en",
+   "tr": "K팝 데몬 헌터스 말이에요, 그렇죠?",
+   "notes": []
+  },
+  {
+   "sec": 3806,
+   "time": "1:03:26",
+   "speaker": "John Park",
+   "text": "The title is Yeah, we were like, this is just crazy.",
+   "lang": "en",
+   "tr": "제목이... 그래요, 우리는 '이건 정말 미쳤어'라고 생각했죠.",
+   "notes": []
+  },
+  {
+   "sec": 3811,
+   "time": "1:03:31",
+   "speaker": "John Park",
+   "text": "Like the the title is so on the nose, right?",
+   "lang": "en",
+   "tr": "제목이 너무 노골적이고 직설적이잖아요, 그렇지 않나요?",
+   "notes": [
+    {
+     "phrase": "on the nose",
+     "meaning": "너무 노골적인, 딱 들어맞는, 뻔한."
+    }
+   ]
+  },
+  {
+   "sec": 3816,
+   "time": "1:03:36",
+   "speaker": "John Park",
+   "text": "And we were like, okay, let's let's make fun of it.",
+   "lang": "en",
+   "tr": "그래서 우리는 '그래, 한번 신나게 놀려보자'라고 했어요.",
+   "notes": []
+  },
+  {
+   "sec": 3819,
+   "time": "1:03:39",
+   "speaker": "John Park",
+   "text": "So we make some ramyun and then we turn it on and we're like It begins and we're like We're like, okay, this is going to suck.",
+   "lang": "en",
+   "tr": "그래서 라면을 끓여서 틀어놓고는... 시작되자마자 '이거 진짜 별로겠다'고 생각했죠.",
+   "notes": []
+  },
+  {
+   "sec": 3828,
+   "time": "1:03:48",
+   "speaker": "John Park",
+   "text": "And we sometimes do this. This is a hobby. Like we deliberately watch something terrible.",
+   "lang": "en",
+   "tr": "우린 가끔 이걸 해요. 일종의 취미예요. 일부러 엉망인 걸 찾아보는 거죠.",
+   "notes": [
+    {
+     "phrase": "deliberately",
+     "meaning": "고의로, 일부러."
+    }
+   ]
+  },
+  {
+   "sec": 3832,
+   "time": "1:03:52",
+   "speaker": "John Park",
+   "text": "Hate watching. Yeah, to do hate watching.",
+   "lang": "en",
+   "tr": "욕하면서 보는 거요. 네, 혐오 시청(헤이트 워칭)을 하는 거예요.",
+   "notes": [
+    {
+     "phrase": "hate watching",
+     "meaning": "재미없거나 싫어하면서도 비판하거나 조롱할 목적으로 계속 시청하는 행위."
+    }
+   ]
+  },
+  {
+   "sec": 3834,
+   "time": "1:03:54",
+   "speaker": "John Park",
+   "text": "And we begin and 15 to 20 minutes in You're hooked in.",
+   "lang": "en",
+   "tr": "그리고 시작해서 15~20분쯤 지나면... 푹 빠져들게 돼요.",
+   "notes": [
+    {
+     "phrase": "hooked in",
+     "meaning": "완전히 매료된, 푹 빠진."
+    }
+   ]
+  },
+  {
+   "sec": 3840,
+   "time": "1:04:00",
+   "speaker": "John Park",
+   "text": "We were so invested in it. Good. Like, my wife's like, what are you watching?",
+   "lang": "en",
+   "tr": "우린 거기에 엄청 몰입해 있었어요. 좋아요. 아내가 '뭐 보고 있어?'라고 물을 정도로요.",
+   "notes": [
+    {
+     "phrase": "invested in",
+     "meaning": "~에 깊이 빠져 있는, 몰입한."
+    }
+   ]
+  },
+  {
+   "sec": 3845,
+   "time": "1:04:05",
+   "speaker": "John Park",
+   "text": "K-Pop Demon Hunters and we're like, it's great.",
+   "lang": "en",
+   "tr": "'K팝 데몬 헌터스'라고 하니까 우리가 '정말 대단해!'라고 했죠.",
+   "notes": []
+  },
+  {
+   "sec": 3849,
+   "time": "1:04:09",
+   "speaker": "John Park",
+   "text": "You don't understand. You don't get it. Yeah, and we watched the whole thing.",
+   "lang": "en",
+   "tr": "당신은 이해 못 해요. 모를 걸요. 네, 그래서 끝까지 다 봤어요.",
+   "notes": []
+  },
+  {
+   "sec": 3854,
+   "time": "1:04:14",
+   "speaker": "John Park",
+   "text": "And um it got me thinking like would you ever like this is a weird thing to imagine, but like if",
+   "lang": "en",
+   "tr": "그리고 음, 이런 생각이 들더라고요. 만약에... 상상하기엔 좀 이상하지만, 만약에...",
+   "notes": []
+  },
+  {
+   "sec": 3863,
+   "time": "1:04:23",
+   "speaker": "John Park",
+   "text": "Min Jin Lee wrote K-Pop Demon Hunters two",
+   "lang": "en",
+   "tr": "민진리 작가가 'K팝 데몬 헌터스 2'를 썼다면",
+   "notes": []
+  },
+  {
+   "sec": 3867,
+   "time": "1:04:27",
+   "speaker": "Tablo",
+   "text": "Or three, yeah.",
+   "lang": "en",
+   "tr": "아니면 3편을 썼다면 말이죠.",
+   "notes": []
+  },
+  {
+   "sec": 3868,
+   "time": "1:04:28",
+   "speaker": "John Park",
+   "text": "Or three, how different it would be.",
+   "lang": "en",
+   "tr": "혹은 3편을 썼다면 얼마나 달라졌을까요.",
+   "notes": []
+  },
+  {
+   "sec": 3873,
+   "time": "1:04:33",
+   "speaker": "Tablo",
+   "text": "Oh, I wouldn't You know what? I wouldn't tamper or tinker with what's working.",
+   "lang": "en",
+   "tr": "오, 저는... 알다시피 잘 되고 있는 걸 굳이 건드리거나 손대지 않겠어요.",
+   "notes": [
+    {
+     "phrase": "tamper with",
+     "meaning": "함부로 손대다, 간섭하다."
+    },
+    {
+     "phrase": "tinker with",
+     "meaning": "(이것저것 고치며) 땜질하다, 만지작거리다."
+    }
+   ]
+  },
+  {
+   "sec": 3879,
+   "time": "1:04:39",
+   "speaker": "John Park",
+   "text": "Yes, obviously.",
+   "lang": "en",
+   "tr": "네, 물론이죠.",
+   "notes": []
+  },
+  {
+   "sec": 3881,
+   "time": "1:04:41",
+   "speaker": "Tablo",
+   "text": "You know, I actually think it's a really good animation and I think the music is actually outstanding in some ways.",
+   "lang": "en",
+   "tr": "제 생각엔 정말 잘 만든 애니메이션이고, 음악도 여러 면에서 정말 뛰어난 것 같아요.",
+   "notes": []
+  },
+  {
+   "sec": 3886,
+   "time": "1:04:46",
+   "speaker": "John Park",
+   "text": "No, the music was great.",
+   "lang": "en",
+   "tr": "아니, 음악은 정말 훌륭했어요.",
+   "notes": []
+  },
+  {
+   "sec": 3886,
+   "time": "1:04:46",
+   "speaker": "Tablo",
+   "text": "I mean outstanding. Yeah.",
+   "lang": "en",
+   "tr": "정말 뛰어났죠. 네.",
+   "notes": []
+  },
+  {
+   "sec": 3888,
+   "time": "1:04:48",
+   "speaker": "Tablo",
+   "text": "And I think and the voices were really, really good.",
+   "lang": "en",
+   "tr": "그리고 목소리 연기도 정말 정말 좋았어요.",
+   "notes": []
+  },
+  {
+   "sec": 3892,
+   "time": "1:04:52",
+   "speaker": "Tablo",
+   "text": "Yeah, like Disney princess level like amazing.",
+   "lang": "en",
+   "tr": "네, 디즈니 공주 수준으로 대단했어요.",
+   "notes": []
+  },
+  {
+   "sec": 3895,
+   "time": "1:04:55",
+   "speaker": "Tablo",
+   "text": "In some ways better. Yeah.",
+   "lang": "en",
+   "tr": "어떤 면에서는 더 나았죠. 네.",
+   "notes": []
+  },
+  {
+   "sec": 3898,
+   "time": "1:04:58",
+   "speaker": "Tablo",
+   "text": "I that's a good thing. I just",
+   "lang": "en",
+   "tr": "그건 좋은 점이에요. 제가 그냥...",
+   "notes": []
+  },
+  {
+   "sec": 3900,
+   "time": "1:05:00",
+   "speaker": "Tablo",
+   "text": "I don't know how it would change. I don't think I would change it.",
+   "lang": "en",
+   "tr": "어떻게 바뀔지 모르겠어요. 저는 바꾸지 않을 것 같아요.",
+   "notes": []
+  },
+  {
+   "sec": 3904,
+   "time": "1:05:04",
+   "speaker": "John Park",
+   "text": "I would love it if you one day... Cuz I like animation. If someone made an animation of one of your books.",
+   "lang": "en",
+   "tr": "언젠가 그런 일이 있다면 정말 좋을 것 같아요... 애니메이션을 좋아하거든요. 누군가 책 중 하나를 애니메이션으로 만든다면요.",
+   "notes": [
+    {
+     "phrase": "I would love it if",
+     "meaning": "~한다면 정말 좋을 텐데(가정법을 사용하여 바람이나 소망을 나타냄)."
+    }
+   ]
+  },
+  {
+   "sec": 3910,
+   "time": "1:05:10",
+   "speaker": "Tablo",
+   "text": "Oh, actually, um, there is a couple who are writing, there's a couple who's writing the graphic novel of Pachinko.",
+   "lang": "en",
+   "tr": "아, 실제로 지금 파친코 그래픽 노블을 집필 중인 커플이 있어요.",
+   "notes": [
+    {
+     "phrase": "graphic novel",
+     "meaning": "만화의 형식을 취한 소설, 즉 만화책의 고급 표현."
+    }
+   ]
+  },
+  {
+   "sec": 3921,
+   "time": "1:05:21",
+   "speaker": "John Park",
+   "text": "Oh, really?",
+   "lang": "en",
+   "tr": "아, 정말요?",
+   "notes": []
+  },
+  {
+   "sec": 3922,
+   "time": "1:05:22",
+   "speaker": "Tablo",
+   "text": "Yeah, it's going to come out in France first. It is very beautiful volume.",
+   "lang": "en",
+   "tr": "네, 프랑스에서 먼저 나올 예정이에요. 아주 아름다운 책이 될 거예요.",
+   "notes": []
+  },
+  {
+   "sec": 3926,
+   "time": "1:05:26",
+   "speaker": "John Park",
+   "text": "Soon?",
+   "lang": "en",
+   "tr": "곧이요?",
+   "notes": []
+  },
+  {
+   "sec": 3927,
+   "time": "1:05:27",
+   "speaker": "Tablo",
+   "text": "Yeah, I think so. I think so. I don't know exactly soon, but I've been getting the installments of their work, and they're incredible.",
+   "lang": "en",
+   "tr": "네, 그럴 것 같아요. 정확히 언제인지는 모르겠지만, 그들의 작업물을 조금씩 받아보고 있는데 정말 대단해요.",
+   "notes": [
+    {
+     "phrase": "installment",
+     "meaning": "(연재물의) 회차, 분책."
+    }
+   ]
+  },
+  {
+   "sec": 3934,
+   "time": "1:05:34",
+   "speaker": "Tablo",
+   "text": "The both the artist and the scriptwriter are Korean adoptees from Europe.",
+   "lang": "en",
+   "tr": "아티스트와 작가 모두 유럽 출신의 한국인 입양인들이에요.",
+   "notes": [
+    {
+     "phrase": "adoptee",
+     "meaning": "입양아, 입양인."
+    }
+   ]
+  },
+  {
+   "sec": 3941,
+   "time": "1:05:41",
+   "speaker": "Tablo",
+   "text": "And they're younger than me, older than you. And they're so talented. The artwork is amazing.",
+   "lang": "en",
+   "tr": "저보다는 어리고, 당신보다는 나이가 많아요. 그리고 정말 재능이 넘쳐요. 아트워크가 정말 놀라워요.",
+   "notes": []
+  },
+  {
+   "sec": 3948,
+   "time": "1:05:48",
+   "speaker": "Tablo",
+   "text": "And they're going to make it into one volume. I don't know how they're going to do that, but.",
+   "lang": "en",
+   "tr": "그리고 이걸 한 권으로 만들 예정이래요. 어떻게 그럴 수 있을지 모르겠지만요.",
+   "notes": []
+  },
+  {
+   "sec": 3951,
+   "time": "1:05:51",
+   "speaker": "John Park",
+   "text": "And this is going to come out everywhere, right?",
+   "lang": "en",
+   "tr": "그리고 이건 전 세계에 출시되는 거죠?",
+   "notes": []
+  },
+  {
+   "sec": 3953,
+   "time": "1:05:53",
+   "speaker": "Tablo",
+   "text": "I don't know. I think once it comes out, then it gets have to make a decision about all the different countries.",
+   "lang": "en",
+   "tr": "모르겠어요. 일단 나오고 나면 여러 다른 국가들에 대해 결정을 내려야 할 거예요.",
+   "notes": []
+  },
+  {
+   "sec": 3959,
+   "time": "1:05:59",
+   "speaker": "John Park",
+   "text": "Can't wait.",
+   "lang": "en",
+   "tr": "기대되네요.",
+   "notes": [
+    {
+     "phrase": "Can't wait",
+     "meaning": "너무 기대된다, 빨리 보고 싶다."
+    }
+   ]
+  },
+  {
+   "sec": 3960,
+   "time": "1:06:00",
+   "speaker": "Tablo",
+   "text": "Yeah, I think it's going to be really great. And I think they also want to make it into an animation, I think.",
+   "lang": "en",
+   "tr": "네, 정말 멋질 것 같아요. 그리고 제 생각에는 그들도 이걸 애니메이션으로 만들고 싶어 하는 것 같아요.",
+   "notes": []
+  },
+  {
+   "sec": 3965,
+   "time": "1:06:05",
+   "speaker": "John Park",
+   "text": "No, I was just kind of joking, um, you know, with K-Pop: Demon Hunters too, written by Min Jin Lee, because that would come out 15 years later.",
+   "lang": "en",
+   "tr": "아니요, 저는 그냥 농담 삼아 한 말이었어요. 이민진 작가님이 쓰신 'K-Pop: Demon Hunters'처럼요, 그건 15년 뒤에 나올 테니까요.",
+   "notes": []
+  },
+  {
+   "sec": 3974,
+   "time": "1:06:14",
+   "speaker": "Tablo",
+   "text": "We would have good writers.",
+   "lang": "en",
+   "tr": "우린 좋은 작가들이 생기겠죠.",
+   "notes": []
+  },
+  {
+   "sec": 3974,
+   "time": "1:06:14",
+   "speaker": "John Park",
+   "text": "Right?",
+   "lang": "en",
+   "tr": "그렇죠?",
+   "notes": []
+  },
+  {
+   "sec": 3974,
+   "time": "1:06:14",
+   "speaker": "Tablo",
+   "text": "No, 30 years later. It comes out 30 years later, it becomes better and better.",
+   "lang": "en",
+   "tr": "아니, 30년 뒤요. 30년 뒤에 나오면 점점 더 좋아질 거예요.",
+   "notes": []
+  },
+  {
+   "sec": 3979,
+   "time": "1:06:19",
+   "speaker": "John Park",
+   "text": "If American Han On is developed into a live-action series or animation or just like a film,",
+   "lang": "en",
+   "tr": "만약 '아메리칸 하온'이 실사 시리즈나 애니메이션, 혹은 그냥 영화로 개발된다면요,",
+   "notes": [
+    {
+     "phrase": "live-action",
+     "meaning": "실사의(애니메이션이나 만화가 아닌 실제 배우가 연기하는 영상물)."
+    }
+   ]
+  },
+  {
+   "sec": 3991,
+   "time": "1:06:31",
+   "speaker": "John Park",
+   "text": "is there like, do you have like a dream cast in mind? Do you do that?",
+   "lang": "en",
+   "tr": "혹시 마음에 두고 있는 드림 캐스팅이 있나요? 그런 상상을 하시나요?",
+   "notes": [
+    {
+     "phrase": "dream cast",
+     "meaning": "배역에 가장 잘 어울릴 것으로 이상적으로 생각하는 배우들."
+    }
+   ]
+  },
+  {
+   "sec": 3995,
+   "time": "1:06:35",
+   "speaker": "Tablo",
+   "text": "You know, I do think there are certain actors and actresses that I love in Korea who I would love to have it, um, to for them to be in it.",
+   "lang": "en",
+   "tr": "글쎄요, 한국에 제가 정말 좋아하는 배우들이 몇 분 있어요. 그들이 작품에 출연해 주었으면 좋겠다고 생각하는 배우들이요.",
+   "notes": []
+  },
+  {
+   "sec": 4009,
+   "time": "1:06:49",
+   "speaker": "Tablo",
+   "text": "People are talking about it being a TV show, and then...",
+   "lang": "en",
+   "tr": "사람들이 이걸 TV 쇼로 만드는 것에 대해 이야기하고 있고, 그러다 보니...",
+   "notes": []
+  },
+  {
+   "sec": 4013,
+   "time": "1:06:53",
+   "speaker": "John Park",
+   "text": "Because this this works so well as a TV show.",
+   "lang": "en",
+   "tr": "왜냐하면 이게 TV 쇼로서 정말 잘 어울리거든요.",
+   "notes": []
+  },
+  {
+   "sec": 4017,
+   "time": "1:06:57",
+   "speaker": "Tablo",
+   "text": "I think so. And you know...",
+   "lang": "en",
+   "tr": "저도 그렇게 생각해요. 그리고 아시다시피...",
+   "notes": []
+  },
+  {
+   "sec": 4018,
+   "time": "1:06:58",
+   "speaker": "John Park",
+   "text": "What do you mean you think so?",
+   "lang": "en",
+   "tr": "그렇다고 생각하다니 무슨 뜻이에요?",
+   "notes": []
+  },
+  {
+   "sec": 4019,
+   "time": "1:06:59",
+   "speaker": "Tablo",
+   "text": "The reason why I say that is because most 19th-century novels were written episodically. They were usually sold in installments.",
+   "lang": "en",
+   "tr": "제가 그렇게 말한 이유는 19세기 소설들의 대부분이 에피소드 형식으로 쓰였기 때문이에요. 대개 연재물로 판매되었죠.",
+   "notes": [
+    {
+     "phrase": "episodically",
+     "meaning": "에피소드식으로, 삽화식으로."
+    }
+   ]
+  },
+  {
+   "sec": 4025,
+   "time": "1:07:05",
+   "speaker": "John Park",
+   "text": "Yes.",
+   "lang": "en",
+   "tr": "그렇죠.",
+   "notes": []
+  },
+  {
+   "sec": 4026,
+   "time": "1:07:06",
+   "speaker": "Tablo",
+   "text": "And that's basically all my books. They're done in 19th-century style.",
+   "lang": "en",
+   "tr": "그리고 기본적으로 제 책들이 전부 그래요. 19세기 스타일로 쓰여졌죠.",
+   "notes": []
+  },
+  {
+   "sec": 4031,
+   "time": "1:07:11",
+   "speaker": "John Park",
+   "text": "And this one especially, for some reason.",
+   "lang": "en",
+   "tr": "그리고 이 책은 특히 어떤 이유에서인지 그렇더라고요.",
+   "notes": []
+  },
+  {
+   "sec": 4032,
+   "time": "1:07:12",
+   "speaker": "Tablo",
+   "text": "Yeah. And there's so many Korean actors who are so talented that it would be very easy to cast this.",
+   "lang": "en",
+   "tr": "맞아요. 그리고 워낙 재능 있는 한국 배우들이 많아서 캐스팅하기가 아주 쉬울 거예요.",
+   "notes": [
+    {
+     "phrase": "cast",
+     "meaning": "배역을 맡기다, 캐스팅하다."
+    }
+   ]
+  },
+  {
+   "sec": 4040,
+   "time": "1:07:20",
+   "speaker": "Tablo",
+   "text": "That said, we still need a screenwriter because I could write one episode, but I would never write all 12 or 20 or whatever it is.",
+   "lang": "en",
+   "tr": "그렇긴 해도, 여전히 시나리오 작가가 필요해요. 저는 한 에피소드는 쓸 수 있겠지만 12개나 20개 같은 전체 에피소드를 다 쓸 수는 없을 테니까요.",
+   "notes": [
+    {
+     "phrase": "That said",
+     "meaning": "그렇긴 하지만, 그럼에도 불구하고."
+    }
+   ]
+  },
+  {
+   "sec": 4049,
+   "time": "1:07:29",
+   "speaker": "John Park",
+   "text": "I think, um, I have a really good, um, actor for Shin.",
+   "lang": "en",
+   "tr": "제 생각엔, 음, '신' 역에 정말 잘 어울릴 만한 배우가 있어요.",
+   "notes": []
+  },
+  {
+   "sec": 4054,
+   "time": "1:07:34",
+   "speaker": "Tablo",
+   "text": "Oh, who would you have? Can I ask?",
+   "lang": "en",
+   "tr": "오, 누구를 생각하고 계시나요? 물어봐도 되나요?",
+   "notes": []
+  },
+  {
+   "sec": 4060,
+   "time": "1:07:40",
+   "speaker": "John Park",
+   "text": "Is it bad though? Because Shin's character is kind of... But he's gorgeous, right?",
+   "lang": "en",
+   "tr": "그런데 좀 별로인가요? 신의 캐릭터가 약간... 하지만 잘생겼잖아요, 맞죠?",
+   "notes": []
+  },
+  {
+   "sec": 4064,
+   "time": "1:07:44",
+   "speaker": "Tablo",
+   "text": "Yeah.",
+   "lang": "en",
+   "tr": "맞아요.",
+   "notes": []
+  },
+  {
+   "sec": 4067,
+   "time": "1:07:47",
+   "speaker": "John Park",
+   "text": "But he's he's kind of a terrible person, right? In a way.",
+   "lang": "en",
+   "tr": "하지만 그는 좀 끔찍한 사람이잖아요, 그렇죠? 어떤 의미에서는요.",
+   "notes": []
+  },
+  {
+   "sec": 4071,
+   "time": "1:07:51",
+   "speaker": "Tablo",
+   "text": "But it's called acting.",
+   "lang": "en",
+   "tr": "하지만 그게 바로 연기죠.",
+   "notes": []
+  },
+  {
+   "sec": 4073,
+   "time": "1:07:53",
+   "speaker": "John Park",
+   "text": "True.",
+   "lang": "en",
+   "tr": "맞네요.",
+   "notes": []
+  },
+  {
+   "sec": 4074,
+   "time": "1:07:54",
+   "speaker": "Tablo",
+   "text": "Yeah. This what's really funny is that I think nobody ever wants to play flawed characters in in a lot of different countries.",
+   "lang": "en",
+   "tr": "네. 정말 웃긴 건, 많은 나라에서 배우들이 결함 있는 캐릭터를 연기하고 싶어 하지 않는다는 거예요.",
+   "notes": [
+    {
+     "phrase": "flawed",
+     "meaning": "결함이 있는, 흠이 있는."
+    }
+   ]
+  },
+  {
+   "sec": 4083,
+   "time": "1:08:03",
+   "speaker": "Tablo",
+   "text": "But the awards usually go to the guys who have the most complex characters.",
+   "lang": "en",
+   "tr": "하지만 상은 보통 가장 입체적이고 복잡한 캐릭터를 맡은 사람들에게 돌아가죠.",
+   "notes": []
+  },
+  {
+   "sec": 4088,
+   "time": "1:08:08",
+   "speaker": "John Park",
+   "text": "The thing is, because this jumps like different periods of time,",
+   "lang": "en",
+   "tr": "문제는 이게 서로 다른 시대를 오간다는 점이에요,",
+   "notes": []
+  },
+  {
+   "sec": 4092,
+   "time": "1:08:12",
+   "speaker": "Tablo",
+   "text": "Mhm.",
+   "lang": "en",
+   "tr": "네.",
+   "notes": []
+  },
+  {
+   "sec": 4092,
+   "time": "1:08:12",
+   "speaker": "John Park",
+   "text": "if you do it, you would you have to cast like characters like three different actors for the same role?",
+   "lang": "en",
+   "tr": "만약 이걸 만든다면, 같은 배역에 세 명의 다른 배우를 캐스팅해야 하나요?",
+   "notes": []
+  },
+  {
+   "sec": 4103,
+   "time": "1:08:23",
+   "speaker": "Tablo",
+   "text": "Not really, like maybe two, right? Like young and slightly older. Right. Because like for Mido, young Mido would have to be a young actor because she's 13.",
+   "lang": "en",
+   "tr": "꼭 그렇진 않고, 아마 두 명 정도요? 젊은 시절과 약간 나이 든 시절이요. 맞아요. 미도의 경우 어린 미도는 13살이니까 어린 배우여야겠죠.",
+   "notes": []
+  },
+  {
+   "sec": 4114,
+   "time": "1:08:34",
+   "speaker": "Tablo",
+   "text": "But then obviously older Mido. But the older the older generation, probably not. So, people here look so young, it's crazy.",
+   "lang": "en",
+   "tr": "그리고 당연히 나이 든 미도도 필요하겠죠. 하지만 더 나이 든 세대는 아마 아닐 거예요. 여기 사람들은 너무 동안이라 신기해요.",
+   "notes": []
+  },
+  {
+   "sec": 4120,
+   "time": "1:08:40",
+   "speaker": "John Park",
+   "text": "So one person could just do both.",
+   "lang": "en",
+   "tr": "그럼 한 사람이 둘 다 할 수도 있겠네요.",
+   "notes": []
+  },
+  {
+   "sec": 4122,
+   "time": "1:08:42",
+   "speaker": "Tablo",
+   "text": "Yeah, I guess.",
+   "lang": "en",
+   "tr": "네, 그럴지도요.",
+   "notes": []
+  },
+  {
+   "sec": 4123,
+   "time": "1:08:43",
+   "speaker": "John Park",
+   "text": "Okay. Cuz, um, I think the perfect, um, like artist for, um, to play Shin would be me.",
+   "lang": "en",
+   "tr": "알겠습니다. 왜냐하면 제 생각엔 신을 연기할 완벽한 아티스트는 바로 저일 것 같거든요.",
+   "notes": []
+  },
+  {
+   "sec": 4132,
+   "time": "1:08:52",
+   "speaker": "Tablo",
+   "text": "Okay.",
+   "lang": "en",
+   "tr": "그래요.",
+   "notes": []
+  },
+  {
+   "sec": 4134,
+   "time": "1:08:54",
+   "speaker": "Tablo",
+   "text": "You're kind of young.",
+   "lang": "en",
+   "tr": "당신은 좀 젊죠.",
+   "notes": []
+  },
+  {
+   "sec": 4136,
+   "time": "1:08:56",
+   "speaker": "John Park",
+   "text": "I can I can I can look old. But you're very young.",
+   "lang": "en",
+   "tr": "저도 나이 들어 보일 수 있어요. 하지만 당신은 아주 젊어요.",
+   "notes": []
+  },
+  {
+   "sec": 4139,
+   "time": "1:08:59",
+   "speaker": "John Park",
+   "text": "No, I just have to stay up like two nights in a row and...",
+   "lang": "en",
+   "tr": "아니요, 그냥 이틀 밤을 연속으로 새우면...",
+   "notes": [
+    {
+     "phrase": "in a row",
+     "meaning": "연속으로, 잇달아."
+    }
+   ]
+  },
+  {
+   "sec": 4141,
+   "time": "1:09:01",
+   "speaker": "Tablo",
+   "text": "I mean, you look, like you look crazy young. I'm not trying to flatter you.",
+   "lang": "en",
+   "tr": "제 말은, 당신은 정말 엄청난 동안이에요. 아브라하려는 게 아니라요.",
+   "notes": []
+  },
+  {
+   "sec": 4145,
+   "time": "1:09:05",
+   "speaker": "John Park",
+   "text": "I think I could do Shin. Or is he too hot? I don't know.",
+   "lang": "en",
+   "tr": "제 생각엔 제가 신 역할을 할 수 있을 것 같아요. 아니면 그가 너무 핫한가요? 모르겠네요.",
+   "notes": []
+  },
+  {
+   "sec": 4149,
+   "time": "1:09:09",
+   "speaker": "John Park",
+   "text": "Maybe maybe even John? No?",
+   "lang": "en",
+   "tr": "어쩌면 존일 수도 있나요? 아니에요?",
+   "notes": []
+  },
+  {
+   "sec": 4152,
+   "time": "1:09:12",
+   "speaker": "Tablo",
+   "text": "Oh, really?",
+   "lang": "en",
+   "tr": "아, 정말요?",
+   "notes": []
+  },
+  {
+   "sec": 4154,
+   "time": "1:09:14",
+   "speaker": "John Park",
+   "text": "No. You don't see it. Then can't play, uh, one of the younger characters?",
+   "lang": "en",
+   "tr": "아니요. 감이 안 오시나 보네요. 그럼 더 어린 캐릭터 중 하나를 맡을 수는 없나요?",
+   "notes": []
+  },
+  {
+   "sec": 4160,
+   "time": "1:09:20",
+   "speaker": "Tablo",
+   "text": "I think we should be we should work this out. Yes.",
+   "lang": "en",
+   "tr": "우리가 이걸 한번 맞춰봐야겠네요. 맞아요.",
+   "notes": []
+  },
+  {
+   "sec": 4163,
+   "time": "1:09:23",
+   "speaker": "John Park",
+   "text": "Anyone in mind for Lion?",
+   "lang": "en",
+   "tr": "라이언 역으로 생각하고 계신 분 있나요?",
+   "notes": []
+  },
+  {
+   "sec": 4166,
+   "time": "1:09:26",
+   "speaker": "Tablo",
+   "text": "Oh, you'd be a good Lion. Like, you're actually you look young enough to play Lion.",
+   "lang": "en",
+   "tr": "오, 당신은 라이언 역에 잘 어울릴 거예요. 라이언을 연기하기에 충분히 젊어 보이거든요.",
+   "notes": []
+  },
+  {
+   "sec": 4170,
+   "time": "1:09:30",
+   "speaker": "Tablo",
+   "text": "So like you would have to play around that age group. Like 30 something.",
+   "lang": "en",
+   "tr": "그러니까 그 연령대 주변을 연기해야 할 거예요. 30대 정도요.",
+   "notes": []
+  },
+  {
+   "sec": 4174,
+   "time": "1:09:34",
+   "speaker": "John Park",
+   "text": "Yes. Cuz I I can play any of these characters.",
+   "lang": "en",
+   "tr": "맞아요. 왜냐하면 저는 이런 캐릭터들 중 누구든 연기할 수 있으니까요.",
+   "notes": []
+  },
+  {
+   "sec": 4175,
+   "time": "1:09:35",
+   "speaker": "Tablo",
+   "text": "Actually, you could play Lion. That would actually make sense. It's a great role.",
+   "lang": "en",
+   "tr": "사실 당신이 라이언을 연기할 수도 있겠네요. 그건 실제로 말이 되네요. 아주 멋진 역할이에요.",
+   "notes": []
+  },
+  {
+   "sec": 4179,
+   "time": "1:09:39",
+   "speaker": "John Park",
+   "text": "I want to play Lion.",
+   "lang": "en",
+   "tr": "저는 라이언을 연기하고 싶어요.",
+   "notes": []
+  },
+  {
+   "sec": 4181,
+   "time": "1:09:41",
+   "speaker": "Tablo",
+   "text": "Is what I'm saying here? No, I got you.",
+   "lang": "en",
+   "tr": "제가 여기서 하고 싶은 말이 그거냐고요? 아니요, 무슨 뜻인지 알아요.",
+   "notes": []
+  },
+  {
+   "sec": 4185,
+   "time": "1:09:45",
+   "speaker": "Tablo",
+   "text": "It's now within my power.",
+   "lang": "en",
+   "tr": "이제 제 권한 안에 있죠.",
+   "notes": []
+  },
+  {
+   "sec": 4189,
+   "time": "1:09:49",
+   "speaker": "John Park",
+   "text": "You must have some influence over this.",
+   "lang": "en",
+   "tr": "이것에 대해 어느 정도 영향력은 있으셔야죠.",
+   "notes": [
+    {
+     "phrase": "have influence over",
+     "meaning": "~에 대해 영향력을 행사하다."
+    }
+   ]
+  },
+  {
+   "sec": 4192,
+   "time": "1:09:52",
+   "speaker": "Tablo",
+   "text": "I don't know that's how it works.",
+   "lang": "en",
+   "tr": "세상이 그렇게 돌아가는지는 모르겠네요.",
+   "notes": []
+  },
+  {
+   "sec": 4194,
+   "time": "1:09:54",
+   "speaker": "John Park",
+   "text": "They won't ask you for your opinion a little bit?",
+   "lang": "en",
+   "tr": "당신 의견을 조금이라도 묻지 않을까요?",
+   "notes": []
+  },
+  {
+   "sec": 4197,
+   "time": "1:09:57",
+   "speaker": "John Park",
+   "text": "Or your blessing?",
+   "lang": "en",
+   "tr": "아니면 승낙이라도요?",
+   "notes": []
+  },
+  {
+   "sec": 4199,
+   "time": "1:09:59",
+   "speaker": "Tablo",
+   "text": "Hmm, I don't",
+   "lang": "en",
+   "tr": "음, 잘...",
+   "notes": []
+  },
+  {
+   "sec": 4200,
+   "time": "1:10:00",
+   "speaker": "Tablo",
+   "text": "If I ever get like anything on my timeline about, you know, an American, have one like live adaptation coming out and you know, this person's been casted for this and I'm not mentioned at all.",
+   "lang": "en",
+   "tr": "만약 제 타임라인에 미국 '파친코' 같은 라이브 액션Adaptation이 나오고, 이 사람이 여기에 캐스팅되었는데 저는 전혀 언급되지 않는다면요.",
+   "notes": [
+    {
+     "phrase": "live adaptation",
+     "meaning": "책이나 애니메이션 등을 실사화(영화나 드라마 등)한 것을 말합니다."
+    },
+    {
+     "phrase": "cast for",
+     "meaning": "(배역에) 캐스팅되다, 배역을 맡게 되다."
+    }
+   ]
+  },
+  {
+   "sec": 4222,
+   "time": "1:10:22",
+   "speaker": "Tablo",
+   "text": "I will be heartbroken and I will quit my job and go into law.",
+   "lang": "en",
+   "tr": "저는 가슴이 아프고 일을 그만둔 뒤 로스쿨에 갈 겁니다.",
+   "notes": [
+    {
+     "phrase": "heartbroken",
+     "meaning": "마음이 찢어지게 아픈, 비통한."
+    }
+   ]
+  },
+  {
+   "sec": 4230,
+   "time": "1:10:30",
+   "speaker": "Tablo",
+   "text": "I'm going to go into corporate law if I'm not lying.",
+   "lang": "en",
+   "tr": "진짜로 기업 법무 쪽으로 갈 거예요.",
+   "notes": [
+    {
+     "phrase": "corporate law",
+     "meaning": "기업법, 회사법을 다루는 법률 분야."
+    }
+   ]
+  },
+  {
+   "sec": 4241,
+   "time": "1:10:41",
+   "speaker": "Tablo",
+   "text": "This, we weren't even filming. Did you not know? This isn't even on.",
+   "lang": "en",
+   "tr": "이거 우리 촬영 중도 아니었어요. 몰랐어요? 카메라 켜져 있지도 않다고요.",
+   "notes": [
+    {
+     "phrase": "on",
+     "meaning": "방송이나 녹화 장비가 켜져 있는 상태를 뜻합니다."
+    }
+   ]
+  },
+  {
+   "sec": 4255,
+   "time": "1:10:55",
+   "speaker": "Tablo",
+   "text": "I just want to be in this.",
+   "lang": "en",
+   "tr": "그냥 저기에 출연하고 싶을 뿐이에요.",
+   "notes": []
+  },
+  {
+   "sec": 4257,
+   "time": "1:10:57",
+   "speaker": "Guest",
+   "text": "No, of course. I think you should be in it.",
+   "lang": "en",
+   "tr": "그럼요, 당연하죠. 출연하셔야죠.",
+   "notes": []
+  },
+  {
+   "sec": 4259,
+   "time": "1:10:59",
+   "speaker": "Tablo",
+   "text": "Thank you. Thank you so much.",
+   "lang": "en",
+   "tr": "고마워요. 정말 감사합니다.",
+   "notes": []
+  },
+  {
+   "sec": 4261,
+   "time": "1:11:01",
+   "speaker": "Guest",
+   "text": "See, I'm going to tell the producers whenever I meet them, whoever they are, yeah.",
+   "lang": "en",
+   "tr": "제가 나중에 프로듀서들을 만나면, 그들이 누구든 간에 꼭 말해줄게요.",
+   "notes": []
+  },
+  {
+   "sec": 4265,
+   "time": "1:11:05",
+   "speaker": "Tablo",
+   "text": "Now that I've accomplished what I",
+   "lang": "en",
+   "tr": "이제 제가 이뤘으니까요...",
+   "notes": [
+    {
+     "phrase": "accomplish",
+     "meaning": "(목표 등을) 성취하다, 달성하다."
+    }
+   ]
+  },
+  {
+   "sec": 4274,
+   "time": "1:11:14",
+   "speaker": "Tablo",
+   "text": "Thank you so much for coming.",
+   "lang": "en",
+   "tr": "와주셔서 정말 감사합니다.",
+   "notes": []
+  },
+  {
+   "sec": 4275,
+   "time": "1:11:15",
+   "speaker": "Guest",
+   "text": "Thank you, Tablo.",
+   "lang": "en",
+   "tr": "고마워요, 타블로.",
+   "notes": []
+  },
+  {
+   "sec": 4276,
+   "time": "1:11:16",
+   "speaker": "Tablo",
+   "text": "You're awesome.",
+   "lang": "en",
+   "tr": "정말 최고예요.",
+   "notes": []
+  },
+  {
+   "sec": 4278,
+   "time": "1:11:18",
+   "speaker": "Tablo",
+   "text": "And I'm going to send you the link for the MBTI test.",
+   "lang": "en",
+   "tr": "그리고 MBTI 테스트 링크 보내드릴게요.",
+   "notes": []
+  },
+  {
+   "sec": 4280,
+   "time": "1:11:20",
+   "speaker": "Guest",
+   "text": "Okay. No, I'm going to do it. I'm going to take it a couple of times and give you all the different answers.",
+   "lang": "en",
+   "tr": "알겠어요. 아니요, 꼭 해볼게요. 몇 번이나 해서 온갖 다양한 답을 줄게요.",
+   "notes": []
+  },
+  {
+   "sec": 4284,
+   "time": "1:11:24",
+   "speaker": "Tablo",
+   "text": "Thank you.",
+   "lang": "en",
+   "tr": "감사합니다.",
+   "notes": []
+  },
+  {
+   "sec": 4287,
+   "time": "1:11:27",
+   "speaker": "Tablo",
+   "text": "Hey, Tablo.",
+   "lang": "en",
+   "tr": "이봐요, 타블로.",
+   "notes": []
   }
  ],
  "sections": [
@@ -6951,42 +8550,56 @@
    "end": 3600,
    "summary": "타블로와 존박이 예술계 종사자의 현실적인 고충과 경제적 어려움, 그리고 MBTI 유형에 대해 이야기를 나눈다.",
    "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "start": 3600,
+   "end": 3900,
+   "summary": "타블로와 존박이 대형 강연을 앞둔 긴장감, MBTI 유형, 그리고 K팝 데몬 헌터스라는 애니메이션에 대한 솔직한 감상을 유쾌하게 나눈다.",
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "start": 3900,
+   "end": 4200,
+   "summary": "타블로와 게스트가 소설 '파친코'의 애니메이션화와 실사화 가능성, 그리고 어울리는 한국 배우 캐스팅에 대해 이야기합니다.",
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "start": 4200,
+   "end": 4500,
+   "summary": "타블로가 드라마 '파친코' 캐스팅에 본인이 빠진 것에 대한 농담을 나누며 유쾌하게 방송을 마무리하고 감사를 전합니다.",
+   "model": "gemini-3.5-flash-lite"
   }
  ],
- "done_sec": 3600,
- "duration": 0,
+ "done_sec": 4500,
+ "duration": 4500,
  "chapters": [],
  "title": "I invited Min Jin Lee to my book club and she actually came | Hey Tablo Ep.51",
  "url": "https://www.youtube.com/watch?v=kpN-seQyydU",
  "ai_chapters": [
   {
    "sec": 0,
-   "title": "게스트 소개 및 신작 '아메리칸 학원' 이야기"
+   "title": "민진리 작가 소개 및 신간 이야기"
   },
   {
    "sec": 315,
-   "title": "IMF 시절의 트라우마와 한국 부모들의 교육 열정"
+   "title": "책과 IMF 시대의 기억"
   },
   {
    "sec": 784,
-   "title": "한국에서의 어린 시절과 미국 이민 이야기"
+   "title": "이민의 역사와 뉴욕에서의 삶"
   },
   {
-   "sec": 1435,
-   "title": "미국 이민 초기 작은 비즈니스와 가족의 희생"
+   "sec": 1679,
+   "title": "이민자 가족의 고생과 삶의 회고"
   },
   {
-   "sec": 2166,
-   "title": "작가 지망생과 젊은 예술가들을 위한 조언"
-  },
-  {
-   "sec": 2376,
-   "title": "로펌을 그만두고 작가의 길을 걷게 된 사연"
+   "sec": 2272,
+   "title": "예술가로 살아간다는 것"
   },
   {
    "sec": 3436,
-   "title": "MBTI 이야기와 인터뷰 마무리"
+   "title": "MBTI 검사와 마무리 대화"
   }
  ],
- "ai_ch_upto": 3600
+ "ai_ch_upto": 4500
 }
