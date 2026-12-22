@@ -10,11 +10,11 @@
    "summary": "타블로가 인생이 안 풀린다고 고민하는 팬의 사연에 공감하며, 삶이 힘들 때 작은 것들에 감사하고 관점을 바꾸는 법에 대해 이야기합니다.",
    "expressions": [],
    "detail": {
-    "status": "running",
-    "done_sec": 2400,
-    "duration": 0,
-    "lines": 326,
-    "notes": 167
+    "status": "done",
+    "done_sec": 3300,
+    "duration": 3300,
+    "lines": 392,
+    "notes": 213
    },
    "analyzed": "2026-12-22"
   },
@@ -743,7 +743,5 @@
    "analyzed": "2026-11-26"
   }
  ],
- "queue": [
-  "S04lHIJNatU"
- ]
+ "queue": []
 }

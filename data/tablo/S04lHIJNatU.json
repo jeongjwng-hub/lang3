@@ -3745,6 +3745,822 @@
    "lang": "en",
    "tr": "이제 알겠지",
    "notes": []
+  },
+  {
+   "sec": 2400,
+   "time": "40:00",
+   "speaker": "Tablo",
+   "text": "How how this conversation went.",
+   "lang": "en",
+   "tr": "이 대화가 어떻게 흘러갔는지 봐요.",
+   "notes": []
+  },
+  {
+   "sec": 2403,
+   "time": "40:03",
+   "speaker": "Tablo",
+   "text": "So she shows me this graph, and we were at this restaurant, right?",
+   "lang": "en",
+   "tr": "그녀가 이 그래프를 보여주는데, 우리는 그 레스토랑에 있었죠?",
+   "notes": []
+  },
+  {
+   "sec": 2406,
+   "time": "40:06",
+   "speaker": "Tablo",
+   "text": "She shows me this graph and I'm immediately I panic because because I have no fucking clue what's going on in this this thing she drew, like this graph.",
+   "lang": "en",
+   "tr": "그녀가 이 그래프를 보여주는데 난 즉시 패닉에 빠졌어요. 그녀가 그린 이 그래프에서 무슨 일이 일어나고 있는지 전혀 감을 잡을 수 없었거든요.",
+   "notes": [
+    {
+     "phrase": "have no fucking clue",
+     "meaning": "전혀 모르다(fucking은 강조를 위한 비속어)"
+    },
+    {
+     "phrase": "what's going on",
+     "meaning": "무슨 일이 일어나고 있는지"
+    }
+   ]
+  },
+  {
+   "sec": 2417,
+   "time": "40:17",
+   "speaker": "Tablo",
+   "text": "There's like there's like a like a upper bound lower bound and like how the Fed funds rate um the Fed Federal Reserve um decides like the Fed funds rate.",
+   "lang": "en",
+   "tr": "상한선, 하한선 같은 게 있고 연방기금금리를 연방준비제도에서 어떻게 결정하는지에 대한 내용이었어요.",
+   "notes": [
+    {
+     "phrase": "upper bound",
+     "meaning": "상한선"
+    },
+    {
+     "phrase": "lower bound",
+     "meaning": "하한선"
+    },
+    {
+     "phrase": "Fed funds rate",
+     "meaning": "연방기금금리"
+    }
+   ]
+  },
+  {
+   "sec": 2430,
+   "time": "40:30",
+   "speaker": "Tablo",
+   "text": "And there's there's no word or line or color in this entire image she's showing me that I that I know that I understand.",
+   "lang": "en",
+   "tr": "그리고 그녀가 보여주는 이 전체 이미지에서 내가 알고 이해하는 단어, 선, 색상이 단 하나도 없었어요.",
+   "notes": []
+  },
+  {
+   "sec": 2442,
+   "time": "40:42",
+   "speaker": "Tablo",
+   "text": "And I'm like, oh, I'm fucked.",
+   "lang": "en",
+   "tr": "그래서 저는 '아, 나 망했다' 싶었죠.",
+   "notes": [
+    {
+     "phrase": "I'm fucked",
+     "meaning": "큰일 났다, 망했다(곤란한 상황에서 쓰는 비속어)"
+    }
+   ]
+  },
+  {
+   "sec": 2445,
+   "time": "40:45",
+   "speaker": "Tablo",
+   "text": "Not only can I not explain this to to Haru, I've heard about the Fed funds rate like hundreds of times and I still don't get it.",
+   "lang": "en",
+   "tr": "하루에게 이걸 설명해주지 못할 뿐만 아니라, 연방기금금리에 대해 수백 번이나 들어봤는데도 아직도 이해를 못 하겠어요.",
+   "notes": [
+    {
+     "phrase": "don't get it",
+     "meaning": "이해하지 못하다"
+    }
+   ]
+  },
+  {
+   "sec": 2456,
+   "time": "40:56",
+   "speaker": "Tablo",
+   "text": "So I was like, Haru, um we gotta let me just first let's first finish this um this steak.",
+   "lang": "en",
+   "tr": "그래서 저는 '하루야, 우리 일단 이 스테이크부터 먼저 끝내자'라고 했죠.",
+   "notes": []
+  },
+  {
+   "sec": 2462,
+   "time": "41:02",
+   "speaker": "Tablo",
+   "text": "And then and then I'll explain it to you because I don't want it to get a cold, right?",
+   "lang": "en",
+   "tr": "그리고 나서 설명해 줄게, 왜냐면 음식 식으면 안 되잖아, 그치?",
+   "notes": [
+    {
+     "phrase": "get a cold",
+     "meaning": "음식이 식다(직역하면 감기에 걸리다지만 비유적 표현)"
+    }
+   ]
+  },
+  {
+   "sec": 2467,
+   "time": "41:07",
+   "speaker": "Tablo",
+   "text": "And as we're eating, I'm like I'm like I'm like researching on my phone under the table.",
+   "lang": "en",
+   "tr": "그리고 먹는 동안, 난 테이블 밑에서 폰으로 검색을 하고 있었어요.",
+   "notes": []
+  },
+  {
+   "sec": 2474,
+   "time": "41:14",
+   "speaker": "Tablo",
+   "text": "We finished the steak and I'm like, okay, so let me let me see that graph again.",
+   "lang": "en",
+   "tr": "스테이크를 다 먹고 나서 난 '그래, 그 그래프 다시 한번 보자'고 했죠.",
+   "notes": []
+  },
+  {
+   "sec": 2478,
+   "time": "41:18",
+   "speaker": "Tablo",
+   "text": "So I'm like, so the Fed funds rate is is it's all about how much is in the reserves of a bank, right?",
+   "lang": "en",
+   "tr": "그래서 '연방기금금리란 은행의 지급준비금에 얼마나 있는가에 대한 거잖아'라고 했죠.",
+   "notes": [
+    {
+     "phrase": "reserves",
+     "meaning": "준비금, 적립금"
+    }
+   ]
+  },
+  {
+   "sec": 2484,
+   "time": "41:24",
+   "speaker": "Tablo",
+   "text": "Like there's banks all over the country, right?",
+   "lang": "en",
+   "tr": "전국에 은행들이 있잖아요?",
+   "notes": []
+  },
+  {
+   "sec": 2487,
+   "time": "41:27",
+   "speaker": "Tablo",
+   "text": "And the reserves, what is that? And she's like, it's how much money they have in the bank, right?",
+   "lang": "en",
+   "tr": "그리고 준비금, 그게 뭐지? 하니까 그녀는 은행에 가진 돈이 얼마냐는 거죠, 라고 했어요.",
+   "notes": []
+  },
+  {
+   "sec": 2491,
+   "time": "41:31",
+   "speaker": "Tablo",
+   "text": "And yes. And I was like, sometimes they have a lot of reserves, sometimes they have less.",
+   "lang": "en",
+   "tr": "그리고 맞다고 했죠. 그래서 난 '때로는 준비금이 많고, 때로는 적기도 하잖아'라고 했어요.",
+   "notes": []
+  },
+  {
+   "sec": 2497,
+   "time": "41:37",
+   "speaker": "Tablo",
+   "text": "So the Fed has to regulate that to make sure that, you know, one bank isn't the whole country, so there's lots of banks, so they have to like set rules.",
+   "lang": "en",
+   "tr": "그래서 연준은 한 은행이 국가 전체가 아니도록, 은행이 많으니까 규칙을 정해서 그걸 규제해야 하는 거예요.",
+   "notes": [
+    {
+     "phrase": "regulate",
+     "meaning": "규제하다, 통제하다"
+    }
+   ]
+  },
+  {
+   "sec": 2506,
+   "time": "41:46",
+   "speaker": "Tablo",
+   "text": "And so the upper bound is this and the lower bound is this, right?",
+   "lang": "en",
+   "tr": "그래서 상한선은 이거고 하한선은 이거다, 맞지?",
+   "notes": []
+  },
+  {
+   "sec": 2511,
+   "time": "41:51",
+   "speaker": "Tablo",
+   "text": "I basically just regurgitated what I just learned, right?",
+   "lang": "en",
+   "tr": "나는 기본적으로 방금 배운 것을 그대로 앵무새처럼 읊어댔던 거예요.",
+   "notes": [
+    {
+     "phrase": "regurgitate",
+     "meaning": "내용을 소화하지 못하고 그대로 앵무새처럼 읊어대다"
+    }
+   ]
+  },
+  {
+   "sec": 2515,
+   "time": "41:55",
+   "speaker": "Tablo",
+   "text": "And here's the scary part, right after I explained it, like a millisecond after I said these words, I completely forgot what I what I what I knew.",
+   "lang": "en",
+   "tr": "그리고 무서운 건, 설명한 직후에, 이 말을 한 지 1밀리초 만에 내가 뭘 알고 있었는지 완전히 까먹어 버렸다는 거예요.",
+   "notes": [
+    {
+     "phrase": "millisecond",
+     "meaning": "1밀리초, 아주 짧은 순간"
+    }
+   ]
+  },
+  {
+   "sec": 2529,
+   "time": "42:09",
+   "speaker": "Tablo",
+   "text": "And right now as I'm relaying this story to you right now, I I have for I don't know what this means.",
+   "lang": "en",
+   "tr": "그리고 지금 이 이야기를 여러분에게 전하고 있는 지금 이 순간에도, 이게 무슨 뜻인지 모르겠어요.",
+   "notes": [
+    {
+     "phrase": "relay",
+     "meaning": "전달하다, 전하다"
+    }
+   ]
+  },
+  {
+   "sec": 2537,
+   "time": "42:17",
+   "speaker": "Tablo",
+   "text": "I'm I'm fucking confused all over again.",
+   "lang": "en",
+   "tr": "난 또다시 헷갈려 죽겠어요.",
+   "notes": [
+    {
+     "phrase": "all over again",
+     "meaning": "처음부터 다시, 또다시"
+    }
+   ]
+  },
+  {
+   "sec": 2542,
+   "time": "42:22",
+   "speaker": "Tablo",
+   "text": "Okay, I I can say the words. I can say like upper bound, lower bound, Federal Reserve, Fed funds rate, but I have no clue what I'm talking about here, right?",
+   "lang": "en",
+   "tr": "좋아요, 난 그 단어들을 말할 순 있어요. 상한선, 하한선, 연방준비제도, 연방기금금리 같은 말을 할 수 있지만, 내가 여기서 무슨 말을 하는지 전혀 몰라요, 맞죠?",
+   "notes": []
+  },
+  {
+   "sec": 2553,
+   "time": "42:33",
+   "speaker": "Tablo",
+   "text": "So it's very possible that I'm in my 50s, I'm going to be at some bank like like, what the fuck?",
+   "lang": "en",
+   "tr": "그러니까 내가 50대가 되어서 어떤 은행에 갔을 때 '이게 뭐야?'라고 할 가능성이 아주 높아요.",
+   "notes": []
+  },
+  {
+   "sec": 2564,
+   "time": "42:44",
+   "speaker": "Tablo",
+   "text": "Hwating to all my hyungs and nunas, okay? Hwating, hwating.",
+   "lang": "en",
+   "tr": "모든 형, 누나들 화이팅이에요, 알겠죠? 화이팅, 화이팅.",
+   "notes": []
+  },
+  {
+   "sec": 2570,
+   "time": "42:50",
+   "speaker": "Tablo",
+   "text": "I'm the type of person who doesn't really plan anything and just go and do my best with whatever happens.",
+   "lang": "en",
+   "tr": "저는 무언가를 제대로 계획하지 않고 무슨 일이든 일어나는 대로 최선을 다하는 타입이에요.",
+   "notes": [
+    {
+     "phrase": "go with the flow",
+     "meaning": "흐름에 따르다(문맥상 계획 없이 부딪히는 성향)"
+    }
+   ]
+  },
+  {
+   "sec": 2576,
+   "time": "42:56",
+   "speaker": "Tablo",
+   "text": "Even my major and key skills are a bit generalistic, and I am pretty confident that I can do most deskwork very well and find perks so that I can enjoy the job, just as I did during my previous student job experiences.",
+   "lang": "en",
+   "tr": "전공이나 주요 기술도 약간 제너럴리스트적이고, 이전 학생 알바 경험 때 그랬던 것처럼 대부분의 사무직을 아주 잘 해내고 일을 즐길 수 있는 특전을 찾을 자신이 있어요.",
+   "notes": [
+    {
+     "phrase": "generalistic",
+     "meaning": "다방면에 걸치는, 제너럴리스트의"
+    },
+    {
+     "phrase": "perks",
+     "meaning": "특전, 복리후생"
+    }
+   ]
+  },
+  {
+   "sec": 2590,
+   "time": "43:10",
+   "speaker": "Tablo",
+   "text": "I think my biggest problem is that I don't really have firm priorities, but I just don't know how to build that. How the hell do people develop these values in life?",
+   "lang": "en",
+   "tr": "제 가장 큰 문제는 확실한 우선순위가 없다는 점인데, 그걸 어떻게 세워야 할지 모르겠어요. 사람들은 인생에서 이런 가치관을 도대체 어떻게 기르는 걸까요?",
+   "notes": [
+    {
+     "phrase": "firm priorities",
+     "meaning": "확고한 우선순위"
+    },
+    {
+     "phrase": "How the hell",
+     "meaning": "도대체 어떻게(강한 의문/당혹감 표현)"
+    }
+   ]
+  },
+  {
+   "sec": 2601,
+   "time": "43:21",
+   "speaker": "Tablo",
+   "text": "Okay, first of all, you're awesome.",
+   "lang": "en",
+   "tr": "좋아요, 우선 당신은 멋져요.",
+   "notes": []
+  },
+  {
+   "sec": 2605,
+   "time": "43:25",
+   "speaker": "Tablo",
+   "text": "Okay? Look at the person that you just described yourself as.",
+   "lang": "en",
+   "tr": "알았죠? 방금 당신이 스스로 묘사한 그 사람을 봐요.",
+   "notes": []
+  },
+  {
+   "sec": 2610,
+   "time": "43:30",
+   "speaker": "Tablo",
+   "text": "You don't really plan anything, you just go and do your best with whatever happens.",
+   "lang": "en",
+   "tr": "당신은 계획을 세우지 않고, 무슨 일이든 일어나는 대로 그냥 최선을 다하잖아요.",
+   "notes": []
+  },
+  {
+   "sec": 2615,
+   "time": "43:35",
+   "speaker": "Tablo",
+   "text": "And then you have like general skills and stuff, and but you're also confident that you can do most of the work, and then like you will find perks yourself to enjoy that job.",
+   "lang": "en",
+   "tr": "그리고 일반적인 기술 같은 것도 있고, 대부분의 일을 잘 해낼 수 있다는 자신감도 있으며, 그 일을 즐기기 위해 스스로 특전을 찾아낼 거고요.",
+   "notes": []
+  },
+  {
+   "sec": 2628,
+   "time": "43:48",
+   "speaker": "Tablo",
+   "text": "You're the best fucking human. Like you're the person we all want to work with. You're amazing.",
+   "lang": "en",
+   "tr": "당신은 최고예요. 우리가 모두 함께 일하고 싶은 그런 사람이에요. 당신은 정말 대단해요.",
+   "notes": []
+  },
+  {
+   "sec": 2635,
+   "time": "43:55",
+   "speaker": "Tablo",
+   "text": "There's nothing wrong with you. Fuck values.",
+   "lang": "en",
+   "tr": "당신은 아무 문제 없어요. 가치관 따위 집어치워요.",
+   "notes": [
+    {
+     "phrase": "Fuck values",
+     "meaning": "가치관은 중요치 않다, 가치관 따위 신경 쓰지 마라"
+    }
+   ]
+  },
+  {
+   "sec": 2640,
+   "time": "44:00",
+   "speaker": "Tablo",
+   "text": "You don't need values. You are value. You are great.",
+   "lang": "en",
+   "tr": "가치관은 필요 없어요. 당신 자체가 가치예요. 당신은 훌륭해요.",
+   "notes": []
+  },
+  {
+   "sec": 2645,
+   "time": "44:05",
+   "speaker": "Tablo",
+   "text": "Okay, you're fantastic. Don't want or expect more, okay?",
+   "lang": "en",
+   "tr": "알았죠, 당신은 환상적이에요. 더 원하거나 기대하지 마세요, 알겠죠?",
+   "notes": []
+  },
+  {
+   "sec": 2650,
+   "time": "44:10",
+   "speaker": "Tablo",
+   "text": "This is the type of person we need, just go and do your best with whatever happens, because I guarantee you whatever will happen, all these crazy things will happen, but you will be smiling through it and do your best.",
+   "lang": "en",
+   "tr": "이런 사람이 우리가 필요한 사람이에요. 무슨 일이 일어나든 그냥 최선을 다하세요. 왜냐하면 앞으로 어떤 미친 일이 일어나든 당신은 그 속에서도 웃으며 최선을 다할 거라고 장담하니까요.",
+   "notes": [
+    {
+     "phrase": "I guarantee you",
+     "meaning": "장담하건대, 확실히 보장하는데"
+    }
+   ]
+  },
+  {
+   "sec": 2663,
+   "time": "44:23",
+   "speaker": "Tablo",
+   "text": "While other people are like, oh, bad day happened, I will leave. I hate you, I hate my job, I hate my my values, my values, my values have been violated. Shut up.",
+   "lang": "en",
+   "tr": "다른 사람들이 '아, 재수 없는 날이야, 그만둘래. 너도 싫고 내 일도 싫고, 내 가치관이 침해당했어'라고 할 때요. 닥쳐요.",
+   "notes": [
+    {
+     "phrase": "have been violated",
+     "meaning": "침해당했다, 훼손되었다"
+    }
+   ]
+  },
+  {
+   "sec": 2678,
+   "time": "44:38",
+   "speaker": "Tablo",
+   "text": "You're fantastic. You're doing great.",
+   "lang": "en",
+   "tr": "당신은 환상적이에요. 아주 잘하고 있어요.",
+   "notes": []
+  },
+  {
+   "sec": 2683,
+   "time": "44:43",
+   "speaker": "Tablo",
+   "text": "We've been married for just two months, and I've already run into an unexpected problem.",
+   "lang": "en",
+   "tr": "우린 결혼한 지 겨우 두 달 되었는데, 벌써 예상치 못한 문제에 부딪혔어요.",
+   "notes": [
+    {
+     "phrase": "run into",
+     "meaning": "(문제 등에) 부딪히다, 마주치다"
+    }
+   ]
+  },
+  {
+   "sec": 2689,
+   "time": "44:49",
+   "speaker": "Tablo",
+   "text": "My husband snores, and I've been losing sleep for two months straight. I've tried earplugs, headphones, even waking him up in the middle of the night, but nothing seems to work.",
+   "lang": "en",
+   "tr": "남편이 코를 고는데, 두 달 동안 연속으로 잠을 못 자고 있어요. 귀마개, 헤드폰, 심지어 한밤중에 깨우기까지 해봤지만 아무 소용이 없는 것 같아요.",
+   "notes": [
+    {
+     "phrase": "for two months straight",
+     "meaning": "두 달 연속으로"
+    }
+   ]
+  },
+  {
+   "sec": 2700,
+   "time": "45:00",
+   "speaker": "Tablo",
+   "text": "Somewhere, sometimes, when I just can't fall asleep, I end up on the couch in the living room, sleeping alone, and I can't help but feel a little sad.",
+   "lang": "en",
+   "tr": "어쩌다 가끔 잠에 들지 못할 때면 거실 소파에서 혼자 자게 되는데, 왠지 모르게 조금 서글픈 기분이 들곤 해요.",
+   "notes": [
+    {
+     "phrase": "end up on",
+     "meaning": "결국 ~하게 되다, 처하게 되다라는 뜻으로 의도하지 않은 상황에 놓였을 때 주로 씁니다."
+    },
+    {
+     "phrase": "can't help but",
+     "meaning": "~하지 않을 수 없다, 어쩔 수 없이 ~하게 된다는 의미의 표현입니다."
+    }
+   ]
+  },
+  {
+   "sec": 2709,
+   "time": "45:09",
+   "speaker": "Tablo",
+   "text": "I don't want to sleep in separate rooms, especially since we're newlyweds.",
+   "lang": "en",
+   "tr": "각방을 쓰고 싶지 않아요, 특히 신혼이니까요.",
+   "notes": [
+    {
+     "phrase": "newlyweds",
+     "meaning": "신혼부부를 뜻하는 명사입니다."
+    }
+   ]
+  },
+  {
+   "sec": 2712,
+   "time": "45:12",
+   "speaker": "Tablo",
+   "text": "How long do you think I could put up with this? Have you ever had a clash with your partner over an unexpected habit?",
+   "lang": "en",
+   "tr": "이러다 언제까지 참을 수 있을까요? 파트너의 뜻밖의 습관 때문에 갈등을 겪은 적이 있나요?",
+   "notes": [
+    {
+     "phrase": "put up with",
+     "meaning": "불쾌한 상황이나 사람을 참고 견디다라는 의미의 구동사입니다."
+    },
+    {
+     "phrase": "have a clash with",
+     "meaning": "~와 충돌하다, 마찰을 빚다라는 표현입니다."
+    }
+   ]
+  },
+  {
+   "sec": 2723,
+   "time": "45:23",
+   "speaker": "Tablo",
+   "text": "I've had my own room for a while.",
+   "lang": "en",
+   "tr": "저는 꽤 오래전부터 제 방을 따로 써왔어요.",
+   "notes": []
+  },
+  {
+   "sec": 2727,
+   "time": "45:27",
+   "speaker": "Tablo",
+   "text": "The reason why is both Haru and Heejung can't fucking stand my snoring.",
+   "lang": "en",
+   "tr": "그 이유는 하루와 희정 씨 둘 다 제 코골이를 정말이지 참을 수 없기 때문이에요.",
+   "notes": [
+    {
+     "phrase": "can't stand",
+     "meaning": "~을 질색하다, 참지 못하다라는 의미의 강한 표현입니다."
+    }
+   ]
+  },
+  {
+   "sec": 2746,
+   "time": "45:46",
+   "speaker": "Tablo",
+   "text": "I actually videoed myself because I didn't believe them.",
+   "lang": "en",
+   "tr": "믿기지가 않아서 실제로 제 자는 모습을 영상으로 찍어봤어요.",
+   "notes": []
+  },
+  {
+   "sec": 2751,
+   "time": "45:51",
+   "speaker": "Tablo",
+   "text": "Not only do I snore, I grind my teeth while snoring, and every three nights, I talk in my sleep.",
+   "lang": "en",
+   "tr": "코를 골 뿐만 아니라 코를 골면서 이갈이도 하고, 삼 일에 한 번꼴로 잠꼬대도 해요.",
+   "notes": [
+    {
+     "phrase": "grind my teeth",
+     "meaning": "이를 갈다라는 뜻의 표현입니다."
+    },
+    {
+     "phrase": "talk in my sleep",
+     "meaning": "잠꼬대하다라는 표현입니다."
+    }
+   ]
+  },
+  {
+   "sec": 2762,
+   "time": "46:02",
+   "speaker": "Tablo",
+   "text": "And it's usually just a lot of profanity.",
+   "lang": "en",
+   "tr": "그리고 대개는 온갖 욕설을 내뱉더라고요.",
+   "notes": [
+    {
+     "phrase": "profanity",
+     "meaning": "욕설, 불경스러운 말을 뜻하는 명사입니다."
+    }
+   ]
+  },
+  {
+   "sec": 2765,
+   "time": "46:05",
+   "speaker": "Tablo",
+   "text": "I'm like running from near death or I'm fighting for my life or something.",
+   "lang": "en",
+   "tr": "죽을 고비에서 도망치거나 목숨 걸고 싸우기라도 하는 것처럼 말이에요.",
+   "notes": [
+    {
+     "phrase": "fighting for my life",
+     "meaning": "살기 위해 발버둥 치다, 목숨 걸고 사투를 벌이다라는 의미의 표현입니다."
+    }
+   ]
+  },
+  {
+   "sec": 2788,
+   "time": "46:28",
+   "speaker": "Tablo",
+   "text": "So I'm totally fine. Like, I'll just go to my room and close the door and do it there.",
+   "lang": "en",
+   "tr": "그러니 저는 전혀 상관없어요. 그냥 제 방에 가서 문 닫고 거기서 자면 되니까요.",
+   "notes": []
+  },
+  {
+   "sec": 2807,
+   "time": "46:47",
+   "speaker": "Tablo",
+   "text": "Does your husband aware of how loud it is?",
+   "lang": "en",
+   "tr": "남편분도 본인이 얼마나 크게 코를 고는지 알고 계시나요?",
+   "notes": []
+  },
+  {
+   "sec": 2812,
+   "time": "46:52",
+   "speaker": "Tablo",
+   "text": "You're the one that's trying to change you to deal with it, right? Earplugs, headphones, going to a different room.",
+   "lang": "en",
+   "tr": "이어플러그를 끼거나, 헤드폰을 쓰거나, 다른 방으로 가거나 하는 식으로 대처하려고 애쓰는 건 당신이잖아요.",
+   "notes": [
+    {
+     "phrase": "deal with",
+     "meaning": "(문제 등을) 처리하다, 대처하다라는 뜻의 구동사입니다."
+    }
+   ]
+  },
+  {
+   "sec": 2821,
+   "time": "47:01",
+   "speaker": "Tablo",
+   "text": "The snoring is not coming from you. The problem is coming from your husband.",
+   "lang": "en",
+   "tr": "코골이는 당신한테서 나오는 게 아니에요. 문제는 남편분에게서 나오는 거죠.",
+   "notes": []
+  },
+  {
+   "sec": 2831,
+   "time": "47:11",
+   "speaker": "Tablo",
+   "text": "Perhaps you should record it and let him hear how loud it is.",
+   "lang": "en",
+   "tr": "어쩌면 녹음을 해서 그 소리가 얼마나 큰지 직접 듣게 해야 할지도 몰라요.",
+   "notes": []
+  },
+  {
+   "sec": 2840,
+   "time": "47:20",
+   "speaker": "Tablo",
+   "text": "If you don't want to use separate rooms, I think there's that device that Mithra has.",
+   "lang": "en",
+   "tr": "각방을 쓰고 싶지 않다면, 미쓰라가 가지고 있는 그 기계가 있는 것 같아요.",
+   "notes": []
+  },
+  {
+   "sec": 2853,
+   "time": "47:33",
+   "speaker": "Tablo",
+   "text": "Mithra has a device, and apparently this device is so useful that we had to go to some office building in Washington D.C.",
+   "lang": "en",
+   "tr": "미쓰라에게 어떤 기계가 있는데, 이 기계가 너무 유용해서 워싱턴 D.C.의 어떤 사무실 건물까지 찾아가야 했다고 하더라고요.",
+   "notes": [
+    {
+     "phrase": "apparently",
+     "meaning": "듣자 하니, 겉보기에는 라는 뜻으로 남에게 들은 정보를 전달할 때 유용합니다."
+    }
+   ]
+  },
+  {
+   "sec": 2962,
+   "time": "49:22",
+   "speaker": "Tablo",
+   "text": "So we all snore. A lot of us snore. So it's not up to you to be dealing with how to put up with it.",
+   "lang": "en",
+   "tr": "그러니까 우리 모두 코를 골아요. 우리 중 많은 이들이 코를 골죠. 그러니 그걸 어떻게 참고 견뎌야 할지 고민하는 건 당신 몫이 아니에요.",
+   "notes": [
+    {
+     "phrase": "it's not up to you",
+     "meaning": "그건 네 책임이 아니다, 네가 결정할 일이 아니다라는 뜻의 표현입니다."
+    }
+   ]
+  },
+  {
+   "sec": 2976,
+   "time": "49:36",
+   "speaker": "Tablo",
+   "text": "Your husband also has to make an effort. So let him hear the snore, let him hear how loud it is, and then get the device.",
+   "lang": "en",
+   "tr": "남편분도 노력을 해야 해요. 그러니 코 고는 소리를 들려주고, 얼마나 시끄러운지 알게 한 다음에 그 기계를 구하세요.",
+   "notes": [
+    {
+     "phrase": "make an effort",
+     "meaning": "노력하다라는 뜻의 흔히 쓰이는 표현입니다."
+    }
+   ]
+  },
+  {
+   "sec": 3000,
+   "time": "50:00",
+   "speaker": "Tablo",
+   "text": "I was like, but isn't it annoying to like sleep with that thing on?",
+   "lang": "en",
+   "tr": "난 생각했지, '아니 근데 그거 끼고 자는 거 좀 짜증 나지 않나?' 하고요.",
+   "notes": [
+    {
+     "phrase": "isn't it annoying to",
+     "meaning": "~하는 거 짜증 나지 않니?, ~하는 게 성가시지 않니?"
+    }
+   ]
+  },
+  {
+   "sec": 3005,
+   "time": "50:05",
+   "speaker": "Tablo",
+   "text": "Right? And he's like, at first it's kind of weird, but it gets like you get used to it.",
+   "lang": "en",
+   "tr": "그렇지? 근데 그분이 그러더라고, 처음엔 좀 이상한데 점점 익숙해진다고.",
+   "notes": [
+    {
+     "phrase": "get used to it",
+     "meaning": "~에 익숙해지다"
+    }
+   ]
+  },
+  {
+   "sec": 3010,
+   "time": "50:10",
+   "speaker": "Tablo",
+   "text": "And he was he's apparently he's sleep he uses it even like at a hotel when he's just by himself.",
+   "lang": "en",
+   "tr": "그리고 그는, 쟤 말로는 혼자 호텔에 갈 때조차 그걸 쓴대요.",
+   "notes": [
+    {
+     "phrase": "apparently",
+     "meaning": "듣자 하니, 겉보기에는, 알고 보니"
+    }
+   ]
+  },
+  {
+   "sec": 3018,
+   "time": "50:18",
+   "speaker": "Tablo",
+   "text": "So it's not just for snoring, it like uh helps you sleep deeper too, like sleep well.",
+   "lang": "en",
+   "tr": "그러니까 이건 단순히 코골이용뿐만 아니라, 잠을 더 깊이 잘 잘 수 있도록 도와주기도 한다는 거죠.",
+   "notes": [
+    {
+     "phrase": "not just for",
+     "meaning": "~만을 위한 게 아닌"
+    }
+   ]
+  },
+  {
+   "sec": 3026,
+   "time": "50:26",
+   "speaker": "Tablo",
+   "text": "So anyways, uh talk to your husband or make him listen to this, uh clip this part and um play it for your husband.",
+   "lang": "en",
+   "tr": "아무튼, 남편분과 얘기해 보시거나 이걸 들려주세요. 이 부분을 잘라서 남편한테 들려줘요.",
+   "notes": [
+    {
+     "phrase": "clip this part",
+     "meaning": "이 부분을 잘라내다(캡처하다)"
+    }
+   ]
+  },
+  {
+   "sec": 3033,
+   "time": "50:33",
+   "speaker": "Tablo",
+   "text": "I mean I did it, I moved I got another room.",
+   "lang": "en",
+   "tr": "제 말은, 저도 그랬거든요. 방을 따로 하나 얻었어요.",
+   "notes": [
+    {
+     "phrase": "get another room",
+     "meaning": "다른 방을 구하다, 방을 따로 쓰다"
+    }
+   ]
+  },
+  {
+   "sec": 3041,
+   "time": "50:41",
+   "speaker": "Tablo",
+   "text": "I still snore, especially when I'm really tired.",
+   "lang": "en",
+   "tr": "난 여전히 코를 골아요, 특히 엄청 피곤할 때 말이죠.",
+   "notes": [
+    {
+     "phrase": "especially when",
+     "meaning": "특히 ~할 때"
+    }
+   ]
+  },
+  {
+   "sec": 3044,
+   "time": "50:44",
+   "speaker": "Tablo",
+   "text": "Uh anyways, Hwaiting! I'll see you next week on Hey Tablo.",
+   "lang": "en",
+   "tr": "어쨌든 화이팅! 다음 주에 '헤이 타블로'에서 만나요.",
+   "notes": [
+    {
+     "phrase": "Hwaiting",
+     "meaning": "힘내자, 화이팅 (한국식 표현을 영어 방송에서 사용)"
+    }
+   ]
   }
  ],
  "sections": [
@@ -3795,42 +4611,68 @@
    "end": 2400,
    "summary": "타블로는 인생이 나이가 들수록 쉬워질 것이라 기대했지만, 실제로는 그렇지 않으며 여전히 배움과 혼란 속에서 살아가고 있다고 유쾌하게 이야기합니다.",
    "model": "gemini-flash-lite-latest"
+  },
+  {
+   "start": 2400,
+   "end": 2700,
+   "summary": "타블로는 연애나 진로에 대해 계획 없이 부딪히는 사람을 칭찬하며, 인생의 가치관에 집착하기보다 현재에 최선을 다하라고 조언합니다.",
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "start": 2700,
+   "end": 3000,
+   "summary": "타블로가 남편의 심한 코골이 때문에 고민인 시청자의 사연에 공감하며, 자신의 코골이 경험과 코골이 방지 기기 관련 에피소드를 유쾌하게 공유합니다.",
+   "model": "gemini-3.5-flash-lite"
+  },
+  {
+   "start": 3000,
+   "end": 3300,
+   "summary": "타블로는 코골이 방지 장치에 적응하는 과정에 대해 이야기하며, 자신도 코골이가 심해 방을 따로 썼던 경험을 유쾌하게 공유합니다.",
+   "model": "gemini-3.5-flash-lite"
   }
  ],
- "done_sec": 2400,
- "duration": 0,
+ "done_sec": 3300,
+ "duration": 3300,
  "chapters": [],
  "title": "No job. No house. No money. Am I COOKED? | Hey Tablo Ep.52",
  "url": "https://www.youtube.com/watch?v=S04lHIJNatU",
  "ai_chapters": [
   {
    "sec": 0,
-   "title": "모든 게 엉망진창일 때 대처법"
+   "title": "내 삶이 마음대로 안 될 때"
   },
   {
    "sec": 352,
-   "title": "대학원 에세이와 자소서 쓰는 팁"
+   "title": "대학원 에세이 잘 쓰는 법"
   },
   {
    "sec": 883,
-   "title": "늦은 나이에 음악을 다시 시작하며"
+   "title": "늦은 나이에 음악을 시작하며"
   },
   {
    "sec": 1284,
-   "title": "배신당한 친구를 용서해야 할까"
+   "title": "배신당한 사람을 용서하는 법"
   },
   {
    "sec": 1574,
-   "title": "우리는 왜 일하고 돈을 벌까"
+   "title": "우리는 왜 일하는가"
   },
   {
    "sec": 1863,
-   "title": "취업이 안 될 때 스튜디오 차리기"
+   "title": "취업이 안 되고 막막할 때"
   },
   {
    "sec": 2195,
-   "title": "나이가 들면 삶이 편해질까"
+   "title": "나이가 들어도 삶이 힘든 이유"
+  },
+  {
+   "sec": 2570,
+   "title": "가치관이 없어도 괜찮을까"
+  },
+  {
+   "sec": 2683,
+   "title": "남편의 심한 코고는 버릇"
   }
  ],
- "ai_ch_upto": 2400
+ "ai_ch_upto": 3300
 }
