@@ -11,10 +11,10 @@
    "expressions": [],
    "detail": {
     "status": "running",
-    "done_sec": 1200,
+    "done_sec": 2400,
     "duration": 0,
-    "lines": 141,
-    "notes": 91
+    "lines": 326,
+    "notes": 167
    },
    "analyzed": "2026-12-22"
   },
