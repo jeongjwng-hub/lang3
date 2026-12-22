@@ -3,6 +3,22 @@
  "channel": "@heytablo",
  "videos": [
   {
+   "id": "S04lHIJNatU",
+   "title": "No job. No house. No money. Am I COOKED? | Hey Tablo Ep.52",
+   "date": "2026-12-22",
+   "url": "https://www.youtube.com/watch?v=S04lHIJNatU",
+   "summary": "타블로가 인생이 안 풀린다고 고민하는 팬의 사연에 공감하며, 삶이 힘들 때 작은 것들에 감사하고 관점을 바꾸는 법에 대해 이야기합니다.",
+   "expressions": [],
+   "detail": {
+    "status": "running",
+    "done_sec": 1200,
+    "duration": 0,
+    "lines": 141,
+    "notes": 91
+   },
+   "analyzed": "2026-12-22"
+  },
+  {
    "id": "kpN-seQyydU",
    "title": "I invited Min Jin Lee to my book club and she actually came | Hey Tablo Ep.51",
    "date": "2026-12-15",
@@ -727,5 +743,7 @@
    "analyzed": "2026-11-26"
   }
  ],
- "queue": []
+ "queue": [
+  "S04lHIJNatU"
+ ]
 }
