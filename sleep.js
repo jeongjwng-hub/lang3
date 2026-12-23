@@ -8,6 +8,8 @@
     { id: "paris-1976", v: 2, group: "와인", emoji: "🏆", title: "파리의 심판", min: 31, desc: "1976년, 캘리포니아 와인이 프랑스 와인을 이긴 날" },
     { id: "france-tour", v: 1, group: "와인", emoji: "🚆", title: "프랑스 와인 기차 여행", min: 27, desc: "보르도, 루아르, 샹파뉴, 알자스, 론, 프로방스를 지나는 여행" },
     { id: "old-world", v: 1, group: "와인", emoji: "🐓", title: "구대륙 와인 여행", min: 29, desc: "이탈리아, 스페인, 독일의 와인과 전해 오는 이야기" },
+    { id: "new-world", v: 1, group: "와인", emoji: "🌎", title: "신대륙 와인 여행", min: 25, desc: "미국, 남미, 호주, 뉴질랜드, 남아프리카의 와인 이야기" },
+    { id: "le-mans", v: 1, group: "모터스포츠", emoji: "🏁", title: "르망 24시", min: 25, desc: "하루를 꼬박 달리는 경주, 밤과 새벽의 풍경" },
     { id: "self-intro", v: 1, group: "내 이야기", emoji: "🙋", title: "자기소개", min: 9, desc: "사는 곳, 하는 일, 취미를 소개하는 연습용 문장" },
   ];
   STORIES.forEach(s => { s.file = `audio/sleep/${s.id}-v${s.v}.m4a`; });
