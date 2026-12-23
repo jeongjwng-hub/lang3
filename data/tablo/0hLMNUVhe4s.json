@@ -1,0 +1,117 @@
+{
+ "id": "0hLMNUVhe4s",
+ "lines": [
+  {
+   "sec": 0,
+   "time": "0:00",
+   "speaker": "Tablo",
+   "text": "See, I've had my own room for a while.",
+   "lang": "en",
+   "tr": "있잖아, 나 한동안 나만의 방을 따로 써 왔거든.",
+   "notes": [
+    {
+     "phrase": "have one's own room",
+     "meaning": "독방을 쓰다, 각방을 쓰다라는 의미입니다."
+    },
+    {
+     "phrase": "for a while",
+     "meaning": "한동안, 얼마 동안이라는 뜻의 부사구입니다."
+    }
+   ]
+  },
+  {
+   "sec": 4,
+   "time": "0:04",
+   "speaker": "Tablo",
+   "text": "The reason why is both Haru and Hyejung can't stand my snoring.",
+   "lang": "en",
+   "tr": "그 이유는 하루랑 혜정이 둘 다 내 코골이를 참지 못해서야.",
+   "notes": [
+    {
+     "phrase": "can't stand",
+     "meaning": "~을 참을 수 없다, 견디지 못하다라는 뜻의 자주 쓰는 구어체 표현입니다."
+    }
+   ]
+  },
+  {
+   "sec": 18,
+   "time": "0:18",
+   "speaker": "Tablo",
+   "text": "And I actually videoed myself because I didn't believe them.",
+   "lang": "en",
+   "tr": "사실 두 사람 말을 안 믿어서 내가 자는 모습을 직접 영상으로 찍어봤거든.",
+   "notes": [
+    {
+     "phrase": "videoed myself",
+     "meaning": "자기 자신을 영상으로 촬영했다는 뜻의 동사 표현입니다."
+    }
+   ]
+  },
+  {
+   "sec": 24,
+   "time": "0:24",
+   "speaker": "Tablo",
+   "text": "I was like, 'It can't be that bad.'",
+   "lang": "en",
+   "tr": "'그 정도로 심할 리가 있나' 싶었지.",
+   "notes": [
+    {
+     "phrase": "I was like",
+     "meaning": "구어체에서 '~라고 생각했다' 또는 '~라고 말했다'를 들려줄 때 쓰는 대표적인 표현입니다."
+    },
+    {
+     "phrase": "can't be that bad",
+     "meaning": "그렇게까지 심하거나 나쁠 리가 없다는 뜻입니다."
+    }
+   ]
+  },
+  {
+   "sec": 26,
+   "time": "0:26",
+   "speaker": "Tablo",
+   "text": "And I get it. I get it.",
+   "lang": "en",
+   "tr": "근데 영상 보고 완벽히 이해했잖아.",
+   "notes": [
+    {
+     "phrase": "I get it",
+     "meaning": "상황이나 이유를 납득하고 이해했다는 의미입니다."
+    }
+   ]
+  },
+  {
+   "sec": 29,
+   "time": "0:29",
+   "speaker": "Tablo",
+   "text": "So, so I'm totally fine. Like, I'll just go to my room and close the door and do it there, right?",
+   "lang": "en",
+   "tr": "그래서 난 전혀 상관없어. 그냥 내 방에 가서 문 닫고 거기서 코 골면 되잖아, 안 그래?",
+   "notes": [
+    {
+     "phrase": "totally fine",
+     "meaning": "전혀 개의치 않다, 완전히 괜찮다라는 뜻입니다."
+    }
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "start": 0,
+   "end": 300,
+   "summary": "타블로가 아내 혜정과 딸 하루가 자신의 코골이를 참지 못해 각방을 쓰게 된 진짜 이유를 재미있게 설명하는 내용입니다.",
+   "model": "gemini-3.5-flash"
+  }
+ ],
+ "done_sec": 300,
+ "duration": 300,
+ "chapters": [],
+ "title": "To all the snoring victims(?) out there #heytablo #podcast #헤이타블로",
+ "url": "https://www.youtube.com/watch?v=0hLMNUVhe4s",
+ "ai_chapters": [
+  {
+   "sec": 0,
+   "title": "방을 따로 쓰게 된 이유"
+  }
+ ],
+ "ai_ch_upto": 300
+}
