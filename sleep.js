@@ -3,7 +3,7 @@
   const L3 = window.L3, { view, esc } = L3, $ = s => document.querySelector(s);
   // 음성을 새로 만들면 파일 이름의 v 숫자를 올리기 (휴대폰에 저장된 옛 파일을 안 쓰게)
   const STORIES = [
-    { id: "night-train", file: "audio/sleep/night-train-v1.m4a", emoji: "🚂", title: "밤기차", min: 40,
+    { id: "night-train", file: "audio/sleep/night-train-v2.m4a", emoji: "🚂", title: "밤기차", min: 40,
       desc: "밤기차를 타고 바닷가 여관에 도착해 잠드는 이야기. 장면마다 영어 → 일본어 → 프랑스어로 들려줘요." },
   ];
   const TIMERS = [[0, "끝까지"], [15, "15분"], [30, "30분"]];
@@ -43,6 +43,9 @@
   async function getBlob(path, onProgress) {
     let c = null;
     try { c = await caches.open(L3.AUDIO_CACHE); const hit = await c.match(path); if (hit) return hit.blob(); } catch (e) {}
+    if (c) c.keys().then(ks => ks.forEach(k => { // 바뀐 옛 이야기 파일은 휴대폰에서 지우기
+      const p = new URL(k.url).pathname; if (p.includes("/audio/sleep/") && !STORIES.some(s => p.endsWith(s.file))) c.delete(k);
+    })).catch(() => {});
     const r = await fetch(path); if (!r.ok) throw new Error(r.status);
     const total = +r.headers.get("content-length") || 0, parts = []; let got = 0;
     const rd = r.body.getReader();
