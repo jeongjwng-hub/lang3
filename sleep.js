@@ -3,26 +3,30 @@
   const L3 = window.L3, { view, esc } = L3, $ = s => document.querySelector(s);
   // 음성을 새로 만들면 v 숫자를 올리고 파일 이름도 맞추기 (휴대폰에 저장된 옛 파일을 안 쓰게)
   const STORIES = [
-    { id: "night-train", v: 2, group: "잔잔한 이야기", emoji: "🚂", title: "밤기차", min: 40, desc: "밤기차를 타고 바닷가 여관에 도착해 잠드는 이야기" },
-    { id: "burgundy", v: 1, group: "와인", emoji: "🍷", title: "부르고뉴, 포도밭의 사계절", min: 44, desc: "와인 생산자 마리와 함께 보내는 부르고뉴의 한 해" },
-    { id: "paris-1976", v: 2, group: "와인", emoji: "🏆", title: "파리의 심판", min: 31, desc: "1976년, 캘리포니아 와인이 프랑스 와인을 이긴 날" },
-    { id: "france-tour", v: 1, group: "와인", emoji: "🚆", title: "프랑스 와인 기차 여행", min: 27, desc: "보르도, 루아르, 샹파뉴, 알자스, 론, 프로방스를 지나는 여행" },
-    { id: "old-world", v: 1, group: "와인", emoji: "🐓", title: "구대륙 와인 여행", min: 29, desc: "이탈리아, 스페인, 독일의 와인과 전해 오는 이야기" },
-    { id: "new-world", v: 1, group: "와인", emoji: "🌎", title: "신대륙 와인 여행", min: 25, desc: "미국, 남미, 호주, 뉴질랜드, 남아프리카의 와인 이야기" },
-    { id: "le-mans", v: 1, group: "모터스포츠", emoji: "🏁", title: "르망 24시", min: 25, desc: "하루를 꼬박 달리는 경주, 밤과 새벽의 풍경" },
-    { id: "nurburgring", v: 1, group: "모터스포츠", emoji: "🌲", title: "뉘르부르크링", min: 24, desc: "숲속의 긴 길, 초록 지옥이라 불리는 서킷 이야기" },
-    { id: "f1-2026", v: 1, group: "모터스포츠", emoji: "🏎️", title: "F1 2026 시즌", min: 24, desc: "새 규칙과 가장 젊은 챔피언, 한 해를 돌아보는 이야기" },
-    { id: "voyager", v: 1, group: "우주", emoji: "🛰️", title: "보이저호의 여행", min: 24, desc: "가장 먼 곳까지 간 작은 탐사선 이야기" },
-    { id: "solar-system", v: 1, group: "우주", emoji: "🪐", title: "태양계 산책", min: 25, desc: "태양에서 명왕성까지 걸어갔다 돌아오는 이야기" },
-    { id: "self-intro", v: 1, group: "내 이야기", emoji: "🙋", title: "자기소개", min: 9, desc: "사는 곳, 하는 일, 취미를 소개하는 연습용 문장" },
-    { id: "my-job", v: 1, group: "내 이야기", emoji: "🔬", title: "내가 하는 일", min: 24, desc: "반도체 설비 엔지니어의 일을 쉽게 풀어낸 이야기" },
+    { id: "night-train", v: 2, group: "잔잔한 이야기", emoji: "🚂", title: "밤기차", min: 40, t: [13.3, 14.1, 12.7], desc: "밤기차를 타고 바닷가 여관에 도착해 잠드는 이야기" },
+    { id: "burgundy", v: 1, group: "와인", emoji: "🍷", title: "부르고뉴, 포도밭의 사계절", min: 44, t: [15.6, 15.6, 12.3], desc: "와인 생산자 마리와 함께 보내는 부르고뉴의 한 해" },
+    { id: "paris-1976", v: 2, group: "와인", emoji: "🏆", title: "파리의 심판", min: 31, t: [11.1, 10.9, 8.5], desc: "1976년, 캘리포니아 와인이 프랑스 와인을 이긴 날" },
+    { id: "france-tour", v: 1, group: "와인", emoji: "🚆", title: "프랑스 와인 기차 여행", min: 27, t: [9.7, 10.1, 7.4], desc: "보르도, 루아르, 샹파뉴, 알자스, 론, 프로방스를 지나는 여행" },
+    { id: "old-world", v: 1, group: "와인", emoji: "🐓", title: "구대륙 와인 여행", min: 29, t: [10.6, 10.7, 7.7], desc: "이탈리아, 스페인, 독일의 와인과 전해 오는 이야기" },
+    { id: "new-world", v: 1, group: "와인", emoji: "🌎", title: "신대륙 와인 여행", min: 25, t: [9.2, 8.6, 6.7], desc: "미국, 남미, 호주, 뉴질랜드, 남아프리카의 와인 이야기" },
+    { id: "le-mans", v: 1, group: "모터스포츠", emoji: "🏁", title: "르망 24시", min: 25, t: [8.7, 9.0, 6.6], desc: "하루를 꼬박 달리는 경주, 밤과 새벽의 풍경" },
+    { id: "nurburgring", v: 1, group: "모터스포츠", emoji: "🌲", title: "뉘르부르크링", min: 24, t: [8.6, 8.8, 6.6], desc: "숲속의 긴 길, 초록 지옥이라 불리는 서킷 이야기" },
+    { id: "f1-2026", v: 1, group: "모터스포츠", emoji: "🏎️", title: "F1 2026 시즌", min: 24, t: [8.6, 8.0, 6.7], desc: "새 규칙과 가장 젊은 챔피언, 한 해를 돌아보는 이야기" },
+    { id: "voyager", v: 1, group: "우주", emoji: "🛰️", title: "보이저호의 여행", min: 24, t: [8.4, 8.4, 6.7], desc: "가장 먼 곳까지 간 작은 탐사선 이야기" },
+    { id: "solar-system", v: 1, group: "우주", emoji: "🪐", title: "태양계 산책", min: 25, t: [8.8, 8.9, 6.9], desc: "태양에서 명왕성까지 걸어갔다 돌아오는 이야기" },
+    { id: "self-intro", flat: true, v: 1, group: "내 이야기", emoji: "🙋", title: "자기소개", min: 9, t: [2.9, 3.2, 2.5], desc: "사는 곳, 하는 일, 취미를 소개하는 연습용 문장" },
+    { id: "my-job", v: 1, group: "내 이야기", emoji: "🔬", title: "내가 하는 일", min: 24, t: [8.5, 8.5, 6.5], desc: "반도체 설비 엔지니어의 일을 쉽게 풀어낸 이야기" },
   ];
   STORIES.forEach(s => { s.file = `audio/sleep/${s.id}-v${s.v}.m4a`; });
   const LN = { en: "영어", ja: "일본어", fr: "프랑스어" };
-  const opt = Object.assign({ ko: false, yomi: false }, L3.S.sleep); // 자막 설정 (기기에 저장)
+  const FLAG = { en: "🇺🇸", ja: "🇯🇵", fr: "🇫🇷" }, LK = ["en", "ja", "fr"], RATES = [0.9, 1, 1.1, 1.2];
+  // 자막·듣기 구성 (기기에 저장). q = 들을 언어와 순서, mode = mix(장면마다 번갈아) | one(한 언어씩 끝까지)
+  const opt = Object.assign({ ko: false, yomi: false, word: true, q: LK, mode: "mix", rate: 1, open: false }, L3.S.sleep);
+  opt.q = (Array.isArray(opt.q) ? opt.q : []).filter((l, i, a) => LK.includes(l) && a.indexOf(l) === i); if (!opt.q.length) opt.q = [...LK];
+  if (!RATES.includes(opt.rate)) opt.rate = 1;
   const TIMERS = [[0, "끝까지"], [15, "15분"], [30, "30분"]];
   const FADE = 20; // 타이머가 끝나기 전 소리가 서서히 줄어드는 시간(초)
-  const st = { cur: null, state: "idle", timer: 0, left: 0, deadline: 0, msg: "", job: 0, subs: null, line: -1 };
+  const st = { cur: null, state: "idle", timer: 0, left: 0, deadline: 0, msg: "", job: 0, subs: null, line: -1, pl: null, pi: 0, drag: false };
   let audio = null, url = null;
   const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
   const here = () => location.hash === "#sleep";
@@ -35,23 +39,75 @@
       if (st.state !== "on") return;
       st.state = "paused"; if (st.timer) st.left = Math.max(1, (st.deadline - Date.now()) / 1000); paint();
     });
-    audio.addEventListener("ended", () => stop("이야기가 끝났어요. 잘 자요 🌙"));
+    audio.addEventListener("ended", () => { if (st.pl && st.pi + 1 < st.pl.length) { hop(st.pi + 1); audio.play().catch(() => {}); } else finish(); });
     audio.addEventListener("error", () => { if (st.cur) stop("재생하지 못했어요. 다시 눌러 주세요."); });
     audio.addEventListener("timeupdate", tick);
   }
   // 화면이 꺼져 있어도 재생 중에는 timeupdate 가 계속 와서 타이머가 동작해요
   function tick() {
+    if (!st.cur || st.state === "loading") return;
+    let fade = 1;
     if (st.state === "on" && st.timer) {
       const left = (st.deadline - Date.now()) / 1000;
       if (left <= 0) return stop("타이머가 끝나서 멈췄어요. 잘 자요 🌙");
-      audio.volume = Math.min(1, left / FADE);
+      fade = Math.min(1, left / FADE);
     }
+    if (st.pl && st.state === "on" && audio.currentTime >= st.pl[st.pi].b - .15) { // 고른 언어의 다음 부분으로
+      if (st.pi + 1 >= st.pl.length) return finish();
+      hop(st.pi + 1);
+    }
+    audio.volume = fade * (st.pl ? st.pl[st.pi].vol : 1);
     paint();
+  }
+  const finish = () => stop("이야기가 끝났어요. 잘 자요 🌙");
+
+  /* 듣기 구성: 음성 파일 하나에서 고른 언어 부분만 순서대로 이어서 재생.
+     pl = [{a, b: 파일 안의 시작·끝(초), at: 이어 붙인 시간에서의 시작, lang, sc, vol}] */
+  function plan() {
+    if (!st.subs || !audio || !audio.duration) return null;
+    const L = st.subs.lines, bl = [];
+    L.forEach((l, i) => { if (!i || l[1] !== L[i - 1][1] || l[4] !== L[i - 1][4]) bl.push({ a: i ? l[0] - .1 : 0, lang: l[1], sc: l[4] }); });
+    bl.forEach((x, i) => { x.b = i + 1 < bl.length ? bl[i + 1].a : audio.duration - .6; });
+    const n = st.subs.scenes.length, pick = (l, sc) => bl.find(x => x.lang === l && x.sc === sc), out = [];
+    if (opt.mode === "mix") for (let k = 0; k < n; k++) opt.q.forEach(l => out.push([pick(l, k), 0]));
+    else opt.q.forEach((l, li) => { for (let k = 0; k < n; k++) out.push([pick(l, k), li]); });
+    let at = 0;
+    return out.filter(x => x[0]).map(([x, li]) => {
+      // 이야기 음성은 뒤로 갈수록 7dB 작아져요. 두 번째 언어가 처음부터 시작할 때 갑자기 커지지 않게 맞추기
+      const r = { ...x, at, vol: li && !st.cur.flat ? 10 ** (-7 * (1 - x.sc / Math.max(1, n - 1)) / 20) : 1 };
+      at += x.b - x.a; return r;
+    });
+  }
+  function hop(i, off = 0) {
+    const x = st.pl[i], t = x.a + off; st.pi = i;
+    if (Math.abs(audio.currentTime - t) > .6) audio.currentTime = t; // 바로 이어지는 부분이면 그대로 흐르게
+    position();
+  }
+  const total = () => st.pl ? st.pl[st.pl.length - 1].at + st.pl[st.pl.length - 1].b - st.pl[st.pl.length - 1].a : audio.duration || st.cur.min * 60;
+  const now = () => st.pl ? Math.max(0, st.pl[st.pi].at + audio.currentTime - st.pl[st.pi].a) : audio.currentTime || 0;
+  function goTo(v) { // 이어 붙인 시간 v초로 이동
+    if (!st.cur || st.state === "loading" || !audio.duration) return;
+    v = Math.min(total() - 1, Math.max(0, v));
+    if (st.pl) {
+      let i = 0; while (i + 1 < st.pl.length && st.pl[i + 1].at <= v) i++;
+      st.pi = i; audio.currentTime = st.pl[i].a + v - st.pl[i].at;
+    } else audio.currentTime = v;
+    st.line = -1; position(); tick();
+  }
+  function replan() { // 재생 중에 구성을 바꾸면 지금 장면에서 이어 가기
+    if (!st.cur || !audio || !audio.duration || st.state === "loading") return;
+    const old = st.pl && st.pl[st.pi], t = audio.currentTime; st.pl = plan(); if (!st.pl) return;
+    let i = old ? st.pl.findIndex(x => x.lang === old.lang && x.sc === old.sc) : 0;
+    if (i >= 0 && old) st.pi = i;
+    else { i = old ? st.pl.findIndex(x => x.sc === old.sc) : 0; st.pi = Math.max(0, i); audio.currentTime = st.pl[st.pi].a; st.line = -1; }
+    position(); tick();
+  }
+  function position() { // 잠금화면 진행 막대
+    try { navigator.mediaSession.setPositionState({ duration: total(), position: Math.min(total(), now()), playbackRate: opt.rate }); } catch (e) {}
   }
   function setTimer(min) {
     st.timer = min; st.left = min * 60; st.deadline = Date.now() + st.left * 1000;
-    if (audio) audio.volume = 1;
-    render();
+    view.querySelectorAll("[data-min]").forEach(b => b.setAttribute("aria-pressed", st.timer === +b.dataset.min)); tick();
   }
   // 처음 한 번은 파일을 통째로 저장 → 밤에 인터넷이 끊겨도 멈추지 않아요
   async function getBlob(path, onProgress) {
@@ -72,23 +128,29 @@
     ensure(); stop(""); L3.stopDrive();
     const s = STORIES.find(x => x.id === id), job = ++st.job;
     st.cur = s; st.state = "loading"; st.left = st.timer * 60; st.msg = ""; st.subs = null; st.line = -1; render();
-    fetch(`data/sleep/${s.id}.json`).then(r => r.ok ? r.json() : null).then(j => { if (job === st.job) { st.subs = j; st.line = -1; paint(); } }).catch(() => {});
+    st.pl = null; st.pi = 0;
+    const subs = fetch(`data/sleep/${s.id}.json`).then(r => r.ok ? r.json() : null).catch(() => null);
     let b;
     try { b = await getBlob(s.file, p => { if (job === st.job && here() && $("#sl-msg")) $("#sl-msg").textContent = `처음 한 번만 내려받는 중… ${p}%`; }); }
     catch (e) { if (job === st.job) stop("내려받지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요."); return; }
+    const j = await subs;
     if (job !== st.job) return; // 그 사이 정지했으면 무시
-    url = URL.createObjectURL(b); audio.src = url; audio.volume = 1; st.state = "paused"; media(s);
-    audio.play().catch(() => {}); render();
+    st.subs = j; url = URL.createObjectURL(b); audio.defaultPlaybackRate = opt.rate; audio.src = url; audio.playbackRate = opt.rate; media(s);
+    audio.addEventListener("loadedmetadata", () => {
+      if (job !== st.job) return;
+      st.state = "paused"; st.pl = plan(); if (st.pl) hop(0);
+      audio.volume = st.pl ? st.pl[0].vol : 1; audio.play().catch(() => {}); render();
+    }, { once: true });
   }
   function stop(msg) {
-    st.job++; st.cur = null; st.state = "idle"; st.msg = msg || "";
+    st.job++; st.cur = null; st.state = "idle"; st.msg = msg || ""; st.pl = null; st.pi = 0;
     if (audio) { audio.pause(); audio.removeAttribute("src"); audio.load(); audio.volume = 1; }
     if (url) { URL.revokeObjectURL(url); url = null; }
     if ("mediaSession" in navigator) navigator.mediaSession.metadata = null;
     L3.bindMedia();
     if (here()) render();
   }
-  const seek = d => { if (audio && st.cur && audio.duration) { audio.currentTime = Math.min(audio.duration - 1, Math.max(0, audio.currentTime + d)); paint(); } };
+  const seek = d => { if (audio && st.cur) goTo(now() + d); };
   const toggle = () => audio.paused ? audio.play().catch(() => {}) : audio.pause();
   function media(s) { // 잠금화면 조작
     if (!("mediaSession" in navigator)) return;
@@ -96,52 +158,97 @@
     ms.metadata = new MediaMetadata({ title: s.title, artist: "하루 세 언어 · 수면", artwork: [{ src: "icons/icon-512.png", sizes: "512x512", type: "image/png" }] });
     on("play", () => audio.play()); on("pause", () => audio.pause()); on("stop", () => stop(""));
     on("nexttrack", null); on("previoustrack", null);
-    on("seekbackward", () => seek(-10)); on("seekforward", () => seek(10));
+    on("seekbackward", () => seek(-10)); on("seekforward", () => seek(10)); on("seekto", e => goTo(e.seekTime));
   }
-  // 지금 읽는 문장을 화면에 보여주기. 한 줄 = [시작 초, 언어, 문장, 한국어, 장면 번호]
+  // 지금 읽는 문장을 화면에 보여주기. 한 줄 = [시작 초, 언어, 문장, 한국어, 장면 번호, [[단어, 뜻]…]]
   function caption(t) {
     const box = $("#sl-cap"); if (!box || !st.subs) return;
     const L = st.subs.lines; let i = st.line >= 0 && L[st.line][0] <= t + .05 ? st.line : 0;
     while (i + 1 < L.length && L[i + 1][0] <= t + .05) i++;
     if (i === st.line && box.dataset.i === String(i)) return;
     st.line = i; box.dataset.i = i;
-    const [, lang, tx, ko, sc] = L[i];
-    box.innerHTML = `<div class="sl-sc">${sc + 1}. ${esc(st.subs.scenes[sc])} · ${LN[lang]}</div><p class="sl-tx" lang="${lang}">${lang === "ja" ? L3.ruby(tx) : esc(tx)}</p><p class="sl-ko">${esc(ko)}</p>`;
+    const [, lang, tx, ko, sc, ws] = L[i];
+    box.innerHTML = `<div class="sl-sc">${sc + 1}. ${esc(st.subs.scenes[sc])} · ${LN[lang]}</div><p class="sl-tx" lang="${lang}">${lang === "ja" ? L3.ruby(tx) : esc(tx)}</p><p class="sl-ko">${esc(ko)}</p><ul class="sl-wd">${(ws || []).map(w => `<li><b lang="${lang}">${esc(w[0])}</b> ${esc(w[1])}</li>`).join("")}</ul>`;
+    fitCap();
   }
-  function setOpt(k) { opt[k] = !opt[k]; L3.S.sleep = { ...opt }; L3.save(); applyOpt(); }
+  // 박스 크기는 고정. 넘칠 때만 글자를 조금씩 줄이기
+  function fitCap() {
+    [[".sl-tx", 22, 16], [".sl-ko", 17, 13]].forEach(([q, max, min]) => {
+      const e = $("#sl-cap " + q); if (!e) return;
+      let f = max; e.style.fontSize = f + "px";
+      while (e.scrollHeight > e.clientHeight + 1 && f > min) e.style.fontSize = (f -= .5) + "px";
+    });
+  }
+  addEventListener("resize", () => { if (here() && st.cur) fitCap(); });
+  const keep = () => { L3.S.sleep = { ...opt }; L3.save(); };
+  function setOpt(k) { opt[k] = !opt[k]; keep(); applyOpt(); }
   function applyOpt() {
-    const box = $("#sl-cap"); if (box) { box.classList.toggle("ko", opt.ko); box.classList.toggle("yomi", opt.yomi); }
+    const box = $("#sl-cap"); if (box) { box.classList.toggle("ko", opt.ko); box.classList.toggle("yomi", opt.yomi); box.classList.toggle("word", opt.word); }
     view.querySelectorAll("[data-opt]").forEach(b => b.setAttribute("aria-pressed", opt[b.dataset.opt]));
   }
+  // 듣기 구성 상자
+  const names = () => opt.q.map(l => `${FLAG[l]} ${LN[l]}`).join(" → ") + (opt.q.length === 1 ? "만" : "");
+  const est = s => Math.max(1, Math.round(s.min * opt.q.reduce((x, l) => x + s.t[LK.indexOf(l)], 0) / (s.t[0] + s.t[1] + s.t[2]) / opt.rate));
+  const cfgBody = () => `
+      <div class="sl-label">누른 순서대로 재생돼요</div>
+      <div class="sl-row">${LK.map(l => { const i = opt.q.indexOf(l); return `<button data-lang="${l}" aria-pressed="${i >= 0}" aria-label="${LN[l]}${i >= 0 ? `, ${i + 1}번째` : ", 꺼짐"}">${i >= 0 ? `<i class="sl-n">${i + 1}</i>` : ""}${FLAG[l]} ${LN[l]}</button>`; }).join("")}</div>
+      <div class="sl-label">듣는 방식</div>
+      ${opt.q.length === 1 ? `<p class="sl-one">${LN[opt.q[0]]}만 처음부터 끝까지 들어요</p>` : `<div class="sl-row">${[["mix", "장면마다 번갈아"], ["one", "한 언어씩 끝까지"]].map(([k, l]) => `<button data-mode="${k}" aria-pressed="${opt.mode === k}">${l}</button>`).join("")}</div>`}
+      <div class="sl-label">배속</div>
+      <div class="sl-row">${RATES.map(r => `<button data-rate="${r}" aria-pressed="${opt.rate === r}">${r}배</button>`).join("")}</div>`;
+  function cfg(focus) {
+    const box = $("#sl-cfg"); if (!box) return;
+    const show = !st.cur || opt.open;
+    box.innerHTML = (st.cur ? `<button class="sl-fold" id="sl-fold" aria-expanded="${show}"><span>${names()} · ${opt.rate}배</span><span aria-hidden="true">${show ? "▴" : "▾"}</span></button>` : "") + (show ? `<div class="sl-cfgb">${cfgBody()}</div>` : "");
+    const on = (q, f) => box.querySelectorAll(q).forEach(b => b.onclick = () => f(b.dataset));
+    if (st.cur) $("#sl-fold").onclick = () => { opt.open = !opt.open; keep(); cfg("#sl-fold"); };
+    on("[data-lang]", d => {
+      const i = opt.q.indexOf(d.lang); if (i < 0) opt.q = [...opt.q, d.lang]; else if (opt.q.length > 1) opt.q = opt.q.filter(l => l !== d.lang); else return;
+      change(`[data-lang="${d.lang}"]`);
+    });
+    on("[data-mode]", d => { opt.mode = d.mode; change(`[data-mode="${d.mode}"]`); });
+    on("[data-rate]", d => { opt.rate = +d.rate; if (audio) audio.defaultPlaybackRate = audio.playbackRate = opt.rate; change(`[data-rate="${d.rate}"]`, true); });
+    if (focus && $(focus)) $(focus).focus({ preventScroll: true });
+  }
+  function change(focus, same) {
+    keep(); cfg(focus); if (same) { position(); paint(); } else replan();
+    view.querySelectorAll("[data-est]").forEach(e => { e.textContent = est(STORIES.find(s => s.id === e.dataset.est)) + "분"; });
+  }
   function paint() {
-    if (!here() || !st.cur || !$("#sl-pp")) return;
-    const d = audio.duration || st.cur.min * 60, t = audio.currentTime || 0, on = !audio.paused;
+    if (!here() || !st.cur || !$("#sl-pp") || st.state === "loading") return;
+    const d = total(), on = !audio.paused, bar = $("#sl-seek"), t = st.drag ? +bar.value : now();
     $("#sl-pp").textContent = on ? "⏸" : "▶"; $("#sl-pp").setAttribute("aria-label", on ? "일시정지" : "재생");
-    $("#sl-prog").style.width = `${t / d * 100}%`;
-    if (st.state === "loading") return;
-    caption(t);
+    bar.max = Math.floor(d); if (!st.drag) bar.value = t;
+    bar.style.setProperty("--p", `${Math.min(100, t / d * 100)}%`);
+    const r = opt.rate, clock = `${fmt(t / r)} / ${fmt(d / r)}`; bar.setAttribute("aria-valuetext", clock);
+    caption(audio.currentTime || 0);
     const left = st.timer ? (on ? (st.deadline - Date.now()) / 1000 : st.left) : 0;
-    $("#sl-msg").textContent = `${fmt(t)} / ${fmt(d)}` + (st.timer ? ` · ${Math.max(1, Math.ceil(left / 60))}분 뒤 꺼짐` : " · 끝나면 꺼짐");
+    $("#sl-msg").textContent = clock + (st.timer ? ` · ${Math.max(1, Math.ceil(left / 60))}분 뒤 꺼짐` : " · 끝나면 꺼짐");
   }
   function render() {
     const c = st.cur, busy = st.state === "loading";
+    const dis = busy ? "disabled" : ""; st.drag = false; document.body.classList.toggle("sl-on", !!c); // 재생 중엔 자막 자리를 넓게
     view.innerHTML = `
-      ${c ? "" : `<div class="card"><h3>🌙 수면</h3><p class="muted">한 번만 재생하고 스스로 꺼져요. 재생한 뒤 화면을 꺼도 계속 들려요.</p></div>`}
-      ${c ? `<div class="card player"><div class="now">${c.emoji} ${esc(c.title)}</div>
-          <div class="bar"><i id="sl-prog"></i></div>
-          <div class="ctrl"><button id="sl-b" class="sk" aria-label="10초 뒤로" ${busy ? "disabled" : ""}>−10<small>초</small></button><button id="sl-pp" class="main" aria-label="재생" ${busy ? "disabled" : ""}>▶</button><button id="sl-f" class="sk" aria-label="10초 앞으로" ${busy ? "disabled" : ""}>+10<small>초</small></button></div>
-          <p class="muted" id="sl-msg" style="text-align:center;margin:0">${busy ? "준비하는 중…" : ""}</p>
-          <div class="sl-timer sl-opt" role="group" aria-label="자막 설정"><button data-opt="ko">한국어 해설</button><button data-opt="yomi">요미가나</button></div>
+      ${c ? "" : `<div class="card"><h3>🌙 수면</h3><p class="muted">한 번만 재생하고 스스로 꺼져요. 재생한 뒤 화면을 꺼도 계속 들려요.</p><div id="sl-cfg"></div></div>`}
+      ${c ? `<div class="card player sl-player"><div id="sl-cfg"></div>
+          <div class="now">${c.emoji} ${esc(c.title)}</div>
+          <input type="range" class="sl-seek" id="sl-seek" min="0" max="100" value="0" step="1" aria-label="재생 위치" ${dis}>
+          <div class="ctrl"><button id="sl-b" class="sk" aria-label="10초 뒤로" ${dis}>−10<small>초</small></button><button id="sl-pp" class="main" aria-label="재생" ${dis}>▶</button><button id="sl-f" class="sk" aria-label="10초 앞으로" ${dis}>+10<small>초</small></button></div>
+          <p class="muted" id="sl-msg">${busy ? "준비하는 중…" : ""}</p>
+          <div class="sl-row" role="group" aria-label="자막 설정"><button data-opt="ko">한국어 해설</button><button data-opt="yomi">요미가나</button><button data-opt="word">단어</button></div>
           <div class="sl-cap" id="sl-cap"></div>
-          <button class="btn ghost" id="sl-stop" style="margin:0">⏹ 정지</button></div>`
+          <button class="btn ghost" id="sl-stop" style="margin:0">⏹ 정지하고 목록으로</button></div>`
         : (st.msg ? `<p class="muted" role="status">${esc(st.msg)}</p>` : "")}
       <div class="sl-label" id="sl-tl">꺼짐 타이머</div>
       <div class="sl-timer" role="group" aria-labelledby="sl-tl">${TIMERS.map(([m, l]) => `<button data-min="${m}" aria-pressed="${st.timer === m}">${l}</button>`).join("")}</div>
-      ${c ? "" : STORIES.map((s, i) => `${i && STORIES[i - 1].group === s.group ? "" : `<div class="sl-label">${esc(s.group)}</div>`}<button class="sl-story" data-story="${s.id}"><b>${s.emoji} ${esc(s.title)} <small>${s.min}분</small></b><span>${esc(s.desc)}</span></button>`).join("")}`;
+      ${c ? "" : STORIES.map((s, i) => `${i && STORIES[i - 1].group === s.group ? "" : `<div class="sl-label">${esc(s.group)}</div>`}<button class="sl-story" data-story="${s.id}"><b>${s.emoji} ${esc(s.title)} <small data-est="${s.id}">${est(s)}분</small></b><span>${esc(s.desc)}</span></button>`).join("")}`;
+    cfg();
     view.querySelectorAll("[data-min]").forEach(b => b.onclick = () => setTimer(+b.dataset.min));
     view.querySelectorAll("[data-opt]").forEach(b => b.onclick = () => setOpt(b.dataset.opt)); applyOpt();
     view.querySelectorAll("[data-story]").forEach(b => b.onclick = () => start(b.dataset.story));
-    if (c) { $("#sl-pp").onclick = toggle; $("#sl-stop").onclick = () => stop(""); $("#sl-b").onclick = () => seek(-10); $("#sl-f").onclick = () => seek(10); paint(); }
+    if (c) { $("#sl-pp").onclick = toggle; $("#sl-stop").onclick = () => stop(""); $("#sl-b").onclick = () => seek(-10); $("#sl-f").onclick = () => seek(10);
+      const bar = $("#sl-seek"); // 끄는 동안은 시간만 보여주고, 손을 떼면 이동
+      bar.oninput = () => { st.drag = true; paint(); }; bar.onchange = () => { st.drag = false; goTo(+bar.value); }; paint(); }
   }
   window.L3sleep = { render, stop: () => { if (st.cur) stop(""); }, pause: () => { if (audio && !audio.paused) audio.pause(); } };
 })();

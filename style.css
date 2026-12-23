@@ -292,12 +292,33 @@ body.night { --bg: #0e0f13; --card: #17181e; --ink: #c9c5bb; --sub: #918e87; --l
 .sl-story b { display: block; font-size: 17px; } .sl-story b small { font-size: 14px; font-weight: 400; color: var(--sub); }
 .sl-story span { display: block; color: var(--sub); font-size: 14px; margin-top: 2px; word-break: keep-all; }
 .sl-story + .sl-label { margin-top: 18px; }
-/* 자막: 문장 길이가 달라도 아래 버튼이 움직이지 않게 높이를 잡아 둠 */
-.sl-opt { margin: 14px 0 0; }
-.sl-cap { min-height: 172px; margin: 14px 0; }
-.sl-cap.ko { min-height: 236px; }
-.sl-sc { font-size: 13px; color: var(--sub); }
-.sl-tx { font-size: 19px; line-height: 1.55; margin: 6px 0 0; } .sl-tx[lang="ja"] { line-height: 2; line-break: strict; }
-.sl-ko { display: none; font-size: 15px; color: var(--sub); margin: 8px 0 0; word-break: keep-all; } .sl-cap.ko .sl-ko { display: block; }
+/* 듣기 구성 */
+.sl-row { display: flex; gap: 8px; }
+.sl-row button { flex: 1 1 0; min-width: 0; min-height: 46px; padding: 2px; font-size: 14px; position: relative; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+.sl-row button[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; font-weight: 700; }
+.sl-n { position: absolute; top: -7px; left: -3px; min-width: 20px; height: 20px; line-height: 20px; border-radius: 10px; background: var(--accent); color: var(--bg); font-size: 12px; font-style: normal; font-weight: 700; }
+.sl-cfgb .sl-label { margin: 12px 2px 8px; }
+.sl-one { min-height: 46px; margin: 0; display: flex; align-items: center; font-size: 15px; }
+.sl-fold { width: 100%; min-height: 44px; padding: 4px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; text-align: left; font-size: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+/* 재생 화면 */
+body.night.sl-on header { display: none; } body.night.sl-on main { padding-top: 10px; }
+.card.sl-player { padding: 12px 14px; }
+.sl-player .now { margin: 10px 0 0; }
+.sl-seek { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 32px; margin: 0; background: transparent; cursor: pointer; touch-action: none; }
+.sl-seek::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--accent) var(--p, 0%), #3a3c45 var(--p, 0%)); }
+.sl-seek::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -7px; border-radius: 50%; background: var(--accent); border: 0; }
+.sl-seek::-moz-range-track { height: 6px; border-radius: 3px; background: #3a3c45; } .sl-seek::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--accent); }
+.sl-seek::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: var(--accent); border: 0; }
+.sl-seek:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+.sl-player .ctrl { margin: 2px 0 4px; gap: 14px; }
+.sl-player .ctrl button.main { width: 56px; height: 56px; font-size: 22px; }
+#sl-msg { text-align: center; margin: 0 0 8px; font-size: 14px; }
+/* 자막: 가장 긴 문장에 맞춘 고정 크기. 넘치면 sleep.js 의 fitCap 이 글자를 줄임 */
+.sl-cap { height: 366px; margin: 10px 0; overflow: hidden; }
+.sl-sc { font-size: 13px; line-height: 20px; height: 20px; overflow: hidden; color: var(--sub); }
+.sl-tx { height: 166px; overflow: hidden; margin: 0; font-size: 22px; line-height: 1.45; } .sl-tx[lang="ja"] { line-height: 1.9; line-break: strict; }
+.sl-ko { visibility: hidden; height: 80px; overflow: hidden; margin: 4px 0 0; font-size: 17px; line-height: 1.5; color: var(--sub); word-break: keep-all; } .sl-cap.ko .sl-ko { visibility: visible; }
+.sl-wd { visibility: hidden; list-style: none; height: 90px; overflow: hidden; margin: 6px 0 0; padding: 6px 0 0; border-top: 1px solid var(--line); font-size: 16px; line-height: 27px; } .sl-cap.word .sl-wd { visibility: visible; }
+.sl-wd li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .sl-wd b { color: var(--accent); margin-right: 8px; }
 .sl-cap.yomi rt { visibility: visible; } .sl-cap.yomi ruby { text-decoration: none; }
 body.night button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
