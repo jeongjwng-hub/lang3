@@ -10,7 +10,12 @@
     { id: "old-world", v: 1, group: "와인", emoji: "🐓", title: "구대륙 와인 여행", min: 29, desc: "이탈리아, 스페인, 독일의 와인과 전해 오는 이야기" },
     { id: "new-world", v: 1, group: "와인", emoji: "🌎", title: "신대륙 와인 여행", min: 25, desc: "미국, 남미, 호주, 뉴질랜드, 남아프리카의 와인 이야기" },
     { id: "le-mans", v: 1, group: "모터스포츠", emoji: "🏁", title: "르망 24시", min: 25, desc: "하루를 꼬박 달리는 경주, 밤과 새벽의 풍경" },
+    { id: "nurburgring", v: 1, group: "모터스포츠", emoji: "🌲", title: "뉘르부르크링", min: 24, desc: "숲속의 긴 길, 초록 지옥이라 불리는 서킷 이야기" },
+    { id: "f1-2026", v: 1, group: "모터스포츠", emoji: "🏎️", title: "F1 2026 시즌", min: 24, desc: "새 규칙과 가장 젊은 챔피언, 한 해를 돌아보는 이야기" },
+    { id: "voyager", v: 1, group: "우주", emoji: "🛰️", title: "보이저호의 여행", min: 24, desc: "가장 먼 곳까지 간 작은 탐사선 이야기" },
+    { id: "solar-system", v: 1, group: "우주", emoji: "🪐", title: "태양계 산책", min: 25, desc: "태양에서 명왕성까지 걸어갔다 돌아오는 이야기" },
     { id: "self-intro", v: 1, group: "내 이야기", emoji: "🙋", title: "자기소개", min: 9, desc: "사는 곳, 하는 일, 취미를 소개하는 연습용 문장" },
+    { id: "my-job", v: 1, group: "내 이야기", emoji: "🔬", title: "내가 하는 일", min: 24, desc: "반도체 설비 엔지니어의 일을 쉽게 풀어낸 이야기" },
   ];
   STORIES.forEach(s => { s.file = `audio/sleep/${s.id}-v${s.v}.m4a`; });
   const LN = { en: "영어", ja: "일본어", fr: "프랑스어" };
