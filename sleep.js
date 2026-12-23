@@ -5,6 +5,7 @@
   const STORIES = [
     { id: "night-train", v: 2, group: "잔잔한 이야기", emoji: "🚂", title: "밤기차", min: 40, desc: "밤기차를 타고 바닷가 여관에 도착해 잠드는 이야기" },
     { id: "burgundy", v: 1, group: "와인", emoji: "🍷", title: "부르고뉴, 포도밭의 사계절", min: 44, desc: "와인 생산자 마리와 함께 보내는 부르고뉴의 한 해" },
+    { id: "paris-1976", v: 2, group: "와인", emoji: "🏆", title: "파리의 심판", min: 31, desc: "1976년, 캘리포니아 와인이 프랑스 와인을 이긴 날" },
     { id: "self-intro", v: 1, group: "내 이야기", emoji: "🙋", title: "자기소개", min: 9, desc: "사는 곳, 하는 일, 취미를 소개하는 연습용 문장" },
   ];
   STORIES.forEach(s => { s.file = `audio/sleep/${s.id}-v${s.v}.m4a`; });
