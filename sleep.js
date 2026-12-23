@@ -1,16 +1,18 @@
 /* 수면 탭 — 잔잔한 이야기를 딱 한 번만 재생 (반복 없음, 꺼짐 타이머) */
 (() => {
   const L3 = window.L3, { view, esc } = L3, $ = s => document.querySelector(s);
-  // 음성을 새로 만들면 파일 이름의 v 숫자를 올리기 (휴대폰에 저장된 옛 파일을 안 쓰게)
+  // 음성을 새로 만들면 v 숫자를 올리고 파일 이름도 맞추기 (휴대폰에 저장된 옛 파일을 안 쓰게)
   const STORIES = [
-    { id: "night-train", file: "audio/sleep/night-train-v2.m4a", emoji: "🚂", title: "밤기차", min: 40,
-      desc: "밤기차를 타고 바닷가 여관에 도착해 잠드는 이야기. 장면마다 영어 → 일본어 → 프랑스어로 들려줘요." },
-    { id: "burgundy", file: "audio/sleep/burgundy-v1.m4a", emoji: "🍷", title: "부르고뉴, 포도밭의 사계절", min: 44,
-      desc: "와인 생산자 마리의 한 해를 따라가는 부르고뉴 이야기. 일본어는 SJPT에 쓰는 연결 표현과 묘사로 들려줘요." },
+    { id: "night-train", v: 2, group: "잔잔한 이야기", emoji: "🚂", title: "밤기차", min: 40, desc: "밤기차를 타고 바닷가 여관에 도착해 잠드는 이야기" },
+    { id: "burgundy", v: 1, group: "와인", emoji: "🍷", title: "부르고뉴, 포도밭의 사계절", min: 44, desc: "와인 생산자 마리와 함께 보내는 부르고뉴의 한 해" },
+    { id: "self-intro", v: 1, group: "내 이야기", emoji: "🙋", title: "자기소개", min: 9, desc: "사는 곳, 하는 일, 취미를 소개하는 연습용 문장" },
   ];
+  STORIES.forEach(s => { s.file = `audio/sleep/${s.id}-v${s.v}.m4a`; });
+  const LN = { en: "영어", ja: "일본어", fr: "프랑스어" };
+  const opt = Object.assign({ ko: false, yomi: false }, L3.S.sleep); // 자막 설정 (기기에 저장)
   const TIMERS = [[0, "끝까지"], [15, "15분"], [30, "30분"]];
   const FADE = 20; // 타이머가 끝나기 전 소리가 서서히 줄어드는 시간(초)
-  const st = { cur: null, state: "idle", timer: 0, left: 0, deadline: 0, msg: "", job: 0 };
+  const st = { cur: null, state: "idle", timer: 0, left: 0, deadline: 0, msg: "", job: 0, subs: null, line: -1 };
   let audio = null, url = null;
   const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
   const here = () => location.hash === "#sleep";
@@ -59,7 +61,8 @@
   async function start(id) {
     ensure(); stop(""); L3.stopDrive();
     const s = STORIES.find(x => x.id === id), job = ++st.job;
-    st.cur = s; st.state = "loading"; st.left = st.timer * 60; st.msg = ""; render();
+    st.cur = s; st.state = "loading"; st.left = st.timer * 60; st.msg = ""; st.subs = null; st.line = -1; render();
+    fetch(`data/sleep/${s.id}.json`).then(r => r.ok ? r.json() : null).then(j => { if (job === st.job) { st.subs = j; st.line = -1; paint(); } }).catch(() => {});
     let b;
     try { b = await getBlob(s.file, p => { if (job === st.job && here() && $("#sl-msg")) $("#sl-msg").textContent = `처음 한 번만 내려받는 중… ${p}%`; }); }
     catch (e) { if (job === st.job) stop("내려받지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요."); return; }
@@ -85,29 +88,48 @@
     on("nexttrack", null); on("previoustrack", null);
     on("seekbackward", () => seek(-10)); on("seekforward", () => seek(10));
   }
+  // 지금 읽는 문장을 화면에 보여주기. 한 줄 = [시작 초, 언어, 문장, 한국어, 장면 번호]
+  function caption(t) {
+    const box = $("#sl-cap"); if (!box || !st.subs) return;
+    const L = st.subs.lines; let i = st.line >= 0 && L[st.line][0] <= t + .05 ? st.line : 0;
+    while (i + 1 < L.length && L[i + 1][0] <= t + .05) i++;
+    if (i === st.line && box.dataset.i === String(i)) return;
+    st.line = i; box.dataset.i = i;
+    const [, lang, tx, ko, sc] = L[i];
+    box.innerHTML = `<div class="sl-sc">${sc + 1}. ${esc(st.subs.scenes[sc])} · ${LN[lang]}</div><p class="sl-tx" lang="${lang}">${lang === "ja" ? L3.ruby(tx) : esc(tx)}</p><p class="sl-ko">${esc(ko)}</p>`;
+  }
+  function setOpt(k) { opt[k] = !opt[k]; L3.S.sleep = { ...opt }; L3.save(); applyOpt(); }
+  function applyOpt() {
+    const box = $("#sl-cap"); if (box) { box.classList.toggle("ko", opt.ko); box.classList.toggle("yomi", opt.yomi); }
+    view.querySelectorAll("[data-opt]").forEach(b => b.setAttribute("aria-pressed", opt[b.dataset.opt]));
+  }
   function paint() {
     if (!here() || !st.cur || !$("#sl-pp")) return;
     const d = audio.duration || st.cur.min * 60, t = audio.currentTime || 0, on = !audio.paused;
     $("#sl-pp").textContent = on ? "⏸" : "▶"; $("#sl-pp").setAttribute("aria-label", on ? "일시정지" : "재생");
     $("#sl-prog").style.width = `${t / d * 100}%`;
     if (st.state === "loading") return;
+    caption(t);
     const left = st.timer ? (on ? (st.deadline - Date.now()) / 1000 : st.left) : 0;
     $("#sl-msg").textContent = `${fmt(t)} / ${fmt(d)}` + (st.timer ? ` · ${Math.max(1, Math.ceil(left / 60))}분 뒤 꺼짐` : " · 끝나면 꺼짐");
   }
   function render() {
     const c = st.cur, busy = st.state === "loading";
     view.innerHTML = `
-      <div class="card"><h3>🌙 수면</h3><p class="muted">한 번만 재생하고 스스로 꺼져요. 재생한 뒤 화면을 꺼도 계속 들려요.</p></div>
+      ${c ? "" : `<div class="card"><h3>🌙 수면</h3><p class="muted">한 번만 재생하고 스스로 꺼져요. 재생한 뒤 화면을 꺼도 계속 들려요.</p></div>`}
       ${c ? `<div class="card player"><div class="now">${c.emoji} ${esc(c.title)}</div>
           <div class="bar"><i id="sl-prog"></i></div>
           <div class="ctrl"><button id="sl-b" class="sk" aria-label="10초 뒤로" ${busy ? "disabled" : ""}>−10<small>초</small></button><button id="sl-pp" class="main" aria-label="재생" ${busy ? "disabled" : ""}>▶</button><button id="sl-f" class="sk" aria-label="10초 앞으로" ${busy ? "disabled" : ""}>+10<small>초</small></button></div>
           <p class="muted" id="sl-msg" style="text-align:center;margin:0">${busy ? "준비하는 중…" : ""}</p>
-          <button class="btn ghost" id="sl-stop" style="margin-top:12px">⏹ 정지</button></div>`
+          <div class="sl-timer sl-opt" role="group" aria-label="자막 설정"><button data-opt="ko">한국어 해설</button><button data-opt="yomi">요미가나</button></div>
+          <div class="sl-cap" id="sl-cap"></div>
+          <button class="btn ghost" id="sl-stop" style="margin:0">⏹ 정지</button></div>`
         : (st.msg ? `<p class="muted" role="status">${esc(st.msg)}</p>` : "")}
       <div class="sl-label" id="sl-tl">꺼짐 타이머</div>
       <div class="sl-timer" role="group" aria-labelledby="sl-tl">${TIMERS.map(([m, l]) => `<button data-min="${m}" aria-pressed="${st.timer === m}">${l}</button>`).join("")}</div>
-      ${c ? "" : STORIES.map(s => `<button class="sl-story" data-story="${s.id}"><b>${s.emoji} ${esc(s.title)} <small>${s.min}분</small></b><span>${esc(s.desc)}</span><em>▶ 재생</em></button>`).join("")}`;
+      ${c ? "" : STORIES.map((s, i) => `${i && STORIES[i - 1].group === s.group ? "" : `<div class="sl-label">${esc(s.group)}</div>`}<button class="sl-story" data-story="${s.id}"><b>${s.emoji} ${esc(s.title)} <small>${s.min}분</small></b><span>${esc(s.desc)}</span></button>`).join("")}`;
     view.querySelectorAll("[data-min]").forEach(b => b.onclick = () => setTimer(+b.dataset.min));
+    view.querySelectorAll("[data-opt]").forEach(b => b.onclick = () => setOpt(b.dataset.opt)); applyOpt();
     view.querySelectorAll("[data-story]").forEach(b => b.onclick = () => start(b.dataset.story));
     if (c) { $("#sl-pp").onclick = toggle; $("#sl-stop").onclick = () => stop(""); $("#sl-b").onclick = () => seek(-10); $("#sl-f").onclick = () => seek(10); paint(); }
   }
