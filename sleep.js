@@ -5,6 +5,8 @@
   const STORIES = [
     { id: "night-train", file: "audio/sleep/night-train-v2.m4a", emoji: "🚂", title: "밤기차", min: 40,
       desc: "밤기차를 타고 바닷가 여관에 도착해 잠드는 이야기. 장면마다 영어 → 일본어 → 프랑스어로 들려줘요." },
+    { id: "burgundy", file: "audio/sleep/burgundy-v1.m4a", emoji: "🍷", title: "부르고뉴, 포도밭의 사계절", min: 44,
+      desc: "와인 생산자 마리의 한 해를 따라가는 부르고뉴 이야기. 일본어는 SJPT에 쓰는 연결 표현과 묘사로 들려줘요." },
   ];
   const TIMERS = [[0, "끝까지"], [15, "15분"], [30, "30분"]];
   const FADE = 20; // 타이머가 끝나기 전 소리가 서서히 줄어드는 시간(초)
