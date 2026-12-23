@@ -70,6 +70,7 @@
   const playClip = (id, slow, btn) => playPath(`audio/items/${id}.m4a`, slow, btn);
   async function playPath(path, slow, btn) {
     if (player.audio && !player.audio.paused) player.audio.pause();
+    if (window.L3sleep) window.L3sleep.pause();
     clipBtn && clipBtn.classList.remove("busy");
     clipBtn = btn; btn && btn.classList.add("busy");
     clip.src = await audioURL(path);
@@ -306,7 +307,8 @@
     if ("mediaSession" in navigator) navigator.mediaSession.metadata = null;
     if (location.hash === "#drive") renderDrive();
   }
-  if ("mediaSession" in navigator) {
+  function bindMedia() { // 잠금화면 버튼을 듣기 탭에 연결 (수면 탭이 끝나면 다시 불러요)
+    if (!("mediaSession" in navigator)) return;
     const ms = navigator.mediaSession;
     ms.setActionHandler("play", () => player.audio && player.audio.play());
     ms.setActionHandler("pause", () => player.audio && player.audio.pause());
@@ -318,6 +320,7 @@
       ms.setActionHandler("seekforward", d => seek((d && d.seekOffset) || 10));
     } catch (e) {}
   }
+  bindMedia();
   function updatePlayerUI() {
     if (location.hash !== "#drive" || !player.mode) return;
     const a = player.audio, tr = player.list[player.i];
@@ -346,6 +349,7 @@
         : `<p class="muted">지금 기준 주제: ${cur.emoji} ${cur.day}일차 ${esc(cur.topic)}. 배운 주제가 늘어날수록 플레이리스트에 복습이 더 많이 섞여요.</p>`}
       <button class="btn ghost" id="offline">📥 오디오 전부 미리 저장 (터널·지하 대비)</button>`;
     view.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => {
+      if (window.L3sleep) window.L3sleep.stop(); // 수면 이야기와 겹치지 않게
       player.mode = b.dataset.mode; player.list = buildPlaylist(player.mode); player.round = 1; player.fails = 0;
       renderDrive(); loadTrack(0, true);
     });
@@ -604,6 +608,7 @@
   // ---------- 라우팅 ----------
   function render() {
     const h = location.hash || "#today";
+    document.body.classList.toggle("night", h === "#sleep"); // 수면 화면은 항상 어둡게
     const tab = h.startsWith("#lesson") ? "more" : h.startsWith("#tablo") ? "tablo" : h.startsWith("#vocab") ? "vocab" : h.slice(1);
     document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab || (h === "#today" && b.dataset.tab === "today")));
     if (h.startsWith("#lesson/")) {
@@ -614,6 +619,7 @@
     if (h.startsWith("#vocab")) return window.L3vocab ? window.L3vocab.render(h) : (view.innerHTML = `<p class="muted">불러오는 중…</p>`);
     if (h === "#review") return renderReview();
     if (h === "#drive") return renderDrive();
+    if (h === "#sleep" && window.L3sleep) return window.L3sleep.render();
     if (h === "#more") return renderMore();
     return renderToday();
   }
@@ -670,7 +676,7 @@
     S.notes[t.dataset.note] = t.value; save();
   });
   // 어휘 화면(vocab.js)이 가져다 쓰는 도구들
-  window.L3 = { S, save, view, esc, ruby, shuffle, today, daysBetween, INTERVALS, playPath, audioURL, AUDIO_CACHE, render: () => render() };
+  window.L3 = { S, save, view, esc, ruby, shuffle, today, daysBetween, INTERVALS, playPath, audioURL, AUDIO_CACHE, stopDrive, bindMedia, render: () => render() };
 
   Promise.all([
     fetch("data/lessons.json", { cache: "no-cache" }).then(r => r.json()),
