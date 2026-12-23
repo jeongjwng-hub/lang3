@@ -58,10 +58,12 @@
 
   /* 듣기 구성: 음성 파일 하나에서 고른 언어 부분만 순서대로 이어서 재생.
      pl = [{a, b: 파일 안의 시작·끝(초), at: 이어 붙인 시간에서의 시작, lang, sc, vol}] */
+  // 언어 사이에는 4초쯤 조용해요. 그 가운데서 넘어가야 위치 알림이 늦게 와도 다음 언어가 새어 나오지 않아요
+  const QUIET = 2;
   function plan() {
     if (!st.subs || !audio || !audio.duration) return null;
     const L = st.subs.lines, bl = [];
-    L.forEach((l, i) => { if (!i || l[1] !== L[i - 1][1] || l[4] !== L[i - 1][4]) bl.push({ a: i ? l[0] - .1 : 0, lang: l[1], sc: l[4] }); });
+    L.forEach((l, i) => { if (!i || l[1] !== L[i - 1][1] || l[4] !== L[i - 1][4]) bl.push({ a: i ? l[0] - QUIET : 0, s: l[0], lang: l[1], sc: l[4] }); });
     bl.forEach((x, i) => { x.b = i + 1 < bl.length ? bl[i + 1].a : audio.duration - .6; });
     const n = st.subs.scenes.length, pick = (l, sc) => bl.find(x => x.lang === l && x.sc === sc), out = [];
     if (opt.mode === "mix") for (let k = 0; k < n; k++) opt.q.forEach(l => out.push([pick(l, k), 0]));
@@ -75,7 +77,7 @@
   }
   function hop(i, off = 0) {
     const x = st.pl[i], t = x.a + off; st.pi = i;
-    if (Math.abs(audio.currentTime - t) > .6) audio.currentTime = t; // 바로 이어지는 부분이면 그대로 흐르게
+    const d = audio.currentTime - t; if (d < -.6 || d > 1.5) audio.currentTime = t; // 바로 이어지는 부분이면 그대로 흐르게
     position();
   }
   const total = () => st.pl ? st.pl[st.pl.length - 1].at + st.pl[st.pl.length - 1].b - st.pl[st.pl.length - 1].a : audio.duration || st.cur.min * 60;
@@ -236,7 +238,7 @@
     bar.max = Math.floor(d); if (!st.drag) bar.value = t;
     bar.style.setProperty("--p", `${Math.min(100, t / d * 100)}%`);
     const r = opt.rate, clock = `${fmt(t / r)} / ${fmt(d / r)}`; bar.setAttribute("aria-valuetext", clock);
-    $("#sl-msg").textContent = clock; caption(audio.currentTime || 0);
+    $("#sl-msg").textContent = clock; caption(Math.max(audio.currentTime || 0, st.pl ? st.pl[st.pi].s : 0));
   }
   function render() {
     const c = st.cur, busy = st.state === "loading";
