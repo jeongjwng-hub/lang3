@@ -1,4 +1,4 @@
-/* 수면 탭 — 잔잔한 이야기를 딱 한 번만 재생 (반복 없음, 꺼짐 타이머) */
+/* 수면 탭 — 잔잔한 이야기를 딱 한 번만 재생 (반복 없음) */
 (() => {
   const L3 = window.L3, { view, esc } = L3, $ = s => document.querySelector(s);
   // 음성을 새로 만들면 v 숫자를 올리고 파일 이름도 맞추기 (휴대폰에 저장된 옛 파일을 안 쓰게)
@@ -24,9 +24,10 @@
   const opt = Object.assign({ ko: false, yomi: false, word: true, q: LK, mode: "mix", rate: 1, open: false }, L3.S.sleep);
   opt.q = (Array.isArray(opt.q) ? opt.q : []).filter((l, i, a) => LK.includes(l) && a.indexOf(l) === i); if (!opt.q.length) opt.q = [...LK];
   if (!RATES.includes(opt.rate)) opt.rate = 1;
-  const TIMERS = [[0, "끝까지"], [15, "15분"], [30, "30분"]];
-  const FADE = 20; // 타이머가 끝나기 전 소리가 서서히 줄어드는 시간(초)
-  const st = { cur: null, state: "idle", timer: 0, left: 0, deadline: 0, msg: "", job: 0, subs: null, line: -1, pl: null, pi: 0, drag: false };
+  if (!opt.wv) { opt.wv = 1; opt.word = true; } // 단어 칸을 새로 만들면서 한 번만 켜 두기
+  // 외운 단어: {"ja:眺める(ながめる)": 뜻}. 체크한 단어는 다음 문장부터 안 나와요
+  const known = () => L3.S.slKnown || (L3.S.slKnown = {});
+  const st = { cur: null, state: "idle", msg: "", job: 0, subs: null, line: -1, pl: null, pi: 0, drag: false };
   let audio = null, url = null;
   const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
   const here = () => location.hash === "#sleep";
@@ -34,29 +35,23 @@
   function ensure() {
     if (audio) return;
     audio = new Audio(); audio.loop = false;
-    audio.addEventListener("play", () => { st.state = "on"; if (st.timer) st.deadline = Date.now() + st.left * 1000; paint(); });
+    audio.addEventListener("play", () => { st.state = "on"; paint(); });
     audio.addEventListener("pause", () => {
       if (st.state !== "on") return;
-      st.state = "paused"; if (st.timer) st.left = Math.max(1, (st.deadline - Date.now()) / 1000); paint();
+      st.state = "paused"; paint();
     });
     audio.addEventListener("ended", () => { if (st.pl && st.pi + 1 < st.pl.length) { hop(st.pi + 1); audio.play().catch(() => {}); } else finish(); });
     audio.addEventListener("error", () => { if (st.cur) stop("재생하지 못했어요. 다시 눌러 주세요."); });
     audio.addEventListener("timeupdate", tick);
   }
-  // 화면이 꺼져 있어도 재생 중에는 timeupdate 가 계속 와서 타이머가 동작해요
+  // 화면이 꺼져 있어도 재생 중에는 timeupdate 가 계속 와서 다음 부분으로 넘어가요
   function tick() {
     if (!st.cur || st.state === "loading") return;
-    let fade = 1;
-    if (st.state === "on" && st.timer) {
-      const left = (st.deadline - Date.now()) / 1000;
-      if (left <= 0) return stop("타이머가 끝나서 멈췄어요. 잘 자요 🌙");
-      fade = Math.min(1, left / FADE);
-    }
     if (st.pl && st.state === "on" && audio.currentTime >= st.pl[st.pi].b - .15) { // 고른 언어의 다음 부분으로
       if (st.pi + 1 >= st.pl.length) return finish();
       hop(st.pi + 1);
     }
-    audio.volume = fade * (st.pl ? st.pl[st.pi].vol : 1);
+    audio.volume = st.pl ? st.pl[st.pi].vol : 1;
     paint();
   }
   const finish = () => stop("이야기가 끝났어요. 잘 자요 🌙");
@@ -105,10 +100,6 @@
   function position() { // 잠금화면 진행 막대
     try { navigator.mediaSession.setPositionState({ duration: total(), position: Math.min(total(), now()), playbackRate: opt.rate }); } catch (e) {}
   }
-  function setTimer(min) {
-    st.timer = min; st.left = min * 60; st.deadline = Date.now() + st.left * 1000;
-    view.querySelectorAll("[data-min]").forEach(b => b.setAttribute("aria-pressed", st.timer === +b.dataset.min)); tick();
-  }
   // 처음 한 번은 파일을 통째로 저장 → 밤에 인터넷이 끊겨도 멈추지 않아요
   async function getBlob(path, onProgress) {
     let c = null;
@@ -127,7 +118,7 @@
   async function start(id) {
     ensure(); stop(""); L3.stopDrive();
     const s = STORIES.find(x => x.id === id), job = ++st.job;
-    st.cur = s; st.state = "loading"; st.left = st.timer * 60; st.msg = ""; st.subs = null; st.line = -1; render();
+    st.cur = s; st.state = "loading"; st.msg = ""; st.subs = null; st.line = -1; render();
     st.pl = null; st.pi = 0;
     const subs = fetch(`data/sleep/${s.id}.json`).then(r => r.ok ? r.json() : null).catch(() => null);
     let b;
@@ -160,7 +151,7 @@
     on("nexttrack", null); on("previoustrack", null);
     on("seekbackward", () => seek(-10)); on("seekforward", () => seek(10)); on("seekto", e => goTo(e.seekTime));
   }
-  // 지금 읽는 문장을 화면에 보여주기. 한 줄 = [시작 초, 언어, 문장, 한국어, 장면 번호, [[단어, 뜻]…]]
+  // 지금 읽는 문장을 화면에 보여주기. 한 줄 = [시작 초, 언어, 문장, 한국어, 장면 번호, [[단어, 뜻, 꼬리표]…]] (단어는 후보 최대 6개, 외운 것을 뺀 앞의 3개만 보여주기)
   function caption(t) {
     const box = $("#sl-cap"); if (!box || !st.subs) return;
     const L = st.subs.lines; let i = st.line >= 0 && L[st.line][0] <= t + .05 ? st.line : 0;
@@ -168,23 +159,47 @@
     if (i === st.line && box.dataset.i === String(i)) return;
     st.line = i; box.dataset.i = i;
     const [, lang, tx, ko, sc, ws] = L[i];
-    box.innerHTML = `<div class="sl-sc">${sc + 1}. ${esc(st.subs.scenes[sc])} · ${LN[lang]}</div><p class="sl-tx" lang="${lang}">${lang === "ja" ? L3.ruby(tx) : esc(tx)}</p><p class="sl-ko">${esc(ko)}</p><ul class="sl-wd">${(ws || []).map(w => `<li><b lang="${lang}">${esc(w[0])}</b> ${esc(w[1])}</li>`).join("")}</ul>`;
-    fitCap();
+    box.innerHTML = `<div class="sl-sc">${sc + 1}. ${esc(st.subs.scenes[sc])} · ${LN[lang]}</div><p class="sl-tx" lang="${lang}">${lang === "ja" ? L3.ruby(tx) : esc(tx)}</p><p class="sl-ko">${esc(ko)}</p><ul class="sl-wd">${wordRows(lang, ws || [])}</ul>`;
+    box.querySelectorAll("[data-w]").forEach(b => b.onclick = () => { const k = b.dataset.w, on = !(k in known()); if (on) known()[k] = b.dataset.m; else delete known()[k]; L3.save(); b.setAttribute("aria-pressed", on); });
+    if (box.dataset.fit) fitCap(); else { box.dataset.fit = 1; fitBox(); }
+  }
+  function wordRows(lang, ws) {
+    const left = ws.filter(w => !(`${lang}:${w[0]}` in known())).slice(0, 3);
+    if (!left.length) return ws.length ? `<li class="none">이 문장의 단어는 모두 외웠어요 👏</li>` : "";
+    return left.map(w => `<li><div><p><b lang="${lang}">${esc(w[0])}</b> ${esc(w[1])}</p>${w[2] ? `<small>${esc(w[2])}</small>` : ""}</div><button data-w="${esc(`${lang}:${w[0]}`)}" data-m="${esc(w[1])}" aria-pressed="false" aria-label="${esc(w[0])} 외웠어요"></button></li>`).join("");
+  }
+  function knownBox(open) { // 목록 화면: 외운 단어 보기·되돌리기
+    const box = $("#sl-known"); if (!box) return;
+    const ks = Object.keys(known()).reverse();
+    box.innerHTML = `<details${open ? " open" : ""}><summary>☑ 외운 단어 ${ks.length}개</summary>${ks.length ? `<p class="muted">체크를 풀면 다시 나와요.</p><ul class="sl-wd list">${ks.map(k => `<li><div><p>${FLAG[k.slice(0, 2)]} <b lang="${k.slice(0, 2)}">${esc(k.slice(3))}</b> ${esc(known()[k])}</p></div><button data-k="${esc(k)}" aria-pressed="true" aria-label="${esc(k.slice(3))} 다시 보기"></button></li>`).join("")}</ul>` : `<p class="muted">재생 중에 단어 옆 네모를 누르면 그 단어는 다음부터 안 나와요.</p>`}</details>`;
+    box.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { delete known()[b.dataset.k]; L3.save(); knownBox(true); });
   }
   // 박스 크기는 고정. 넘칠 때만 글자를 조금씩 줄이기
   function fitCap() {
-    [[".sl-tx", 22, 16], [".sl-ko", 17, 13]].forEach(([q, max, min]) => {
+    [[".sl-tx", 25, 17], [".sl-ko", 17, 13]].forEach(([q, max, min]) => {
       const e = $("#sl-cap " + q); if (!e) return;
       let f = max; e.style.fontSize = f + "px";
       while (e.scrollHeight > e.clientHeight + 1 && f > min) e.style.fontSize = (f -= .5) + "px";
     });
+    fitWords();
   }
-  addEventListener("resize", () => { if (here() && st.cur) fitCap(); });
+  const fitWords = () => document.querySelectorAll(".sl-wd p").forEach(p => { let f = 16; p.style.fontSize = f + "px"; while (p.scrollWidth > p.clientWidth && f > 12) p.style.fontSize = (f -= .5) + "px"; });
+  // 단어 칸이 아래 메뉴에 가리지 않도록 본문 높이를 휴대폰 화면에 맞추기 (문장마다 바뀌지는 않아요)
+  function fitBox() {
+    const box = $("#sl-cap"), nav = document.querySelector("nav"); if (!box) return;
+    document.body.classList.toggle("sl-short", innerHeight < 780);
+    box.style.setProperty("--tx", "190px");
+    const over = box.getBoundingClientRect().bottom + scrollY - (innerHeight - nav.offsetHeight) + 4;
+    if (over > 0) box.style.setProperty("--tx", Math.max(110, 190 - over) + "px");
+    fitCap();
+  }
+  addEventListener("resize", () => { if (here() && st.cur) fitBox(); });
   const keep = () => { L3.S.sleep = { ...opt }; L3.save(); };
   function setOpt(k) { opt[k] = !opt[k]; keep(); applyOpt(); }
   function applyOpt() {
     const box = $("#sl-cap"); if (box) { box.classList.toggle("ko", opt.ko); box.classList.toggle("yomi", opt.yomi); box.classList.toggle("word", opt.word); }
     view.querySelectorAll("[data-opt]").forEach(b => b.setAttribute("aria-pressed", opt[b.dataset.opt]));
+    fitBox();
   }
   // 듣기 구성 상자
   const names = () => opt.q.map(l => `${FLAG[l]} ${LN[l]}`).join(" → ") + (opt.q.length === 1 ? "만" : "");
@@ -221,29 +236,24 @@
     bar.max = Math.floor(d); if (!st.drag) bar.value = t;
     bar.style.setProperty("--p", `${Math.min(100, t / d * 100)}%`);
     const r = opt.rate, clock = `${fmt(t / r)} / ${fmt(d / r)}`; bar.setAttribute("aria-valuetext", clock);
-    caption(audio.currentTime || 0);
-    const left = st.timer ? (on ? (st.deadline - Date.now()) / 1000 : st.left) : 0;
-    $("#sl-msg").textContent = clock + (st.timer ? ` · ${Math.max(1, Math.ceil(left / 60))}분 뒤 꺼짐` : " · 끝나면 꺼짐");
+    $("#sl-msg").textContent = clock; caption(audio.currentTime || 0);
   }
   function render() {
     const c = st.cur, busy = st.state === "loading";
+    if (!c && L3.stale) return location.reload(); // 새 버전이 와 있으면 쉬는 동안 바꾸기
     const dis = busy ? "disabled" : ""; st.drag = false; document.body.classList.toggle("sl-on", !!c); // 재생 중엔 자막 자리를 넓게
     view.innerHTML = `
       ${c ? "" : `<div class="card"><h3>🌙 수면</h3><p class="muted">한 번만 재생하고 스스로 꺼져요. 재생한 뒤 화면을 꺼도 계속 들려요.</p><div id="sl-cfg"></div></div>`}
       ${c ? `<div class="card player sl-player"><div id="sl-cfg"></div>
-          <div class="now">${c.emoji} ${esc(c.title)}</div>
+          <div class="now sl-top"><button id="sl-stop" aria-label="정지하고 목록으로"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span>${c.emoji} ${esc(c.title)}</span></div>
           <input type="range" class="sl-seek" id="sl-seek" min="0" max="100" value="0" step="1" aria-label="재생 위치" ${dis}>
           <div class="ctrl"><button id="sl-b" class="sk" aria-label="10초 뒤로" ${dis}>−10<small>초</small></button><button id="sl-pp" class="main" aria-label="재생" ${dis}>▶</button><button id="sl-f" class="sk" aria-label="10초 앞으로" ${dis}>+10<small>초</small></button></div>
           <p class="muted" id="sl-msg">${busy ? "준비하는 중…" : ""}</p>
           <div class="sl-row" role="group" aria-label="자막 설정"><button data-opt="ko">한국어 해설</button><button data-opt="yomi">요미가나</button><button data-opt="word">단어</button></div>
-          <div class="sl-cap" id="sl-cap"></div>
-          <button class="btn ghost" id="sl-stop" style="margin:0">⏹ 정지하고 목록으로</button></div>`
+          <div class="sl-cap" id="sl-cap"></div></div>`
         : (st.msg ? `<p class="muted" role="status">${esc(st.msg)}</p>` : "")}
-      <div class="sl-label" id="sl-tl">꺼짐 타이머</div>
-      <div class="sl-timer" role="group" aria-labelledby="sl-tl">${TIMERS.map(([m, l]) => `<button data-min="${m}" aria-pressed="${st.timer === m}">${l}</button>`).join("")}</div>
-      ${c ? "" : STORIES.map((s, i) => `${i && STORIES[i - 1].group === s.group ? "" : `<div class="sl-label">${esc(s.group)}</div>`}<button class="sl-story" data-story="${s.id}"><b>${s.emoji} ${esc(s.title)} <small data-est="${s.id}">${est(s)}분</small></b><span>${esc(s.desc)}</span></button>`).join("")}`;
-    cfg();
-    view.querySelectorAll("[data-min]").forEach(b => b.onclick = () => setTimer(+b.dataset.min));
+      ${c ? "" : `<div class="card" id="sl-known"></div>` + STORIES.map((s, i) => `${i && STORIES[i - 1].group === s.group ? "" : `<div class="sl-label">${esc(s.group)}</div>`}<button class="sl-story" data-story="${s.id}"><b>${s.emoji} ${esc(s.title)} <small data-est="${s.id}">${est(s)}분</small></b><span>${esc(s.desc)}</span></button>`).join("")}`;
+    cfg(); knownBox();
     view.querySelectorAll("[data-opt]").forEach(b => b.onclick = () => setOpt(b.dataset.opt)); applyOpt();
     view.querySelectorAll("[data-story]").forEach(b => b.onclick = () => start(b.dataset.story));
     if (c) { $("#sl-pp").onclick = toggle; $("#sl-stop").onclick = () => stop(""); $("#sl-b").onclick = () => seek(-10); $("#sl-f").onclick = () => seek(10);

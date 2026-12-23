@@ -285,9 +285,6 @@ mark.tg { background: color-mix(in srgb, var(--ja) 18%, transparent); color: inh
 /* 수면 탭: 밤에 눈부시지 않게 항상 어두운 화면 */
 body.night { --bg: #0e0f13; --card: #17181e; --ink: #c9c5bb; --sub: #918e87; --line: #282a32; --accent: #b9a77f; color-scheme: dark; }
 .sl-label { font-size: 14px; color: var(--sub); margin: 4px 2px 8px; }
-.sl-timer { display: flex; gap: 8px; margin-bottom: 16px; }
-.sl-timer button { flex: 1; min-height: 48px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
-.sl-timer button[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; font-weight: 700; }
 .sl-story { display: block; width: 100%; text-align: left; border: 1px solid var(--line); border-radius: 16px; background: var(--card); padding: 14px 16px; margin-bottom: 10px; }
 .sl-story b { display: block; font-size: 17px; } .sl-story b small { font-size: 14px; font-weight: 400; color: var(--sub); }
 .sl-story span { display: block; color: var(--sub); font-size: 14px; margin-top: 2px; word-break: keep-all; }
@@ -303,7 +300,9 @@ body.night { --bg: #0e0f13; --card: #17181e; --ink: #c9c5bb; --sub: #918e87; --l
 /* 재생 화면 */
 body.night.sl-on header { display: none; } body.night.sl-on main { padding-top: 10px; }
 .card.sl-player { padding: 12px 14px; }
-.sl-player .now { margin: 10px 0 0; }
+.sl-player .now { margin: 6px 0 0; }
+.sl-top { display: flex; align-items: center; } .sl-top span { flex: 1; min-width: 0; margin-right: 34px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sl-top button { flex: 0 0 44px; height: 44px; margin-left: -10px; padding: 0; border: 0; background: none; color: inherit; display: grid; place-items: center; }
 .sl-seek { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 32px; margin: 0; background: transparent; cursor: pointer; touch-action: none; }
 .sl-seek::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--accent) var(--p, 0%), #3a3c45 var(--p, 0%)); }
 .sl-seek::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -7px; border-radius: 50%; background: var(--accent); border: 0; }
@@ -314,11 +313,21 @@ body.night.sl-on header { display: none; } body.night.sl-on main { padding-top: 
 .sl-player .ctrl button.main { width: 56px; height: 56px; font-size: 22px; }
 #sl-msg { text-align: center; margin: 0 0 8px; font-size: 14px; }
 /* 자막: 가장 긴 문장에 맞춘 고정 크기. 넘치면 sleep.js 의 fitCap 이 글자를 줄임 */
-.sl-cap { height: 366px; margin: 10px 0; overflow: hidden; }
+.sl-cap { margin: 10px 0; overflow: hidden; }
 .sl-sc { font-size: 13px; line-height: 20px; height: 20px; overflow: hidden; color: var(--sub); }
-.sl-tx { height: 166px; overflow: hidden; margin: 0; font-size: 22px; line-height: 1.45; } .sl-tx[lang="ja"] { line-height: 1.9; line-break: strict; }
-.sl-ko { visibility: hidden; height: 80px; overflow: hidden; margin: 4px 0 0; font-size: 17px; line-height: 1.5; color: var(--sub); word-break: keep-all; } .sl-cap.ko .sl-ko { visibility: visible; }
-.sl-wd { visibility: hidden; list-style: none; height: 90px; overflow: hidden; margin: 6px 0 0; padding: 6px 0 0; border-top: 1px solid var(--line); font-size: 16px; line-height: 27px; } .sl-cap.word .sl-wd { visibility: visible; }
-.sl-wd li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .sl-wd b { color: var(--accent); margin-right: 8px; }
+.sl-tx { height: var(--tx, 190px); overflow: hidden; margin: 0; font-size: 25px; line-height: 1.4; } .sl-tx[lang="ja"] { line-height: 1.8; line-break: strict; }
+.sl-ko { display: none; height: 80px; overflow: hidden; margin: 4px 0 0; font-size: 17px; line-height: 1.5; color: var(--sub); word-break: keep-all; } .sl-cap.ko .sl-ko { display: block; }
+/* 단어 3줄. 오른쪽 네모 = 외웠어요 */
+.sl-wd { display: none; list-style: none; height: 137px; overflow: hidden; margin: 6px 0 0; padding: 4px 0 0; border-top: 1px solid var(--line); font-size: 16px; } .sl-cap.word .sl-wd, .sl-wd.list { display: block; } .sl-wd.list { height: auto; }
+.sl-wd li { display: flex; align-items: center; height: 44px; } .sl-wd li div { flex: 1; min-width: 0; } .sl-wd li.none { color: var(--sub); }
+.sl-wd p { margin: 0; line-height: 23px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .sl-wd b { color: var(--accent); margin-right: 6px; }
+.sl-wd small { display: block; font-size: 12px; line-height: 16px; color: var(--sub); }
+.sl-wd button { flex: 0 0 44px; height: 44px; padding: 0; border: 0; background: none; display: grid; place-items: center; }
+.sl-wd button::before { content: ""; width: 22px; height: 22px; line-height: 21px; text-align: center; font-size: 16px; font-weight: 700; border: 2px solid var(--sub); border-radius: 6px; }
+.sl-wd button[aria-pressed="true"]::before { content: "✓"; background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.sl-wd li:has(button[aria-pressed="true"]) div { opacity: .5; } .sl-wd.list li div { opacity: 1 !important; }
+#sl-known summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; } #sl-known { padding-top: 4px; padding-bottom: 4px; }
+body.sl-short .sl-seek { height: 26px; } body.sl-short #sl-msg { margin-bottom: 4px; } body.sl-short .sl-wd:not(.list) { height: 125px; } body.sl-short .sl-wd:not(.list) li, body.sl-short .sl-wd:not(.list) button { height: 40px; }
+body.sl-on.sl-short nav { display: none; } /* 짧은 화면: 재생 중에는 아래 메뉴를 숨겨 단어 자리 확보 */
 .sl-cap.yomi rt { visibility: visible; } .sl-cap.yomi ruby { text-decoration: none; }
 body.night button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

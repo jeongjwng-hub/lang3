@@ -685,5 +685,9 @@
   ]).then(([d, m, t]) => { LESSONS = d.lessons; MAN = m; TABLO = t; render(); })
     .catch(() => { view.innerHTML = `<p class="muted">학습 데이터를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.</p>`; });
 
-  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+  if ("serviceWorker" in navigator) {
+    const had = !!navigator.serviceWorker.controller; // 처음 설치할 때는 새로고침할 필요가 없어요
+    navigator.serviceWorker.addEventListener("controllerchange", () => { if (had) window.L3.stale = true; });
+    navigator.serviceWorker.register("sw.js").then(reg => document.addEventListener("visibilitychange", () => { if (!document.hidden) reg.update().catch(() => {}); })).catch(() => {});
+  }
 })();
