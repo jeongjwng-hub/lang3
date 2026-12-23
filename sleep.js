@@ -19,7 +19,7 @@
   ];
   STORIES.forEach(s => { s.file = `audio/sleep/${s.id}-v${s.v}.m4a`; });
   const LN = { en: "영어", ja: "일본어", fr: "프랑스어" };
-  const FLAG = { en: "🇺🇸", ja: "🇯🇵", fr: "🇫🇷" }, LK = ["en", "ja", "fr"], RATES = [0.9, 1, 1.1, 1.2];
+  const FLAG = { en: "🇺🇸", ja: "🇯🇵", fr: "🇫🇷" }, LK = ["en", "ja", "fr"], RATES = [0.9, 1, 1.1];
   // 자막·듣기 구성 (기기에 저장). q = 들을 언어와 순서, mode = mix(장면마다 번갈아) | one(한 언어씩 끝까지)
   const opt = Object.assign({ ko: false, yomi: false, word: true, q: LK, mode: "mix", rate: 1, open: false }, L3.S.sleep);
   opt.q = (Array.isArray(opt.q) ? opt.q : []).filter((l, i, a) => LK.includes(l) && a.indexOf(l) === i); if (!opt.q.length) opt.q = [...LK];
