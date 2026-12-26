@@ -1,4 +1,4 @@
-/* 수면 탭 — 잔잔한 이야기를 딱 한 번만 재생 (반복 없음) */
+/* 수면 탭 — 잔잔한 이야기를 고른 횟수(1~3회)만 재생 */
 (() => {
   const L3 = window.L3, { view, esc } = L3, $ = s => document.querySelector(s);
   // 음성을 새로 만들면 v 숫자를 올리고 파일 이름도 맞추기 (휴대폰에 저장된 옛 파일을 안 쓰게)
@@ -19,11 +19,12 @@
   ];
   STORIES.forEach(s => { s.file = `audio/sleep/${s.id}-v${s.v}.m4a`; });
   const LN = { en: "영어", ja: "일본어", fr: "프랑스어" };
-  const FLAG = { en: "🇺🇸", ja: "🇯🇵", fr: "🇫🇷" }, LK = ["en", "ja", "fr"], RATES = [0.9, 1, 1.1];
+  const FLAG = { en: "🇺🇸", ja: "🇯🇵", fr: "🇫🇷" }, LK = ["en", "ja", "fr"], RATES = [0.9, 1, 1.1], REPS = [1, 2, 3];
   // 자막·듣기 구성 (기기에 저장). q = 들을 언어와 순서, mode = mix(장면마다 번갈아) | one(한 언어씩 끝까지)
-  const opt = Object.assign({ ko: false, yomi: false, word: true, q: LK, mode: "mix", rate: 1, open: false }, L3.S.sleep);
+  const opt = Object.assign({ ko: false, yomi: false, word: true, q: LK, mode: "mix", rate: 1, rep: 1, open: false }, L3.S.sleep);
   opt.q = (Array.isArray(opt.q) ? opt.q : []).filter((l, i, a) => LK.includes(l) && a.indexOf(l) === i); if (!opt.q.length) opt.q = [...LK];
   if (!RATES.includes(opt.rate)) opt.rate = 1;
+  if (!REPS.includes(opt.rep)) opt.rep = 1;
   if (!opt.wv) { opt.wv = 1; opt.word = true; } // 단어 칸을 새로 만들면서 한 번만 켜 두기
   // 외운 단어: {"ja:眺める(ながめる)": 뜻}. 체크한 단어는 다음 문장부터 안 나와요
   const known = () => L3.S.slKnown || (L3.S.slKnown = {});
@@ -68,10 +69,11 @@
     const n = st.subs.scenes.length, pick = (l, sc) => bl.find(x => x.lang === l && x.sc === sc), out = [];
     if (opt.mode === "mix") for (let k = 0; k < n; k++) opt.q.forEach(l => out.push([pick(l, k), 0]));
     else opt.q.forEach((l, li) => { for (let k = 0; k < n; k++) out.push([pick(l, k), li]); });
-    let at = 0;
-    return out.filter(x => x[0]).map(([x, li]) => {
-      // 이야기 음성은 뒤로 갈수록 7dB 작아져요. 두 번째 언어가 처음부터 시작할 때 갑자기 커지지 않게 맞추기
-      const r = { ...x, at, vol: li && !st.cur.flat ? 10 ** (-7 * (1 - x.sc / Math.max(1, n - 1)) / 20) : 1 };
+    let at = 0; // rep = 이야기 전체를 몇 번 들을지, rd = 지금 몇 번째인지(0부터)
+    const all = Array.from({ length: opt.rep }, (_, rd) => out.filter(x => x[0]).map(([x, li]) => [x, li, rd])).flat();
+    return all.map(([x, li, rd]) => {
+      // 이야기 음성은 뒤로 갈수록 7dB 작아져요. 두 번째 언어나 두 번째 듣기가 처음부터 시작할 때 갑자기 커지지 않게 맞추기
+      const r = { ...x, at, rd, vol: (li || rd) && !st.cur.flat ? 10 ** (-7 * (1 - x.sc / Math.max(1, n - 1)) / 20) : 1 };
       at += x.b - x.a; return r;
     });
   }
@@ -94,9 +96,10 @@
   function replan() { // 재생 중에 구성을 바꾸면 지금 장면에서 이어 가기
     if (!st.cur || !audio || !audio.duration || st.state === "loading") return;
     const old = st.pl && st.pl[st.pi], t = audio.currentTime; st.pl = plan(); if (!st.pl) return;
-    let i = old ? st.pl.findIndex(x => x.lang === old.lang && x.sc === old.sc) : 0;
+    const rd = old ? Math.min(old.rd, opt.rep - 1) : 0;
+    let i = old ? st.pl.findIndex(x => x.lang === old.lang && x.sc === old.sc && x.rd === rd) : 0;
     if (i >= 0 && old) st.pi = i;
-    else { i = old ? st.pl.findIndex(x => x.sc === old.sc) : 0; st.pi = Math.max(0, i); audio.currentTime = st.pl[st.pi].a; st.line = -1; }
+    else { i = old ? st.pl.findIndex(x => x.sc === old.sc && x.rd === rd) : 0; st.pi = Math.max(0, i); audio.currentTime = st.pl[st.pi].a; st.line = -1; }
     position(); tick();
   }
   function position() { // 잠금화면 진행 막대
@@ -205,18 +208,20 @@
   }
   // 듣기 구성 상자
   const names = () => opt.q.map(l => `${FLAG[l]} ${LN[l]}`).join(" → ") + (opt.q.length === 1 ? "만" : "");
-  const est = s => Math.max(1, Math.round(s.min * opt.q.reduce((x, l) => x + s.t[LK.indexOf(l)], 0) / (s.t[0] + s.t[1] + s.t[2]) / opt.rate));
+  const est = s => Math.max(1, Math.round(s.min * opt.q.reduce((x, l) => x + s.t[LK.indexOf(l)], 0) / (s.t[0] + s.t[1] + s.t[2]) / opt.rate * opt.rep));
   const cfgBody = () => `
       <div class="sl-label">누른 순서대로 재생돼요</div>
       <div class="sl-row">${LK.map(l => { const i = opt.q.indexOf(l); return `<button data-lang="${l}" aria-pressed="${i >= 0}" aria-label="${LN[l]}${i >= 0 ? `, ${i + 1}번째` : ", 꺼짐"}">${i >= 0 ? `<i class="sl-n">${i + 1}</i>` : ""}${FLAG[l]} ${LN[l]}</button>`; }).join("")}</div>
       <div class="sl-label">듣는 방식</div>
       ${opt.q.length === 1 ? `<p class="sl-one">${LN[opt.q[0]]}만 처음부터 끝까지 들어요</p>` : `<div class="sl-row">${[["mix", "장면마다 번갈아"], ["one", "한 언어씩 끝까지"]].map(([k, l]) => `<button data-mode="${k}" aria-pressed="${opt.mode === k}">${l}</button>`).join("")}</div>`}
       <div class="sl-label">배속</div>
-      <div class="sl-row">${RATES.map(r => `<button data-rate="${r}" aria-pressed="${opt.rate === r}">${r}배</button>`).join("")}</div>`;
+      <div class="sl-row">${RATES.map(r => `<button data-rate="${r}" aria-pressed="${opt.rate === r}">${r}배</button>`).join("")}</div>
+      <div class="sl-label">듣는 횟수</div>
+      <div class="sl-row">${REPS.map(r => `<button data-rep="${r}" aria-pressed="${opt.rep === r}">${r}회</button>`).join("")}</div>`;
   function cfg(focus) {
     const box = $("#sl-cfg"); if (!box) return;
     const show = !st.cur || opt.open;
-    box.innerHTML = (st.cur ? `<button class="sl-fold" id="sl-fold" aria-expanded="${show}"><span>${names()} · ${opt.rate}배</span><span aria-hidden="true">${show ? "▴" : "▾"}</span></button>` : "") + (show ? `<div class="sl-cfgb">${cfgBody()}</div>` : "");
+    box.innerHTML = (st.cur ? `<button class="sl-fold" id="sl-fold" aria-expanded="${show}"><span>${names()} · ${opt.rate}배${opt.rep > 1 ? ` · ${opt.rep}회` : ""}</span><span aria-hidden="true">${show ? "▴" : "▾"}</span></button>` : "") + (show ? `<div class="sl-cfgb">${cfgBody()}</div>` : "");
     const on = (q, f) => box.querySelectorAll(q).forEach(b => b.onclick = () => f(b.dataset));
     if (st.cur) $("#sl-fold").onclick = () => { opt.open = !opt.open; keep(); cfg("#sl-fold"); };
     on("[data-lang]", d => {
@@ -225,6 +230,7 @@
     });
     on("[data-mode]", d => { opt.mode = d.mode; change(`[data-mode="${d.mode}"]`); });
     on("[data-rate]", d => { opt.rate = +d.rate; if (audio) audio.defaultPlaybackRate = audio.playbackRate = opt.rate; change(`[data-rate="${d.rate}"]`, true); });
+    on("[data-rep]", d => { opt.rep = +d.rep; change(`[data-rep="${d.rep}"]`); });
     if (focus && $(focus)) $(focus).focus({ preventScroll: true });
   }
   function change(focus, same) {
@@ -238,14 +244,14 @@
     bar.max = Math.floor(d); if (!st.drag) bar.value = t;
     bar.style.setProperty("--p", `${Math.min(100, t / d * 100)}%`);
     const r = opt.rate, clock = `${fmt(t / r)} / ${fmt(d / r)}`; bar.setAttribute("aria-valuetext", clock);
-    $("#sl-msg").textContent = clock; caption(Math.max(audio.currentTime || 0, st.pl ? st.pl[st.pi].s : 0));
+    $("#sl-msg").textContent = clock + (st.pl && opt.rep > 1 ? ` · ${opt.rep}회 중 ${st.pl[st.pi].rd + 1}회째` : ""); caption(Math.max(audio.currentTime || 0, st.pl ? st.pl[st.pi].s : 0));
   }
   function render() {
     const c = st.cur, busy = st.state === "loading";
     if (!c && L3.stale) return location.reload(); // 새 버전이 와 있으면 쉬는 동안 바꾸기
     const dis = busy ? "disabled" : ""; st.drag = false; document.body.classList.toggle("sl-on", !!c); // 재생 중엔 자막 자리를 넓게
     view.innerHTML = `
-      ${c ? "" : `<div class="card"><h3>🌙 수면</h3><p class="muted">한 번만 재생하고 스스로 꺼져요. 재생한 뒤 화면을 꺼도 계속 들려요.</p><div id="sl-cfg"></div></div>`}
+      ${c ? "" : `<div class="card"><h3>🌙 수면</h3><p class="muted">고른 횟수만큼 재생하고 스스로 꺼져요. 재생한 뒤 화면을 꺼도 계속 들려요.</p><div id="sl-cfg"></div></div>`}
       ${c ? `<div class="card player sl-player"><div id="sl-cfg"></div>
           <div class="now sl-top"><button id="sl-stop" aria-label="정지하고 목록으로"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span>${c.emoji} ${esc(c.title)}</span></div>
           <input type="range" class="sl-seek" id="sl-seek" min="0" max="100" value="0" step="1" aria-label="재생 위치" ${dis}>
