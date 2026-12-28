@@ -45,6 +45,8 @@
     { id: "wine-beaune-1", v: 1, group: "와인 깊게 배우기", emoji: "🌳", title: "코트 드 본 1 코르통 언덕과 본", min: 20, t: [8.0, 6.7, 5.1], desc: "코르통, 코르통샤를마뉴, 사비니와 본" },
     { id: "wine-beaune-2", v: 1, group: "와인 깊게 배우기", emoji: "🪻", title: "코트 드 본 2 포마르와 볼네", min: 18, t: [7.3, 6.1, 5.0], desc: "쇠의 포마르, 제비꽃의 볼네" },
     { id: "wine-beaune-3", v: 1, group: "와인 깊게 배우기", emoji: "🧈", title: "코트 드 본 3 뫼르소와 이웃 마을", min: 17, t: [6.8, 5.9, 4.6], desc: "뫼르소, 몽텔리, 오세뒤레스, 생토뱅" },
+    { id: "wine-beaune-4", v: 1, group: "와인 깊게 배우기", emoji: "👑", title: "코트 드 본 4 퓔리니와 샤사뉴, 몽라셰", min: 18, t: [7.4, 6.2, 4.8], desc: "몽라셰와 네 이웃, 퓔리니와 샤사뉴" },
+    { id: "wine-beaune-5", v: 1, group: "와인 깊게 배우기", emoji: "🍂", title: "코트 드 본 5 상트네·마랑주와 총정리", min: 17, t: [6.7, 5.6, 4.6], desc: "언덕의 남쪽 끝, 그리고 코트 드 본 되짚기" },
     { id: "self-intro", flat: true, v: 1, group: "내 이야기", emoji: "🙋", title: "자기소개", min: 9, t: [2.9, 3.2, 2.5], desc: "사는 곳, 하는 일, 취미를 소개하는 연습용 문장" },
     { id: "my-job", v: 1, group: "내 이야기", emoji: "🔬", title: "내가 하는 일", min: 24, t: [8.5, 8.5, 6.5], desc: "반도체 설비 엔지니어의 일을 쉽게 풀어낸 이야기" },
   ];
