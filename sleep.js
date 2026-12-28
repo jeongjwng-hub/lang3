@@ -30,6 +30,8 @@
     { id: "herring", v: 1, group: "유럽의 맛", emoji: "🐟", title: "네덜란드의 청어", min: 19, t: [5.9, 8.2, 4.8], desc: "꼬리를 잡고 먹는 하링과 청어가 키운 도시 이야기" },
     { id: "fries", v: 1, group: "유럽의 맛", emoji: "🍟", title: "벨기에 감자튀김", min: 19, t: [5.8, 8.3, 4.9], desc: "두 번 튀기는 비밀과 비 오는 광장의 작은 가게" },
     { id: "guide-kimchi", v: 1, group: "관광통역안내사 연습", emoji: "🥬", title: "김치와 김장", min: 32, t: [11.5, 12.2, 8.4], desc: "시장에서 만난 손님에게 김치의 유래와 만드는 법을 설명하는 이야기" },
+    { id: "guide-makgeolli", v: 1, group: "관광통역안내사 연습", emoji: "🍶", title: "전통주와 막걸리", min: 24, t: [9.0, 8.6, 6.4], desc: "비 오는 저녁, 막걸리와 소주를 손님에게 설명하기" },
+    { id: "wine-champagne-1", v: 1, group: "와인 깊게 배우기", emoji: "🍾", title: "샴페인 1 만드는 법과 단맛", min: 30, t: [10.9, 11.0, 7.9], desc: "하얀 땅에서 병 속의 거품까지, 샴페인이 만들어지는 과정" },
     { id: "self-intro", flat: true, v: 1, group: "내 이야기", emoji: "🙋", title: "자기소개", min: 9, t: [2.9, 3.2, 2.5], desc: "사는 곳, 하는 일, 취미를 소개하는 연습용 문장" },
     { id: "my-job", v: 1, group: "내 이야기", emoji: "🔬", title: "내가 하는 일", min: 24, t: [8.5, 8.5, 6.5], desc: "반도체 설비 엔지니어의 일을 쉽게 풀어낸 이야기" },
   ];
