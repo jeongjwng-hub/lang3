@@ -34,6 +34,7 @@
     { id: "guide-bibimbap", v: 1, group: "관광통역안내사 연습", emoji: "🍚", title: "한식과 비빔밥", min: 21, t: [8.0, 7.5, 5.6], desc: "반찬, 비빔밥, 장 이야기와 채식 손님 안내" },
     { id: "guide-hanok", v: 1, group: "관광통역안내사 연습", emoji: "🏠", title: "한옥과 온돌", min: 23, t: [8.4, 8.1, 6.1], desc: "기와지붕, 온돌과 마루, 북촌에서 지킬 예절" },
     { id: "guide-hangul", v: 1, group: "관광통역안내사 연습", emoji: "✍️", title: "한글과 세종대왕", min: 21, t: [7.8, 7.3, 5.6], desc: "입 모양을 닮은 글자와 그것을 만든 임금" },
+    { id: "guide-hallyu", v: 1, group: "관광통역안내사 연습", emoji: "🎤", title: "한류 드라마와 케이팝", min: 17, t: [6.8, 5.8, 4.7], desc: "세계로 간 드라마와 노래, 왜 사랑받을까" },
     { id: "wine-champagne-1", v: 1, group: "와인 깊게 배우기", emoji: "🍾", title: "샴페인 1 만드는 법과 단맛", min: 30, t: [10.9, 11.0, 7.9], desc: "하얀 땅에서 병 속의 거품까지, 샴페인이 만들어지는 과정" },
     { id: "wine-champagne-2", v: 1, group: "와인 깊게 배우기", emoji: "🌄", title: "샴페인 2 네 지역의 땅과 맛", min: 24, t: [9.4, 8.6, 6.4], desc: "몽타뉴 드 랭스, 발레 드 라 마른, 코트 데 블랑, 코트 데 바르" },
     { id: "wine-champagne-3", v: 1, group: "와인 깊게 배우기", emoji: "🏷️", title: "샴페인 3 만드는 사람과 라벨", min: 24, t: [9.2, 8.6, 6.4], desc: "큰 메종과 작은 농가, NM·RM 두 글자, 라벨 읽는 법" },
