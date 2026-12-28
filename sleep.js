@@ -37,6 +37,7 @@
     { id: "guide-hallyu", v: 1, group: "관광통역안내사 연습", emoji: "🎤", title: "한류 드라마와 케이팝", min: 17, t: [6.8, 5.8, 4.7], desc: "세계로 간 드라마와 노래, 왜 사랑받을까" },
     { id: "guide-seoul-day", v: 1, group: "관광통역안내사 연습", emoji: "🗺️", title: "외국인에게 추천하는 서울 하루", min: 18, t: [7.2, 6.2, 5.0], desc: "궁궐의 아침부터 남산의 밤까지, 하루 코스" },
     { id: "guide-dmz", v: 1, group: "관광통역안내사 연습", emoji: "🕊️", title: "비무장지대와 북한 이야기", min: 20, t: [7.7, 6.7, 5.2], desc: "비무장지대 안내와 북한 질문에 답하는 법" },
+    { id: "guide-palaces", v: 1, group: "관광통역안내사 연습", emoji: "🏯", title: "서울 5대 궁궐의 차이", min: 26, t: [10.5, 8.9, 6.9], desc: "다섯 궁궐을 한 단어씩으로 기억하는 긴 이야기" },
     { id: "wine-champagne-1", v: 1, group: "와인 깊게 배우기", emoji: "🍾", title: "샴페인 1 만드는 법과 단맛", min: 30, t: [10.9, 11.0, 7.9], desc: "하얀 땅에서 병 속의 거품까지, 샴페인이 만들어지는 과정" },
     { id: "wine-champagne-2", v: 1, group: "와인 깊게 배우기", emoji: "🌄", title: "샴페인 2 네 지역의 땅과 맛", min: 24, t: [9.4, 8.6, 6.4], desc: "몽타뉴 드 랭스, 발레 드 라 마른, 코트 데 블랑, 코트 데 바르" },
     { id: "wine-champagne-3", v: 1, group: "와인 깊게 배우기", emoji: "🏷️", title: "샴페인 3 만드는 사람과 라벨", min: 24, t: [9.2, 8.6, 6.4], desc: "큰 메종과 작은 농가, NM·RM 두 글자, 라벨 읽는 법" },
