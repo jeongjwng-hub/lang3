@@ -3,7 +3,6 @@
   const L3 = window.L3, { view, esc } = L3, $ = s => document.querySelector(s);
   // 음성을 새로 만들면 v 숫자를 올리고 파일 이름도 맞추기 (휴대폰에 저장된 옛 파일을 안 쓰게)
   const STORIES = [
-    { id: "night-train", v: 2, group: "잔잔한 이야기", emoji: "🚂", title: "밤기차", min: 40, t: [13.3, 14.1, 12.7], desc: "밤기차를 타고 바닷가 여관에 도착해 잠드는 이야기" },
     { id: "burgundy", v: 1, group: "와인", emoji: "🍷", title: "부르고뉴, 포도밭의 사계절", min: 44, t: [15.6, 15.6, 12.3], desc: "와인 생산자 마리와 함께 보내는 부르고뉴의 한 해" },
     { id: "paris-1976", v: 2, group: "와인", emoji: "🏆", title: "파리의 심판", min: 31, t: [11.1, 10.9, 8.5], desc: "1976년, 캘리포니아 와인이 프랑스 와인을 이긴 날" },
     { id: "france-tour", v: 1, group: "와인", emoji: "🚆", title: "프랑스 와인 기차 여행", min: 27, t: [9.7, 10.1, 7.4], desc: "보르도, 루아르, 샹파뉴, 알자스, 론, 프로방스를 지나는 여행" },
