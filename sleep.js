@@ -35,6 +35,8 @@
     { id: "wine-champagne-1", v: 1, group: "와인 깊게 배우기", emoji: "🍾", title: "샴페인 1 만드는 법과 단맛", min: 30, t: [10.9, 11.0, 7.9], desc: "하얀 땅에서 병 속의 거품까지, 샴페인이 만들어지는 과정" },
     { id: "wine-champagne-2", v: 1, group: "와인 깊게 배우기", emoji: "🌄", title: "샴페인 2 네 지역의 땅과 맛", min: 24, t: [9.4, 8.6, 6.4], desc: "몽타뉴 드 랭스, 발레 드 라 마른, 코트 데 블랑, 코트 데 바르" },
     { id: "wine-champagne-3", v: 1, group: "와인 깊게 배우기", emoji: "🏷️", title: "샴페인 3 만드는 사람과 라벨", min: 24, t: [9.2, 8.6, 6.4], desc: "큰 메종과 작은 농가, NM·RM 두 글자, 라벨 읽는 법" },
+    { id: "wine-nuits-1", v: 1, group: "와인 깊게 배우기", emoji: "🧱", title: "코트 드 뉘 1 등급과 마르사네·픽생", min: 23, t: [9.0, 8.0, 6.4], desc: "클리마와 네 등급 읽는 법, 디종 옆 두 마을" },
+    { id: "wine-nuits-2", v: 1, group: "와인 깊게 배우기", emoji: "👑", title: "코트 드 뉘 2 제브레샹베르탱", min: 24, t: [9.0, 8.4, 6.6], desc: "그랑 크뤼 아홉 밭과 클로 생자크" },
     { id: "self-intro", flat: true, v: 1, group: "내 이야기", emoji: "🙋", title: "자기소개", min: 9, t: [2.9, 3.2, 2.5], desc: "사는 곳, 하는 일, 취미를 소개하는 연습용 문장" },
     { id: "my-job", v: 1, group: "내 이야기", emoji: "🔬", title: "내가 하는 일", min: 24, t: [8.5, 8.5, 6.5], desc: "반도체 설비 엔지니어의 일을 쉽게 풀어낸 이야기" },
   ];
