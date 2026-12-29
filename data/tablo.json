@@ -3,6 +3,22 @@
  "channel": "@heytablo",
  "videos": [
   {
+   "id": "RkZO7FYI-n4",
+   "title": "I'm making ZERO new friends in 2027 | Hey Tablo Ep.53",
+   "date": "2026-12-29",
+   "url": "https://www.youtube.com/watch?v=RkZO7FYI-n4",
+   "summary": "타블로가 2027년 새해를 맞이하여 뇌절 없는(?) 자신만의 매우 현실적인 신년 결심으로 '연락처와 이메일 대량 차단'을 선언한다.",
+   "expressions": [],
+   "detail": {
+    "status": "running",
+    "done_sec": 1200,
+    "duration": 0,
+    "lines": 170,
+    "notes": 92
+   },
+   "analyzed": "2026-12-29"
+  },
+  {
    "id": "Va2oAE2amj0",
    "title": "I had enough betrayals in my life…#heytablo #podcast #헤이타블로",
    "date": "2026-12-24",
@@ -775,5 +791,7 @@
    "analyzed": "2026-11-26"
   }
  ],
- "queue": []
+ "queue": [
+  "RkZO7FYI-n4"
+ ]
 }
